@@ -2,6 +2,13 @@
   "derniere": [
     {
       "title": {
+        "fr": "Ces héros méritent mieux : mes idées pour HotS",
+        "en": "Ces héros méritent mieux : mes idées pour HotS"
+      },
+      "youtubeId": "4BbZb3f9hOE"
+    },
+    {
+      "title": {
         "fr": "Heroes Lounge - Synergize VS Expedition 2027 - Division 1",
         "en": "Heroes Lounge - Synergize VS Expedition 2027 - Division 1"
       },
@@ -20,13 +27,6 @@
         "en": "Xal'atath achetable en PO plus tôt que prévu"
       },
       "youtubeId": "rIBzsxbJI3s"
-    },
-    {
-      "title": {
-        "fr": "Ragnaros Master gameplay - Ranked",
-        "en": "Ragnaros Master gameplay - Ranked"
-      },
-      "youtubeId": "MSizOpduAdc"
     }
   ],
   "patch": [
@@ -39,6 +39,13 @@
     }
   ],
   "recentes": [
+    {
+      "title": {
+        "fr": "Ces héros méritent mieux : mes idées pour HotS",
+        "en": "Ces héros méritent mieux : mes idées pour HotS"
+      },
+      "youtubeId": "4BbZb3f9hOE"
+    },
     {
       "title": {
         "fr": "23/11/26 PATCH HotS : Skins Méphisto, Mei, Gazleu, Medivh, ...",
@@ -59,13 +66,6 @@
         "en": "Heroes Lounge - KittyKat Crusaders VS Ruby Goose Agents - Division 2"
       },
       "youtubeId": "bOQAFheclak"
-    },
-    {
-      "title": {
-        "fr": "09/11/26 PATCH PTR HotS : Xal'atath, Mei, Gazleu, Medivh, ...",
-        "en": "09/11/26 PATCH PTR HotS : Xal'atath, Mei, Gazleu, Medivh, ..."
-      },
-      "youtubeId": "O-8Zs9BmmgU"
     }
   ]
 }
