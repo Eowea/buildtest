@@ -96,8 +96,8 @@ const STREAMER_CONFIG = {
     "enabled": true,
     "autoDate": true,
     "date": {
-      "fr": "25 Novembre 2026",
-      "en": "November 25, 2026"
+      "fr": "1 Décembre 2026",
+      "en": "December 1, 2026"
     },
     "changelog": [
       {
@@ -45584,11 +45584,11 @@ const HEROES = [
           "fr": "CLIQUER POUR COPIER LE BUILD",
           "en": "CLICK TO COPY THE BUILD"
         },
-        "buildCode": "[T1321314,Yrel]",
+        "buildCode": "[T1321114,Yrel]",
         "videos": [],
         "updatedAt": {
-          "fr": "5 Septembre 2026",
-          "en": "September 5, 2026"
+          "fr": "1 Décembre 2026",
+          "en": "December 1, 2026"
         },
         "talentSelections": [
           {
@@ -45599,21 +45599,28 @@ const HEROES = [
           {
             "level": 4,
             "primaryId": "tm1z1xjms06ebj",
-            "alternativeIds": []
+            "alternativeIds": [
+              "tm1z1xjms04q7b"
+            ]
           },
           {
             "level": 7,
             "primaryId": "tm1z1xjms08lom",
-            "alternativeIds": []
+            "alternativeIds": [
+              "tm1z1xjms07hdb",
+              "tm1z1xjms09opc"
+            ]
           },
           {
             "level": 10,
             "primaryId": "tm1z1xjms10ibf",
-            "alternativeIds": []
+            "alternativeIds": [
+              "tm1z1xjms11jjp"
+            ]
           },
           {
             "level": 13,
-            "primaryId": "tm1z1xjms14pk5",
+            "primaryId": "tm1z1xjms12yuo",
             "alternativeIds": []
           },
           {
@@ -45929,7 +45936,12 @@ const HEROES = [
     ],
     "forms": [],
     "codeKey": "Yrel",
-    "isNew": false
+    "isNew": false,
+    "bugs": [],
+    "bugsUpdatedAt": {
+      "fr": "",
+      "en": ""
+    }
   },
   {
     "id": "zagara",
@@ -48549,18 +48561,10 @@ const HEROES = [
     "forms": [],
     "codeKey": "Xalatath",
     "isNew": true,
-    "bugs": [
-      {
-        "talentId": "tmtzw8rkp78f1m",
-        "note": {
-          "fr": "Depuis le patch du 23 novembre, la quête ne gagne plus aucun cumul : le talent ne fait rien.",
-          "en": "Since the November 23 patch, the quest no longer gains any stacks: the Talent does nothing."
-        }
-      }
-    ],
+    "bugs": [],
     "bugsUpdatedAt": {
-      "fr": "25 Novembre 2026",
-      "en": "November 25, 2026"
+      "fr": "",
+      "en": ""
     }
   }
 ];
