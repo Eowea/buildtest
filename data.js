@@ -31281,6 +31281,66 @@ const HEROES = [
           }
         ],
         "isNew": false
+      },
+      {
+        "enabled": true,
+        "order": 2,
+        "label": {
+          "fr": "Build mage",
+          "en": "Mage build"
+        },
+        "summary": {
+          "fr": "Renforce le côté mage de Medivh en augmentant sa puissance de capacité.",
+          "en": "Leans into Medivh's mage side by boosting his Spell Power."
+        },
+        "buildCodeTitle": {
+          "fr": "CLIQUER POUR COPIER LE BUILD",
+          "en": "CLICK TO COPY THE BUILD"
+        },
+        "buildCode": "[T1232313,Medivh]",
+        "videos": [],
+        "updatedAt": {
+          "fr": "8 Décembre 2026",
+          "en": "December 8, 2026"
+        },
+        "talentSelections": [
+          {
+            "level": 1,
+            "primaryId": "tmxb709kx01le6",
+            "alternativeIds": []
+          },
+          {
+            "level": 4,
+            "primaryId": "tmxb709kx05f4i",
+            "alternativeIds": []
+          },
+          {
+            "level": 7,
+            "primaryId": "tmxb709kx09wc0",
+            "alternativeIds": []
+          },
+          {
+            "level": 10,
+            "primaryId": "tmxb709kx11akh",
+            "alternativeIds": []
+          },
+          {
+            "level": 13,
+            "primaryId": "tmxb709kx14z5a",
+            "alternativeIds": []
+          },
+          {
+            "level": 16,
+            "primaryId": "tmxb709kx154f0",
+            "alternativeIds": []
+          },
+          {
+            "level": 20,
+            "primaryId": "tmxb709kx20aai",
+            "alternativeIds": []
+          }
+        ],
+        "isNew": true
       }
     ],
     "guideVideos": [],
