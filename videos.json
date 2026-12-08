@@ -2,6 +2,13 @@
   "derniere": [
     {
       "title": {
+        "fr": "Nova tente de perdre, mais... - Medivh Gameplay",
+        "en": "Nova tente de perdre, mais... - Medivh Gameplay"
+      },
+      "youtubeId": "1e7ZNbY_2t4"
+    },
+    {
+      "title": {
         "fr": "Ces héros méritent mieux : mes idées pour HotS",
         "en": "Ces héros méritent mieux : mes idées pour HotS"
       },
@@ -20,13 +27,6 @@
         "en": "Heroes Lounge - KittyKat Crusaders VS Ruby Goose Agents - Division 2"
       },
       "youtubeId": "bOQAFheclak"
-    },
-    {
-      "title": {
-        "fr": "Xal'atath achetable en PO plus tôt que prévu",
-        "en": "Xal'atath achetable en PO plus tôt que prévu"
-      },
-      "youtubeId": "rIBzsxbJI3s"
     }
   ],
   "patch": [
@@ -41,6 +41,13 @@
   "recentes": [
     {
       "title": {
+        "fr": "Nova tente de perdre, mais... - Medivh Gameplay",
+        "en": "Nova tente de perdre, mais... - Medivh Gameplay"
+      },
+      "youtubeId": "1e7ZNbY_2t4"
+    },
+    {
+      "title": {
         "fr": "Ces héros méritent mieux : mes idées pour HotS",
         "en": "Ces héros méritent mieux : mes idées pour HotS"
       },
@@ -59,13 +66,6 @@
         "en": "Heroes Lounge - Synergize VS Expedition 2027 - Division 1"
       },
       "youtubeId": "Gtv_q9sBuuw"
-    },
-    {
-      "title": {
-        "fr": "Heroes Lounge - KittyKat Crusaders VS Ruby Goose Agents - Division 2",
-        "en": "Heroes Lounge - KittyKat Crusaders VS Ruby Goose Agents - Division 2"
-      },
-      "youtubeId": "bOQAFheclak"
     }
   ]
 }
