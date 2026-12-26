@@ -129,10 +129,6 @@ const STREAMER_CONFIG = {
           {
             "fr": "Les dernières vidéos et l'analyse de patch de l'accueil se mettent désormais à jour toutes seules.",
             "en": "The home page's latest videos and patch analysis now update on their own."
-          },
-          {
-            "fr": "Le code du build d'Abathur donne de nouveau le bon talent au niveau 16 une fois collé en jeu.",
-            "en": "Abathur's build code once again gives the right Level 16 Talent when pasted in game."
           }
         ]
       },
@@ -10430,20 +10426,6 @@ const HEROES = [
         "demoYoutubeId": null
       },
       {
-        "id": "tmatgxdrn04o4s",
-        "level": 16,
-        "name": {
-          "fr": "Instinct de survie",
-          "en": "Survival Instincts"
-        },
-        "icon": "assets/heroes/base_spells/abathur/images/spells/storm_ui_icon_abathur_spawnlocust.png",
-        "description": {
-          "fr": "Les nuisibles ont bien plus de points de vie et frappent nettement plus fort.",
-          "en": "Locusts have far more Health and hit noticeably harder."
-        },
-        "demoYoutubeId": null
-      },
-      {
         "id": "tmatgxdrn16gp5",
         "level": 16,
         "name": {
@@ -10482,6 +10464,20 @@ const HEROES = [
         "description": {
           "fr": "Les clones et les monstruosités blessent régulièrement les ennemis proches, et une dernière fois à leur mort. Toucher un héros leur rend autant de points de vie qu'ils infligent de dégâts.",
           "en": "Clones and Monstrosities damage nearby enemies at regular intervals, and once more when they die. Hitting a Hero restores them as much Health as the damage dealt."
+        },
+        "demoYoutubeId": null
+      },
+      {
+        "id": "tmatgxdrn04o4s",
+        "level": 16,
+        "name": {
+          "fr": "Instinct de survie",
+          "en": "Survival Instincts"
+        },
+        "icon": "assets/heroes/base_spells/abathur/images/spells/storm_ui_icon_abathur_spawnlocust.png",
+        "description": {
+          "fr": "Les nuisibles encaissent bien mieux les dégâts des cibles non héroïques et frappent plus fort.",
+          "en": "Locusts take far less damage from non-Heroes and hit harder."
         },
         "demoYoutubeId": null
       },
@@ -48538,8 +48534,8 @@ const HEROES = [
         },
         "icon": "assets/heroes/base_spells/xalatath/images/spells/storm_ui_icon_xalatath_e_darkheartritual.png",
         "description": {
-          "fr": "Quand le cœur obscur se termine ou explose sur une cible marquée, il laisse derrière lui des flammes du Vide qui blessent d'un coup les ennemis qu'elles touchent.",
-          "en": "When the Dark Heart ends or detonates on a Marked target, it leaves behind Void flames that damage the enemies they hit in a single burst."
+          "fr": "Quand le cœur obscur se termine ou explose, il laisse derrière lui des flammes du Vide qui blessent les ennemis tant qu'ils restent dedans.",
+          "en": "When the Dark Heart ends or detonates, it leaves behind Void flames that damage enemies for as long as they stand in them."
         },
         "demoYoutubeId": null
       },
