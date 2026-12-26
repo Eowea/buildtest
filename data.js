@@ -3192,8 +3192,8 @@ const HEROES = [
         },
         "icon": "assets/heroes/base_spells/alexstrasza/images/talents/storm_ui_icon_alexstrasza_wing_buffet.png",
         "description": {
-          "fr": "Version dragon de Rafale de flammes : dégâts et repoussement en arc de cercle.",
-          "en": "Dragon form Flame Buffet: damages and knocks back enemies in an arc."
+          "fr": "Version dragon de Rafale de flammes : blesse, repousse et ralentit les ennemis en arc de cercle.",
+          "en": "Dragon form Flame Buffet: damages, knocks back and Slows enemies in an arc."
         },
         "demoYoutubeId": ""
       },
@@ -3634,8 +3634,8 @@ const HEROES = [
         },
         "icon": "assets/heroes/base_spells/alexstrasza/images/spells/storm_ui_icon_alexstrasza_cleansing_flame.png",
         "description": {
-          "fr": "Refonte : une boule de feu de Flammes rédemptrices ne consomme pas sa charge si elle touche assez d'ennemis.",
-          "en": "Rework: if a Fireball from Cleansing Flame hits enough Heroes, that charge is not consumed."
+          "fr": "Une boule de feu de Flammes rédemptrices qui soigne ou blesse assez de héros d'un coup n'est pas consommée.",
+          "en": "A Cleansing Flame fireball that heals or damages enough Heroes at once is not consumed."
         },
         "demoYoutubeId": null
       },
@@ -7610,8 +7610,8 @@ const HEROES = [
         },
         "icon": "assets/heroes/base_spells/tyrande/images/spells/storm_ui_icon_tyrande_sentinel.png",
         "description": {
-          "fr": "Chouette qui scout et inflige des dégâts globaux.",
-          "en": "Sends an Owl that scouts and deals global damage."
+          "fr": "Envoie une chouette à travers toute la carte, qui dévoile le terrain sur son passage, puis blesse et révèle le premier héros touché. Si un héros révélé par Sentinelle meurt, elle est aussitôt de nouveau disponible.",
+          "en": "Sends an Owl across the whole map, revealing its path, then damaging and Revealing the first Hero hit. If a Hero Revealed by Sentinel dies, it is ready again at once."
         },
         "demoYoutubeId": ""
       },
@@ -8845,8 +8845,8 @@ const HEROES = [
         },
         "icon": "assets/heroes/base_spells/whitemane/images/spells/storm_ui_icon_whitemane_lash.png",
         "description": {
-          "fr": "Après un court délai, frappe en ligne et déclenche un second coup si un héros est touché. Quête : chaque fois que Flagellation touche, augmente les points de vie et le mana.",
-          "en": "After a short delay, strikes in a line and triggers a second blow if a Hero is hit. Quest: each time Searing Lash connects, Health and Mana increase."
+          "fr": "Après un court délai, frappe en ligne et déclenche un second coup si un héros est touché. Quêtes répétables : toucher des héros avec Flagellation, le second coup rapportant davantage, ou les toucher à l'attaque de base. Récompense : le maximum de points de vie et de mana de Blanchetête augmente définitivement.",
+          "en": "After a short delay, strikes in a line and triggers a second blow if a Hero is hit. Repeatable quests: hit Heroes with Searing Lash, the second blow counting for more, or hit them with Basic Attacks. Reward: Whitemane's maximum Health and Mana permanently increase."
         },
         "demoYoutubeId": ""
       },
@@ -9144,8 +9144,8 @@ const HEROES = [
         },
         "icon": "assets/heroes/base_spells/whitemane/images/talents/storm_ui_icon_whitemane_lash_alt_1.png",
         "description": {
-          "fr": "Quêtes répétables : toucher des héros avec Flagellation, et en toucher plusieurs à l'attaque de base. Récompense : le maximum de points de vie et de mana de Blanchetête augmente définitivement.",
-          "en": "Repeatable quests: hit Heroes with Searing Lash, and hit several with Basic Attacks. Reward: Whitemane's maximum Health and Mana permanently increase."
+          "fr": "Flagellation rend du mana à Blanchetête pour chaque héros touché, et Zèle dure plus longtemps.",
+          "en": "Searing Lash restores Mana to Whitemane for each Hero it hits, and Zeal lasts longer."
         },
         "demoYoutubeId": null
       },
@@ -10005,8 +10005,8 @@ const HEROES = [
         },
         "icon": "assets/heroes/base_spells/abathur/images/spells/storm_ui_icon_abathur_spawnlocust.png",
         "description": {
-          "fr": "Génère régulièrement des nuisibles qui partent attaquer dans la voie la plus proche. Ils se soignent d'une partie des dégâts qu'ils infligent.",
-          "en": "Periodically spawns Locusts that attack down the nearest lane. They heal themselves for part of the damage they deal."
+          "fr": "Génère régulièrement des nuisibles qui partent attaquer dans la voie la plus proche et dépérissent avec le temps. Ils frappent plus fort les cibles non héroïques, se soignent d'une partie des dégâts qu'ils infligent et récupèrent des points de vie quand un serviteur meurt près d'eux.",
+          "en": "Periodically spawns Locusts that attack down the nearest lane and wither over time. They hit non-Heroes harder, heal for part of the damage they deal, and regain Health when a Minion dies near them."
         },
         "demoYoutubeId": ""
       },
@@ -10588,8 +10588,8 @@ const HEROES = [
         },
         "icon": "assets/heroes/base_spells/alarak/images/talents/storm_ui_icon_alarak_sadism.png",
         "description": {
-          "fr": "Alarak inflige bien plus de dégâts de capacité aux héros adverses, et récupère d'autant plus de points de vie. Plusieurs talents font encore monter ce bonus, mais ce qu'ils apportent est perdu en cas de mort.",
-          "en": "Alarak deals far more Ability damage to enemy Heroes, and heals for that much more. Several Talents push that bonus higher, but what they add is lost on death."
+          "fr": "Alarak inflige bien plus de dégâts de capacité aux héros adverses, et récupère d'autant plus de points de vie. Quête répétable : participer à l'élimination de héros renforce Sadisme, jusqu'à un plafond, mais ce bonus est perdu en cas de mort.",
+          "en": "Alarak deals far more Ability damage to enemy Heroes, and heals for that much more. Repeatable quest: Takedowns strengthen Sadism, up to a cap, but that bonus is lost on death."
         },
         "demoYoutubeId": ""
       },
@@ -15584,8 +15584,8 @@ const HEROES = [
         },
         "icon": "assets/heroes/base_spells/chromie/images/spells/storm_ui_icon_chromie_aethercannon.png",
         "description": {
-          "fr": "Quête : toucher des héros avec Souffle de sable, le tien comme celui de tes échos. Récompense : un écho de plus en même temps, et des échos qui frappent plus fort.",
-          "en": "Quest: hit Heroes with Sand Blast, yours or your Echoes'. Reward: one more Echo at a time, and Echoes that hit harder."
+          "fr": "Quête : toucher des héros avec Souffle de sable, le tien comme celui de tes échos, sans mourir. Récompense : un écho de plus en même temps, et des échos qui frappent plus fort.",
+          "en": "Quest: hit Heroes with Sand Blast, yours or your Echoes', without dying. Reward: one more Echo at a time, and Echoes that hit harder."
         },
         "demoYoutubeId": null
       },
@@ -35666,8 +35666,8 @@ const HEROES = [
         },
         "icon": "assets/heroes/base_spells/qhira/images/spells/storm_ui_icon_nexushunter_w.png",
         "description": {
-          "fr": "Effet passif : les attaques et capacités de base font saigner les ennemis, effet cumulable. À l'activation, inflige des dégâts et rend des points de vie pour chaque héros qui saigne, d'autant plus que les cumuls sont nombreux sur lui.",
-          "en": "Passive: Basic Attacks and Abilities make enemies bleed, stacking. On activation, deals damage and heals for each bleeding Hero, the more so the more stacks are on them."
+          "fr": "Effet passif : les attaques et capacités de base font saigner les ennemis, effet cumulable. À l'activation, inflige des dégâts et rend des points de vie pour chaque héros qui saigne, d'autant plus que les cumuls sont nombreux sur lui. Quête : blesser des héros avec le saignement augmente définitivement ses dégâts. Récompense : le saignement dure plus longtemps.",
+          "en": "Passive: Basic Attacks and Abilities make enemies bleed, stacking. On activation, deals damage and heals for each bleeding Hero, the more so the more stacks are on them. Quest: damaging Heroes with the bleed permanently increases its damage. Reward: the bleed lasts longer."
         },
         "demoYoutubeId": ""
       },
@@ -35812,8 +35812,8 @@ const HEROES = [
         },
         "icon": "assets/heroes/base_spells/qhira/images/spells/storm_ui_icon_nexushunter_w.png",
         "description": {
-          "fr": "Au maximum de cumuls, le saignement frappe plus fort les héros sous la moitié de leurs points de vie. Quête : infliger des dégâts de saignement aux héros allonge définitivement la durée de Soif de sang.",
-          "en": "At maximum stacks, the bleed hits Heroes below half Health harder. Quest: dealing bleed damage to Heroes permanently extends Blood Rage's duration."
+          "fr": "Au maximum de cumuls, le saignement de Soif de sang frappe plus fort les héros dont les points de vie sont déjà bien entamés.",
+          "en": "At maximum stacks, Blood Rage's bleed hits Heroes harder once their Health is running low."
         },
         "demoYoutubeId": null
       },
@@ -36142,8 +36142,8 @@ const HEROES = [
         },
         "icon": "assets/heroes/base_spells/ragnaros/images/talents/storm_ui_icon_ragnaros_moltenswing.png",
         "description": {
-          "fr": "Version Cœur du Magma de Renforcement de Sulfuras : inflige des dégâts aux ennemis proches, les étourdit et les repousse.",
-          "en": "Molten Core version of Empower Sulfuras: damages nearby enemies, Stuns them and knocks them back."
+          "fr": "Version Cœur du Magma de Renforcement de Sulfuras : balaye une large zone, blesse les ennemis touchés, les repousse puis les étourdit.",
+          "en": "Molten Core version of Empower Sulfuras: sweeps a wide arc, damaging the enemies hit, knocking them back, then Stunning them."
         },
         "demoYoutubeId": ""
       },
@@ -36689,8 +36689,8 @@ const HEROES = [
         },
         "icon": "assets/heroes/base_spells/ragnaros/images/spells/storm_ui_icon_ragnaros_lavawave.png",
         "description": {
-          "fr": "Vague de lave gagne une charge supplémentaire, et accélère fortement les serviteurs et mercenaires alliés se trouvant sur son passage.",
-          "en": "Lava Wave gains an extra charge, and greatly speeds up allied Minions and Mercenaries caught in its path."
+          "fr": "Vague de lave gagne une charge supplémentaire et emporte avec elle les serviteurs et les mercenaires alliés, sauf les boss.",
+          "en": "Lava Wave gains an extra charge and carries allied Minions and Mercenaries along with it, except Bosses."
         },
         "demoYoutubeId": null
       },
@@ -36703,8 +36703,8 @@ const HEROES = [
         },
         "icon": "assets/heroes/base_spells/ragnaros/images/spells/storm_ui_icon_ragnaros_moltencore.png",
         "description": {
-          "fr": "Utiliser Cœur du Magma sur un fort ou un bastion détruit réduit fortement son temps de recharge. Effet passif : augmente la portée initiale et maximale des capacités du Cœur du Magma, sauf Frappe de magma.",
-          "en": "Using Molten Core on a destroyed Fort or Keep greatly reduces its cooldown. Passive: increases the starting and maximum range of Molten Core's Abilities, except Molten Swing."
+          "fr": "Cœur du Magma porte bien plus loin au début de sa durée. L'utiliser sur un fort ou un bastion détruit réduit fortement son temps de recharge.",
+          "en": "Molten Core reaches much farther at the start of its duration. Using it on a destroyed Fort or Keep greatly reduces its cooldown."
         },
         "demoYoutubeId": null
       },
@@ -42292,8 +42292,8 @@ const HEROES = [
         },
         "icon": "assets/heroes/base_spells/tychus/images/talents/storm_ui_icon_tychus_ragnarokmissiles.png",
         "description": {
-          "fr": "Tire un missile sur chaque ennemi proche, leur infligeant des dégâts.",
-          "en": "Fires a missile at each nearby enemy, dealing damage to them."
+          "fr": "Tire une salve de missiles sur la zone ciblée, qui blesse et ralentit les ennemis touchés.",
+          "en": "Fires a volley of missiles at the target area, damaging and Slowing the enemies hit."
         },
         "demoYoutubeId": ""
       },
@@ -45479,8 +45479,8 @@ const HEROES = [
         },
         "icon": "assets/heroes/base_spells/yrel/images/spells/storm_ui_icon_yrel_divine_purpose.png",
         "description": {
-          "fr": "À l'activation, la prochaine capacité de base part instantanément, à pleine charge et sans coût en mana. Lancer une capacité héroïque remet Dessein divin à zéro. Effet passif : ses capacités se chargent avant de partir, ce qui les renforce mais la ralentit pendant ce temps.",
-          "en": "Activate and the next Basic Ability fires instantly, fully charged and free. Casting a Heroic resets Divine Purpose. Passive: her Abilities charge up before firing, which makes them stronger but Slows her while they do."
+          "fr": "À l'activation, la prochaine capacité de base part instantanément, à pleine charge et sans coût en mana. Effet passif : ses capacités se chargent avant de partir, ce qui les renforce mais la ralentit pendant ce temps. Être étourdie ou réduite au silence en pleine charge fait revenir Dessein divin plus vite.",
+          "en": "Activate and the next Basic Ability fires instantly, fully charged and free. Passive: her Abilities charge up before firing, which makes them stronger but Slows her while they do. Being Stunned or Silenced mid-charge brings Divine Purpose back sooner."
         },
         "demoYoutubeId": ""
       },
@@ -46030,8 +46030,8 @@ const HEROES = [
         },
         "icon": "assets/heroes/base_spells/zagara/images/spells/storm_ui_icon_zagara_nydusworm.png",
         "description": {
-          "fr": "Invoque un ver de Nydus sur le mucus. Zagara peut voyager d'un ver à l'autre et récupère des points de vie et du mana à l'intérieur. Se cumule en charges.",
-          "en": "Summons a Nydus Worm on Creep. Zagara can travel between worms and recovers Health and Mana inside. Stores charges."
+          "fr": "Invoque un ver de Nydus sur le mucus, partout où Zagara a la vision. Elle peut voyager d'un ver à l'autre et récupère des points de vie et du mana à l'intérieur. Se cumule en charges. Effet passif : le mucus s'étend plus loin, et chaque attaque de base portée depuis le mucus réduit tous ses temps de recharge.",
+          "en": "Summons a Nydus Worm on Creep, anywhere Zagara has vision. She can travel between worms and regenerates Health and Mana inside. Stores charges. Passive: Creep spreads farther, and each Basic Attack made while on Creep lowers all her cooldowns."
         },
         "demoYoutubeId": ""
       }
@@ -46151,8 +46151,8 @@ const HEROES = [
         },
         "icon": "assets/heroes/base_spells/zagara/images/talents/storm_ui_icon_zagara_infest.png",
         "description": {
-          "fr": "Nouvelle capacité active : les serviteurs à distance proches infligent plus de dégâts. Quête : les dégâts de siège de Zagara augmentent encore ce bonus.",
-          "en": "New active ability: nearby ranged Minions deal bonus damage. Quest: Zagara's Siege damage further increases this bonus."
+          "fr": "Les serviteurs à distance proches infligent plus de dégâts ; l'effet s'active et se désactive à volonté. Quête répétable : infliger des dégâts de siège augmente encore ce bonus.",
+          "en": "Nearby ranged Minions deal more damage; the effect can be toggled at will. Repeatable quest: dealing Siege damage further increases this bonus."
         },
         "demoYoutubeId": null
       },
@@ -46263,8 +46263,8 @@ const HEROES = [
         },
         "icon": "assets/heroes/base_spells/zagara/images/spells/storm_ui_icon_zagara_nydusworm.png",
         "description": {
-          "fr": "Invoque un ver de Nydus sur le mucus. Zagara peut voyager d'un ver à l'autre et récupère des points de vie et du mana à l'intérieur. Se cumule en charges.",
-          "en": "Summons a Nydus Worm on Creep. Zagara can travel between worms and recovers Health and Mana inside. Stores charges."
+          "fr": "Invoque un ver de Nydus sur le mucus, partout où Zagara a la vision. Elle peut voyager d'un ver à l'autre et récupère des points de vie et du mana à l'intérieur. Se cumule en charges. Effet passif : le mucus s'étend plus loin, et chaque attaque de base portée depuis le mucus réduit tous ses temps de recharge.",
+          "en": "Summons a Nydus Worm on Creep, anywhere Zagara has vision. She can travel between worms and regenerates Health and Mana inside. Stores charges. Passive: Creep spreads farther, and each Basic Attack made while on Creep lowers all her cooldowns."
         },
         "demoYoutubeId": null
       },
@@ -47502,8 +47502,8 @@ const HEROES = [
         },
         "icon": "assets/heroes/base_spells/zuljin/images/spells/storm_ui_icon_zuljin_berzerker.png",
         "description": {
-          "fr": "Zul'jin frappe d'autant plus vite qu'il lui manque des points de vie. À l'activation, ses attaques frappent bien plus fort mais lui coûtent de la vie à chaque coup.",
-          "en": "Zul'jin attacks faster the more Health he is missing. Activate and his attacks hit far harder, but each swing costs him Health."
+          "fr": "Zul'jin frappe d'autant plus vite qu'il lui manque des points de vie. À l'activation, ses attaques frappent bien plus fort mais lui coûtent de la vie à chaque coup. Quête : attaquer des héros augmente définitivement les dégâts de ses attaques de base. Récompenses : elles portent plus loin, puis Cercle de mort tourne deux fois. Mourir lui coûte des cumuls.",
+          "en": "Zul'jin attacks faster the more Health he is missing. Activate and his attacks hit far harder, but each swing costs him Health. Quest: attacking Heroes permanently increases his Basic Attack damage. Rewards: they reach farther, then Twin Cleave revolves twice. Dying costs him stacks."
         },
         "demoYoutubeId": ""
       },
