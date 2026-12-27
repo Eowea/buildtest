@@ -1,0 +1,1 @@
+{"fx":[{"kind":"mesh","material":"FX_Hero_Mephisto_Base_EdgeGlow","blend":"add","layers":[{"op":"color","const":[0.78,0.78,0.553]},{"tex":"cleanbeam","op":"alpha","ch":"g","mult":0.7,"uv":1,"fresnel":"inverted"}]}],"fxTex":{"storm_alarakbladebeam":"assets/heroes/3d/effets/fx_storm_alarakbladebeam.webp","cleanbeam":"assets/heroes/3d/effets/fx_cleanbeam.webp"}}

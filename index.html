@@ -36,6 +36,7 @@
 </head>
 <body>
   <header class="entete">
+    <button class="liste-bouton" id="listeBouton" type="button" aria-controls="listeHeros" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9.5 4v16"/><path class="liste-bouton-plein" d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4v16h-4A2.5 2.5 0 0 1 3 17.5z"/></svg></button>
     <a class="logo" id="homeBtn" href="#" aria-label="Accueil" title="Accueil"><h1 class="site-title" id="siteTitle">Eowea builds</h1></a>
     <nav class="header-nav" id="headerNav" aria-label="Navigation"></nav>
     <div class="search-wrap">
@@ -53,7 +54,7 @@
 
   <main class="layout">
     <!-- La liste a son propre défilement : elle n'allonge plus la page. -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="listeHeros">
       <!-- Le titre suit le rôle choisi, et le nombre suit les filtres et la recherche. -->
       <div class="liste-titre"><h2 class="carte-titre" id="heroesTitle">Héros</h2><span id="resultsCount" aria-live="polite"></span></div>
       <div class="filters" id="roleFilters" aria-label="Filtrer par rôle"></div>
@@ -103,6 +104,9 @@
   <script src="data.js"></script>
   <script src="rotations.js"></script>
   <script src="bannieres.js"></script>
+  <script src="presentations.js"></script>
+  <script src="modele3d.js"></script>
+  <script src="fond3d.js"></script>
   <script src="app.js"></script>
 
 </body>

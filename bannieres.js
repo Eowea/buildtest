@@ -101,3 +101,13 @@ const BANNIERES = {
   zeratul: 160,
   zuljin: 140
 };
+
+/* L'univers d'origine de chaque héros, d'après les fichiers du jeu. Il sert au filtre de
+   l'accueil. Un héros absent de cette liste reste visible tant qu'on ne filtre pas. */
+const UNIVERS = {
+  warcraft: 'kaelthas anduin rehgar luisaile alexstrasza lili malfurion tyrande uther whitemane anubarak arthas chen chogall chromie deathwing etc falstad gall garrosh gazlowe greymane guldan hogger illidan jaina kelthuzad lunara maiev malganis medivh muradin murky ragnaros rexxar samuro stitches sylvanas thrall valeera varian yrel zuljin xalatath'.split(' '),
+  starcraft: 'ltmorales stukov abathur alarak artanis blaze dehaka fenix kerrigan nova probius raynor sgthammer tassadar tychus zagara zeratul'.split(' '),
+  diablo: 'deckard auriel kharazim azmodan cassia diablo imperius johanna leoric liming malthael mephisto nazeebo sonya thebutcher tyrael valla xul'.split(' '),
+  overwatch: 'ana lucio dva genji hanzo junkrat mei tracer zarya'.split(' '),
+  nexus: 'lostvikings orphea qhira'.split(' ')
+};

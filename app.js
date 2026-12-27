@@ -63,7 +63,6 @@
       siteUpdateLabel: { fr: "Mise à jour", en: "Update" },
       updatedBadge: { fr: "Mis à jour", en: "Updated" },
       heroRotationTitle: { fr: "Rotation gratuite", en: "Free Rotation" },
-      heroRotationError: { fr: "Rotation indisponible pour le moment.", en: "Rotation unavailable right now." },
       knownIssues: { fr: "Bugs connus", en: "Known issues" },
       changelogTitle: { fr: "Ce qui a changé", en: "What's new" },
       changelogOpen: { fr: "Voir les changements", en: "See what changed" },
@@ -98,6 +97,25 @@
       previewBuild: { fr: "Voir le rendu", en: "Preview" },
       prevIssue: { fr: "Bug précédent", en: "Previous issue" },
       nextIssue: { fr: "Bug suivant", en: "Next issue" },
+      hideHeroList: { fr: "Cacher la liste des héros", en: "Hide the hero list" },
+      showHeroList: { fr: "Afficher la liste des héros", en: "Show the hero list" },
+      // Écran de sélection de l'accueil.
+      filterRole: { fr: "Rôle :", en: "Role:" },
+      filterUniverse: { fr: "Univers :", en: "Universe:" },
+      sortBy: { fr: "Tri :", en: "Sort:" },
+      sortName: { fr: "A-Z", en: "A-Z" },
+      sortRecent: { fr: "Récents", en: "Recent" },
+      sortNameHint: { fr: "Trier par ordre alphabétique", en: "Sort alphabetically" },
+      sortRecentHint: { fr: "Les builds mis à jour récemment d'abord", en: "Recently updated builds first" },
+      showAllHeroes: { fr: "Tout afficher", en: "Show all" },
+      randomHero: { fr: "Héros au hasard", en: "Random hero" },
+      seeBuild: { fr: "Voir le build", en: "See the build" },
+      difficulty: { fr: "Difficulté", en: "Difficulty" },
+      difficulty1: { fr: "basse", en: "Easy" },
+      difficulty2: { fr: "moyenne", en: "Medium" },
+      difficulty3: { fr: "élevée", en: "Hard" },
+      difficulty4: { fr: "très élevée", en: "Very Hard" },
+      seeBuilds: { fr: "Voir les {n} builds", en: "See the {n} builds" },
     };
 
     /* =========================================================================
@@ -126,6 +144,10 @@ const getInitialLang = () => {
       // liste des héros à ceux où cet auteur a un build, puis les onglets d'un héros
       // à ses seuls builds.
       auteur: null,
+      // Écran de sélection de l'accueil : univers choisi, tri, et rotation gratuite seule.
+      univers: null,
+      tri: 'nom',
+      gratuits: false,
       lang: getInitialLang()
     };
 
@@ -334,7 +356,33 @@ function markEverythingAsSeen(hero) {
       el('heroesNote').textContent = t('heroesNote');
       els.searchInput.placeholder = t('searchPlaceholder');
       document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === state.lang));
+      majListe();
     }
+
+    /* La colonne des héros se cache avec le bouton de l'en-tête, et le choix est retenu.
+       Cachée, elle revient par-dessus la page le temps d'une recherche : les résultats s'y
+       affichent. Un héros choisi, un clic ailleurs ou Échap la referme. */
+    let listeCachee = false;
+    try { listeCachee = localStorage.getItem('eowea_listeCachee') === '1'; } catch (e) { /* navigation privée */ }
+    const layout = document.querySelector('.layout');
+    const listeVisible = () => !listeCachee || layout.classList.contains('liste-provisoire');
+    function majListe() {
+      layout.classList.toggle('liste-cachee', listeCachee);
+      const b = $('listeBouton'), visible = listeVisible(), nom = t(visible ? 'hideHeroList' : 'showHeroList');
+      b.setAttribute('aria-expanded', String(visible));
+      b.setAttribute('aria-label', nom);
+      b.title = nom;
+    }
+    function listeProvisoire(ouverte) { layout.classList.toggle('liste-provisoire', ouverte); majListe(); }
+    $('listeBouton').addEventListener('click', () => {
+      listeCachee = listeVisible();   // le bouton cache ce qu'on voit, même ouvert par la recherche
+      try { localStorage.setItem('eowea_listeCachee', listeCachee ? '1' : '0'); } catch (e) { /* navigation privée */ }
+      listeProvisoire(false);
+      montrerHerosActif();
+    });
+    els.searchInput.addEventListener('input', () => listeProvisoire(!!els.searchInput.value.trim()));
+    document.addEventListener('pointerdown', e => { if (!e.target.closest('.sidebar, .search-wrap, #listeBouton')) listeProvisoire(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') listeProvisoire(false); });
 
     // Pied de page : une phrase et un lien vers la page de contact. Il arrive masqué
     // depuis le HTML pour qu'une bande de panneau vide ne clignote pas au chargement,
@@ -1206,9 +1254,8 @@ const tabsHtml = sortedBuildIndices.map(i => {
 }
 
 function renderHomeVideoSections() {
-  const rotationHtml = STREAMER_CONFIG.showHeroRotation !== false ? renderHeroRotationSection() : '';
   chargerVideosAuto();
-  return `<div class="bloc accueil"><div id="videosAccueil">${contenuVideosAccueil()}</div>${renderDerniersBuilds()}${rotationHtml}${renderListeAuteurs()}</div>`;
+  return `${renderSelection()}<div class="bloc accueil"><div id="videosAccueil">${contenuVideosAccueil()}</div>${renderDerniersBuilds()}${renderListeAuteurs()}</div>`;
 }
 
 // Un lien vers YouTube, mesuré comme ceux des carrousels (même contexte, même chemin).
@@ -1469,43 +1516,173 @@ function currentRotationWindow(today = new Date()) {
   return { start, end, heroIds: entry[2] };
 }
 
-function renderHeroRotationSection() {
-  return `<section class="carte"><h2 class="carte-titre">${t('heroRotationTitle')}<span id="rotationDates"></span></h2><div id="heroRotationBody"></div></section>`;
+/* =========================================================================
+   ÉCRAN DE SÉLECTION — le haut de l'accueil, disposé comme dans le jeu
+
+   Les portraits forment deux ailes de six colonnes autour du héros montré au
+   centre. Cliquer un portrait montre le héros, le bouton du bas ouvre sa fiche.
+   Le survol ouvre la fiche courte du héros (presentations.js), comme dans le jeu ; un
+   modèle 3D pèse environ 1 Mo, on ne le charge qu'au clic. Les filtres et la recherche de l'en-tête éteignent les autres
+   portraits sans déplacer personne ; le tri, lui, change l'ordre.
+
+   Images tirées du jeu : assets/heroes/ronds/<id>.webp, et les modèles 3D de
+   modele3d.js. Un héros qui n'en a pas encore montre son portrait habituel.
+   ========================================================================= */
+const ORDRE_UNIVERS = ['warcraft', 'starcraft', 'diablo', 'overwatch', 'nexus'];
+const NOMS_UNIVERS = { warcraft: 'Warcraft', starcraft: 'StarCraft', diablo: 'Diablo', overwatch: 'Overwatch', nexus: 'Nexus' };
+const universDe = h => typeof UNIVERS === 'undefined' ? null : ORDRE_UNIVERS.find(u => UNIVERS[u].includes(h.id));
+const rotationDuJour = () => STREAMER_CONFIG.showHeroRotation === false ? null : currentRotationWindow();
+const dernierBuild = h => (h.builds || []).map(b => ({ b, r: rangDate((b.updatedAt || {}).fr) })).sort((x, y) => y.r - x.r)[0];
+
+let herosMontre = null;
+
+// Tous les héros dans l'ordre du tri, filtrés ou non : les filtres ne déplacent personne.
+function herosTries() {
+  const liste = visibleHeroes().slice().sort((a, b) => loc(a.name).localeCompare(loc(b.name), state.lang, { sensitivity: 'base' }));
+  if (state.tri !== 'recent') return liste;
+  const rang = new Map(liste.map(h => [h.id, dernierBuild(h)?.r || 0]));
+  return liste.sort((a, b) => rang.get(b.id) - rang.get(a.id));
 }
 
-function renderHeroRotationBody(rotation) {
-  const container = document.getElementById('heroRotationBody');
-  if (!container) return;
-  if (!rotation || !rotation.heroIds || !rotation.heroIds.length) {
-    container.innerHTML = `<div class="empty-state">${t('heroRotationError')}</div>`;
+// Ceux que les filtres et la recherche laissent allumés, dans l'ordre affiché.
+function herosAllumes() {
+  const ok = new Set(filteredHeroes().map(h => h.id)), gratuits = state.gratuits ? rotationDuJour()?.heroIds || [] : null;
+  return herosTries().filter(h => ok.has(h.id) && (!state.univers || universDe(h) === state.univers) && (!gratuits || gratuits.includes(h.id)));
+}
+
+// La place d'une case, en largeurs de portrait depuis le centre : six à gauche, six à
+// droite, chaque rangée décalée d'un demi-portrait pour dessiner les deux ailes.
+function placeCase(i) {
+  const r = Math.floor(i / 12), c = i % 12, pli = Math.abs(4 - r);
+  return `--x:${c < 6 ? -10.9 + pli / 2 + c : 2.9 + (4 - pli) / 2 + c - 6};--y:${r}`;
+}
+
+function renderSelection() {
+  const rotation = rotationDuJour(), gratuits = rotation?.heroIds || [], heros = herosTries();
+  const total = Math.max(96, Math.ceil((heros.length + 1) / 12) * 12);
+  const jour = new Intl.DateTimeFormat(state.lang === 'en' ? 'en-US' : 'fr-FR', { day: 'numeric', month: 'short' });
+  const puce = (attribut, nom, contenu, classe = '') => `<button class="sel-puce${classe}" type="button" ${attribut} title="${esc(nom)}" aria-label="${esc(nom)}">${contenu}</button>`;
+  const cases = heros.map((h, i) => {
+    const nom = loc(h.name), nb = indicesBuildsVisibles(h).length, gratuit = gratuits.includes(h.id);
+    const nouveau = ((h.builds || []).some(b => b.isNew) && !hasSeenBuildUpdate(h)) ? t('updatedBadge') : (h.isNew && !hasSeenHeroEntity(h.id)) ? t('newBadge') : '';
+    const aide = [nom, locRole(h.role), nb > 1 ? `${nb} builds` : '', gratuit ? t('heroRotationTitle') : '', nouveau].filter(Boolean).join(', ');
+    return `<button class="sel-heros" type="button" style="${placeCase(i + 1)}" data-sel="${esc(h.id)}" aria-describedby="selPanneau" aria-label="${esc(aide)}">`
+      + `<img src="assets/heroes/ronds/${esc(h.id)}.webp" alt="" onerror="this.onerror=null;this.src='${esc(h.portrait)}'" />`
+      + (gratuit ? `<i class="sel-gratuit"></i>` : '') + (nouveau ? `<i class="sel-nouveau"></i>` : '')
+      + (nb ? `<b>${nb}</b>` : '') + `</button>`;
+  }).join('');
+  const vides = Array.from({ length: total - heros.length - 1 }, (_, k) => `<span class="sel-vide" style="${placeCase(heros.length + 1 + k)}"></span>`).join('');
+  return `<section class="selection" id="selection" style="--rangs:${total / 12}" aria-label="${esc(t('heroesTitle'))}"><div class="sel-scene">`
+    + `<div class="sel-outils sel-outils-g"><div><span class="sel-legende">${t('filterRole')}</span><div class="sel-puces">${ICONES_ROLES.map(r => puce(`data-sel-role="${r}"`, locRole(r), iconeRole(r))).join('')}</div></div>`
+      + `<div><span class="sel-legende">${t('filterUniverse')}</span><div class="sel-puces">${ORDRE_UNIVERS.map((u, i) => puce(`data-sel-univers="${u}"`, NOMS_UNIVERS[u], `<span class="icone-univers" style="--i:${i}"></span>`)).join('')}</div></div></div>`
+    + `<div class="sel-outils sel-outils-d"><div><span class="sel-legende">${t('sortBy')}</span><div class="sel-puces">${puce('data-sel-tri="nom"', t('sortNameHint'), t('sortName'), ' sel-mot')}${puce('data-sel-tri="recent"', t('sortRecentHint'), t('sortRecent'), ' sel-mot')}</div></div>`
+      + (rotation ? `<div><span class="sel-legende">${t('heroRotationTitle')}</span><div class="sel-puces"><button class="sel-puce sel-mot" type="button" data-sel-gratuits><i class="sel-gratuit"></i>${esc(jour.formatRange(rotation.start, rotation.end))}</button></div></div>` : '')
+      + `<div class="sel-bilan"><span id="selCompte" aria-live="polite"></span><button type="button" id="selTout">${t('showAllHeroes')}</button></div></div>`
+    + `<div class="sel-socle" aria-hidden="true"></div><img class="sel-modele" id="selModele" alt="" />`
+    + `<div class="sel-titre"><h2 id="selNom"></h2><p id="selRole"></p><p id="selInfo"></p></div>`
+    + `<div class="sel-cases"><button class="sel-heros sel-hasard" type="button" style="${placeCase(0)}" id="selHasard" title="${esc(t('randomHero'))}" aria-label="${esc(t('randomHero'))}">?</button>${cases}${vides}</div>`
+    + `<button class="sel-pret" type="button" id="selPret"></button><div class="sel-panneau" id="selPanneau" role="tooltip" hidden></div></div></section>`;
+}
+
+// Montre un héros au centre. L'image n'est posée qu'une fois chargée : l'ancienne reste
+// en place jusque-là, sans éclair vide entre les deux.
+function montrerHeros(h) {
+  if (!h || !$('selection')) return;
+  herosMontre = h.id;
+  if (typeof Fond3D !== 'undefined') Fond3D.poser($('selection'));
+  document.querySelectorAll('.sel-heros').forEach(b => b.classList.toggle('est-montre', b.dataset.sel === h.id));
+  const nb = indicesBuildsVisibles(h).length, date = dernierBuild(h)?.b.updatedAt;
+  $('selNom').textContent = loc(h.name);
+  $('selRole').textContent = locRole(h.role);
+  $('selInfo').textContent = date && loc(date) ? `${t('updatedOn')} ${loc(date)}` : '';
+  $('selPret').textContent = !nb ? t('buildSoon') : nb > 1 ? t('seeBuilds', { n: nb }) : t('seeBuild');
+  // Le portrait ne sert que sans modèle, ou si la 3D ne se charge pas.
+  const scene = document.querySelector('.sel-scene'), image = $('selModele');
+  const portrait = () => { image.src = h.portrait; };
+  if (typeof Scene3D === 'undefined' || !(h.id in MODELES_3D)) { if (typeof Scene3D !== 'undefined') Scene3D.montrer(h.id, scene); scene.classList.remove('est-charge'); return portrait(); }
+  // Le socle bat le temps du chargement ; le héros d'avant s'efface.
+  const attente = setTimeout(() => { if (herosMontre === h.id) scene.classList.add('est-charge'); }, 150);
+  Scene3D.montrer(h.id, scene).then(ok => {
+    clearTimeout(attente);
+    if (herosMontre !== h.id) return;
+    scene.classList.remove('est-charge');
+    if (ok) image.removeAttribute('src'); else portrait();
+  });
+}
+
+// Remet les portraits et les boutons en accord avec les filtres, sans redessiner la grille.
+function majSelection() {
+  if (!$('selection')) return;
+  const allumes = herosAllumes(), ids = new Set(allumes.map(h => h.id));
+  const filtre = !!(state.search.trim() || state.role !== 'all' || state.univers || state.gratuits || state.auteur);
+  document.querySelectorAll('.sel-heros[data-sel]').forEach(b => b.classList.toggle('est-eteint', !ids.has(b.dataset.sel)));
+  const presse = (sel, actif) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', String(actif(b.dataset))));
+  presse('[data-sel-role]', d => d.selRole === state.role);
+  presse('[data-sel-univers]', d => d.selUnivers === state.univers);
+  presse('[data-sel-tri]', d => d.selTri === state.tri);
+  presse('[data-sel-gratuits]', () => state.gratuits);
+  $('selCompte').textContent = allumes.length ? t(allumes.length > 1 ? 'resultsCount' : 'resultsCountSingular', { n: allumes.length }) : t('emptyHeroList');
+  $('selTout').hidden = !filtre;
+  // Le centre ne change qu'au clic. Au repos, il montre le héros dont un build a été
+  // mis à jour en dernier. `selNom` vide : l'écran vient d'être redessiné.
+  const montre = visibleHeroes().find(h => h.id === herosMontre)
+    || visibleHeroes().slice().sort((a, b) => (dernierBuild(b)?.r || 0) - (dernierBuild(a)?.r || 0))[0];
+  if (montre && (montre.id !== herosMontre || !$('selNom').textContent)) montrerHeros(montre);
+}
+
+// La fiche courte d'un héros, à côté de son portrait et vers le centre, comme dans le jeu.
+function montrerPanneau(bouton) {
+  const p = $('selPanneau'), h = bouton && HEROES.find(x => x.id === bouton.dataset.sel);
+  if (!p) return;
+  p.hidden = !h;
+  if (!h) return;
+  const [difficulte, fr, en] = (typeof PRESENTATIONS !== 'undefined' && PRESENTATIONS[h.id]) || [];
+  const nb = indicesBuildsVisibles(h).length, maj = dernierBuild(h)?.b.updatedAt, univers = ORDRE_UNIVERS.indexOf(universDe(h));
+  const sous = [locRole(h.role), difficulte ? `${t('difficulty')}${state.lang === 'en' ? ':' : '\u00a0:'} ${t('difficulty' + difficulte)}` : ''].filter(Boolean).join(' | ');
+  p.innerHTML = `<header>${univers < 0 ? '' : `<span class="icone-univers" style="--i:${univers}"></span>`}<div><strong>${esc(loc(h.name))}</strong><span>${esc(sous)}</span></div></header>`
+    + (fr ? `<p>${esc(state.lang === 'en' ? en : fr)}</p>` : '')
+    + (rotationDuJour()?.heroIds.includes(h.id) ? `<p class="sel-libre"><i class="sel-gratuit"></i>${t('heroRotationTitle')}</p>` : '')
+    + `<p class="sel-suivi">${nb ? `${nb} build${nb > 1 ? 's' : ''}` : t('buildSoon')}${nb && maj && loc(maj) ? `<br>${t('updatedOn')} ${esc(loc(maj))}` : ''}</p>`;
+  // Il reste dans l'écran de sélection, et dans la partie visible de la page.
+  const s = p.parentNode.getBoundingClientRect(), b = bouton.getBoundingClientRect(), ecart = 10;
+  const gauche = b.left + b.width / 2 < s.left + s.width / 2;
+  const haut = Math.min(b.top + b.height / 2, Math.min(innerHeight, s.bottom) - p.offsetHeight - ecart);
+  p.style.left = `${(gauche ? b.right + ecart : b.left - ecart - p.offsetWidth) - s.left}px`;
+  p.style.top = `${Math.max(haut, Math.max(0, s.top) + ecart) - s.top}px`;
+}
+els.detailView.addEventListener('pointerover', e => { if (e.pointerType !== 'touch' && $('selPanneau')) montrerPanneau(e.target.closest('.sel-heros[data-sel]')); });
+els.detailView.addEventListener('pointerleave', () => montrerPanneau(null));
+els.detailView.addEventListener('focusin', e => { if ($('selPanneau')) montrerPanneau(e.target.closest('.sel-heros[data-sel]:focus-visible')); });
+els.detailView.addEventListener('focusout', () => montrerPanneau(null));
+
+function viderFiltresSelection() { state.univers = null; state.gratuits = false; }
+
+els.detailView.addEventListener('click', e => {
+  if (!e.target.closest('#selection')) return;
+  const b = e.target.closest('button');
+  if (!b) return;
+  const d = b.dataset;
+  if (d.sel) { if (d.sel !== herosMontre) montrerHeros(HEROES.find(h => h.id === d.sel)); return; }
+  if (b.id === 'selPret') return goToHero(herosMontre);
+  if (b.id === 'selHasard') {
+    const choix = herosAllumes();
+    if (choix.length) montrerHeros(choix[Math.floor(Math.random() * choix.length)]);
     return;
   }
-  const fmt = new Intl.DateTimeFormat(state.lang === 'en' ? 'en-US' : 'fr-FR', { day: 'numeric', month: 'long' });
-  if ($('rotationDates')) $('rotationDates').textContent = `${fmt.format(rotation.start)} – ${fmt.format(rotation.end)}`;
-
-  // Portraits et noms viennent du site lui-même : un héros de la rotation qui n'y
-  // figure pas encore est simplement ignoré plutôt que d'afficher une case vide.
-  const cardsHtml = rotation.heroIds.map(id => {
-    const h = HEROES.find(x => x.id === id);
-    if (!h) return '';
-    const name = loc(h.name);
-    const inner = `
-      <div class="rotation-hero-portrait" data-fallback="${esc(initials(name))}"><img src="${esc(h.portrait)}" alt="${esc(name)}" loading="lazy" onerror="this.parentNode.classList.add('fallback');this.remove();" /></div>
-      <div class="rotation-hero-name">${esc(name)}</div>`;
-    // Seul un héros qui a sa fiche sur le site est cliquable : les autres sont
-    // dans la rotation du jeu sans avoir encore de page ici.
-    return h.enabled
-      ? `<button class="rotation-hero" type="button" data-hero-id="${esc(h.id)}" title="${esc(name)}">${inner}</button>`
-      : `<div class="rotation-hero">${inner}</div>`;
-  }).filter(Boolean).join('');
-
-  container.innerHTML = `<div class="rotation-hero-grid">${cardsHtml}</div>`;
-}
-
-function loadHeroRotation() {
-  if (!document.getElementById('heroRotationBody')) return;
-  renderHeroRotationBody(currentRotationWindow());
-}
+  if (d.selRole) state.role = state.role === d.selRole ? 'all' : d.selRole;
+  else if (d.selUnivers) state.univers = state.univers === d.selUnivers ? null : d.selUnivers;
+  else if ('selGratuits' in d) state.gratuits = !state.gratuits;
+  else if (d.selTri) {
+    state.tri = d.selTri;
+    $('selection').outerHTML = renderSelection();
+    document.querySelector(`[data-sel-tri="${state.tri}"]`)?.focus({ preventScroll: true });
+  } else if (b.id === 'selTout') {
+    viderFiltresSelection();
+    resetHeroNavigationFilters();
+    if (state.auteur) return choisirAuteur(null);
+  }
+  majSelection();
+});
 
 // Carte "Bugs connus" : une liste de talents choisis à la main dans l'admin, chacun
 // accompagné d'une note écrite pour l'occasion. L'icône garde son infobulle habituelle
@@ -1588,12 +1765,14 @@ function renderDetail() {
   hideFloatingTooltip(true);
   const h=currentHero();
   
-  // Si aucun héros n'est sélectionné, on affiche les carrousels "Dernière vidéo" / "Analyse Patchs".
+  // Aucun héros choisi : l'écran de sélection, puis les vidéos. La colonne des héros
+  // ferait double emploi, site.css la retire avec cette classe.
+  layout.classList.toggle('est-accueil', !h);
   if(!h){
     els.detailView.innerHTML = renderHomeVideoSections();
     bindFloatingTriggers();
     bindComboCarousel();
-    if (STREAMER_CONFIG.showHeroRotation !== false) loadHeroRotation();
+    majSelection();
     return;
   }
   
@@ -2047,7 +2226,7 @@ function choisirAuteur(nom) {
   }
   if (nom) track('auteur/' + normalize(nom).replace(/ /g, '-'), 'Builds de ' + nom);
   renderAll();
-  if (nom) hautDePage();
+  if (nom) { hautDePage(); listeProvisoire(true); }
 }
 
 // Ouvre la fiche d'un héros et amène la vue dessus. Utilisé par la liste des héros
@@ -2066,6 +2245,7 @@ function goToHero(heroId) {
     // gratuite, par exemple) s'ouvre normalement plutôt que de rester invisible.
     if (state.auteur && !heroAUnBuildDe(heroObj, state.auteur)) state.auteur = null;
 
+    listeProvisoire(false);
     track('heros/' + heroId, heroObj.name.fr);
     state.heroId = heroId;
     state.buildIndex = firstBuildIndex(heroObj);
@@ -2082,13 +2262,6 @@ els.heroList.addEventListener('click', (e) => {
     goToHero(btn.dataset.heroId);
 });
 
-// Les portraits de la rotation vivent dans la vue de détail : même délégation, même effet.
-els.detailView.addEventListener('click', (e) => {
-    const btn = e.target.closest('.rotation-hero[data-hero-id]');
-    if (!btn) return;
-    goToHero(btn.dataset.heroId);
-});
-
 // « Voir les builds de : » — un clic choisit l'auteur, un second clic sur le même le retire.
 els.detailView.addEventListener('click', (e) => {
     const puce = e.target.closest('.auteur-puce[data-auteur]');
@@ -2100,6 +2273,9 @@ els.detailView.addEventListener('click', (e) => {
       clearTimeout(searchTimeout);
       searchTimeout = setTimeout(() => {
         state.search = e.target.value;
+
+        // Sur l'accueil, la recherche allume les portraits trouvés ; Entrée ouvre le premier.
+        if (!currentHero()) { majSelection(); return; }
         
         // --- NOUVEAUTÉ : Auto-sélection dès qu'on tape ---
         const matches = filteredHeroes();
@@ -2255,11 +2431,19 @@ els.homeBtn.addEventListener('click', (e) => {
   state.heroId = null;
   state.formId = null;
   state.custom = null;
+  viderFiltresSelection();
   resetHeroNavigationFilters();
   renderAll();
   els.heroList.scrollTop = 0;
   hautDePage();
 });
+    els.searchInput.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || currentHero() || !els.searchInput.value.trim()) return;
+      clearTimeout(searchTimeout);
+      state.search = els.searchInput.value;
+      const premier = herosAllumes()[0];
+      if (premier) { els.searchInput.blur(); goToHero(premier.id); } else majSelection();
+    });
     // « / » place le curseur dans la recherche, sauf si on écrit déjà quelque part.
     document.addEventListener('keydown', e => {
       if (e.key !== '/' || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) return;
