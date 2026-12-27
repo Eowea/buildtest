@@ -110,6 +110,11 @@
       showAllHeroes: { fr: "Tout afficher", en: "Show all" },
       randomHero: { fr: "Héros au hasard", en: "Random hero" },
       seeBuild: { fr: "Voir le build", en: "See the build" },
+      gpuOffTitle: { fr: "Accélération matérielle non utilisée", en: "Hardware acceleration is not in use" },
+      gpuOffLight: { fr: "Les héros s'affichent en qualité réduite.", en: "Heroes are shown in low quality." },
+      gpuOffNone: { fr: "Les héros s'affichent en image, sans 3D.", en: "Heroes are shown as pictures, without 3D." },
+      gpuOffHelp: { fr: "Elle s'active dans les paramètres du navigateur.", en: "You can turn it on in the browser settings." },
+      closeMessage: { fr: "Fermer le message", en: "Close the message" },
       difficulty: { fr: "Difficulté", en: "Difficulty" },
       difficulty1: { fr: "basse", en: "Easy" },
       difficulty2: { fr: "moyenne", en: "Medium" },
@@ -1581,7 +1586,20 @@ function renderSelection() {
     + `<div class="sel-socle" aria-hidden="true"></div><img class="sel-modele" id="selModele" alt="" />`
     + `<div class="sel-titre"><h2 id="selNom"></h2><p id="selRole"></p><p id="selInfo"></p></div>`
     + `<div class="sel-cases"><button class="sel-heros sel-hasard" type="button" style="${placeCase(0)}" id="selHasard" title="${esc(t('randomHero'))}" aria-label="${esc(t('randomHero'))}">?</button>${cases}${vides}</div>`
-    + `<button class="sel-pret" type="button" id="selPret"></button><div class="sel-panneau" id="selPanneau" role="tooltip" hidden></div></div></section>`;
+    + `<button class="sel-pret" type="button" id="selPret"></button><div class="sel-panneau" id="selPanneau" role="tooltip" hidden></div>${renderAlerteGpu()}</div></section>`;
+}
+
+// Prévient que la 3D est allégée (ou absente) faute d'accélération matérielle ; voir moteur3D (modele3d.js).
+// Fermé, le message ne revient que si l'accélération a été rétablie puis coupée de nouveau.
+function renderAlerteGpu() {
+  const m = typeof moteur3D === 'undefined' ? 'carte' : moteur3D();
+  try {
+    if (m === 'carte') localStorage.removeItem('eowea_alerteGpu');
+    else if (localStorage.getItem('eowea_alerteGpu') === '1') return '';
+  } catch (e) { /* navigation privée */ }
+  if (m === 'carte') return '';
+  return `<div class="sel-alerte" id="selAlerte" role="status"><p><strong>${t('gpuOffTitle')}</strong> ${t(m === 'rien' ? 'gpuOffNone' : 'gpuOffLight')} ${t('gpuOffHelp')}</p>`
+    + `<button type="button" id="selAlerteFermer" aria-label="${esc(t('closeMessage'))}" title="${esc(t('closeMessage'))}">&times;</button></div>`;
 }
 
 // Montre un héros au centre. L'image n'est posée qu'une fois chargée : l'ancienne reste
@@ -1664,6 +1682,10 @@ els.detailView.addEventListener('click', e => {
   const d = b.dataset;
   if (d.sel) { if (d.sel !== herosMontre) montrerHeros(HEROES.find(h => h.id === d.sel)); return; }
   if (b.id === 'selPret') return goToHero(herosMontre);
+  if (b.id === 'selAlerteFermer') {
+    try { localStorage.setItem('eowea_alerteGpu', '1'); } catch (e) { /* navigation privée */ }
+    return $('selAlerte').remove();
+  }
   if (b.id === 'selHasard') {
     const choix = herosAllumes();
     if (choix.length) montrerHeros(choix[Math.floor(Math.random() * choix.length)]);

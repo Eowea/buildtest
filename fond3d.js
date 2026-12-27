@@ -24,6 +24,7 @@ const Fond3D = (() => {
   // Les trois couronnes de l'anneau, en tours par seconde.
   const TOURS = { 2: 0.03, 3: 0.06, 5: -0.03 };
   const IMAGES = 30;      // images par seconde : tout défile lentement
+  let leger = false;      // sans accélération matérielle : décor fixe, dessiné une fois par taille de fenêtre
   let rendu, scene, cam, groupe, textures, temps = { value: 0 }, pret, boite, oeil, vu = false, boucle = 0, dernier = 0;
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const f = x => { const s = String(+x.toFixed(4)); return /[.e]/.test(s) ? s : s + '.0'; };
@@ -99,6 +100,8 @@ vec4 x=texture2D(t0,(q+0.5+vec2(mod(vC.x,4.0),floor(vC.x/4.0)))/vec2(4.0,2.0));f
   }
 
   async function preparer() {
+    leger = moteur3D() === 'processeur';
+    if (moteur3D() === 'rien') throw new Error('WebGL absent');
     await Scene3D.trois();
     const lire = (n, m) => fetch(RAC + n).then(r => { if (!r.ok) throw new Error(n); return r[m](); });
     const [L, bin] = await Promise.all([lire('fond.json', 'json'), lire('fond.bin', 'arrayBuffer')]);
@@ -107,8 +110,8 @@ vec4 x=texture2D(t0,(q+0.5+vec2(mod(vC.x,4.0),floor(vC.x/4.0)))/vec2(4.0,2.0));f
     const charge = new THREE.ImageBitmapLoader().setOptions({ premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), tex = {};
     await Promise.all(noms.map(async n => { const t = new THREE.Texture(await charge.loadAsync(RAC + n + '.webp')); t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; if (/^(gradsmooth1|cleanvertical)/.test(n)) { t.minFilter = THREE.LinearFilter; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; } else t.anisotropy = 8; t.needsUpdate = true; tex[n] = t; }));
     textures = tex;
-    rendu = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
-    rendu.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    rendu = new THREE.WebGLRenderer({ antialias: !leger, alpha: false, powerPreference: 'low-power' });
+    rendu.setPixelRatio(leger ? 0.75 : Math.min(devicePixelRatio, 1.5));
     rendu.domElement.className = 'sel-fond'; rendu.domElement.setAttribute('aria-hidden', 'true');
     scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(43, 1, 0.1, 600);
     const pente = 1.432791 * Math.PI / 180, dist = 90.7, cible = [0, 3.337, -49.473];
@@ -163,7 +166,7 @@ vec4 x=texture2D(t0,(q+0.5+vec2(mod(vC.x,4.0),floor(vC.x/4.0)))/vec2(4.0,2.0));f
   function image(t) {
     boucle = 0;
     if (!rendu.domElement.isConnected) { vu = false; return; }
-    if (t - dernier >= 1000 / IMAGES - 2) { temps.value += Math.min(0.1, (t - dernier) / 1000) * (calme ? 0 : 1); dernier = t; if (cadrer()) rendu.render(scene, cam); }
+    if (t - dernier >= 1000 / IMAGES - 2) { temps.value += Math.min(0.1, (t - dernier) / 1000) * (calme ? 0 : 1); dernier = t; const avant = rendu.domElement.dataset.cadre; if (cadrer() && !(leger && avant === rendu.domElement.dataset.cadre)) rendu.render(scene, cam); }
     if (vu) boucle = requestAnimationFrame(image);
   }
   function marche(oui) { vu = oui; if (oui && !boucle) boucle = requestAnimationFrame(image); }

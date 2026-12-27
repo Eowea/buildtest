@@ -53,6 +53,21 @@ const ANGLE_3D = { sgthammer: -0.5 };
 // L'écran du jeu joue la pose au ralenti, à mi-vitesse, sauf pour ces héros.
 const PLEINE_VITESSE_3D = new Set(['anduin', 'blaze', 'deathwing', 'hogger', 'liming', 'mei', 'xalatath']);
 
+// Qui dessine la 3D : 'carte' (accélération matérielle), 'processeur' (elle est coupée : tout est
+// allégé, ici et dans fond3d.js) ou 'rien' (pas de WebGL : les portraits remplacent les modèles).
+let moteur;
+function moteur3D() {
+  if (moteur) return moteur;
+  const contexte = o => { const c = document.createElement('canvas'); return c.getContext('webgl2', o) || document.createElement('canvas').getContext('webgl', o); };
+  const g = contexte();
+  if (!g) return moteur = 'rien';
+  const x = g.getExtension('WEBGL_debug_renderer_info'), nom = g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER);
+  const strict = contexte({ failIfMajorPerformanceCaveat: true });
+  moteur = strict && !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(nom) ? 'carte' : 'processeur';
+  [g, strict].forEach(c => { const p = c && c.getExtension('WEBGL_lose_context'); if (p) p.loseContext(); });
+  return moteur;
+}
+
 const Scene3D = (() => {
 const CDN = 'https://cdn.jsdelivr.net/npm/three@0.147.0/';
 // Le jeu n'a pas de vrai métal : à pleine valeur, les héros sombres viraient au noir.
@@ -62,7 +77,9 @@ const ENV = 0.24;
 // focale, hauteur de l'œil au-dessus du cercle du sol, largeur de ce cercle (le socle du site).
 const CAMERA = { y: 1.5, z: 6.755, focale: 1396, oeil: 333, large: 520 };
 const REFLET = 0.55;
-let pret = null, renderer, scene, camera, pivot, anneau = null, miroir, sol, cadre = '', model = null, mixers = [], gltf, horloge, demande = 0, visible = false, oeil = null;
+// Sans accélération matérielle : moins de points, d'images et de détails, ni ombre ni reflet.
+const LEGER = { points: 0.6, images: 20, texture: 256 };
+let pret = null, renderer, scene, camera, pivot, anneau = null, miroir, sol, cadre = '', model = null, mixers = [], gltf, horloge, demande = 0, visible = false, oeil = null, leger = false, dernier = 0;
 const modeles = new Map(), texCache = new Map();
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const script = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.append(s); });
@@ -78,13 +95,15 @@ let lib;
 const trois = () => lib = lib || script(CDN + 'build/three.min.js');
 
 async function preparer() {
+  if (moteur3D() === 'rien') throw new Error('WebGL absent');
+  leger = moteur3D() === 'processeur';
   await trois();
   await Promise.all([script(CDN + 'examples/js/loaders/GLTFLoader.js'), script(CDN + 'examples/js/environments/RoomEnvironment.js')]);
   initEffets();
-  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer = new THREE.WebGLRenderer({ antialias: !leger, alpha: true });
+  renderer.setPixelRatio(leger ? LEGER.points : Math.min(devicePixelRatio, 2));
   renderer.outputEncoding = THREE.sRGBEncoding; renderer.autoClear = false;
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = !leger;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.64;
@@ -153,13 +172,15 @@ function cadrer(c) {
 function image() {
   const c = renderer.domElement;
   if (!c.isConnected) { renderer.setAnimationLoop(null); visible = false; return; }
+  if (leger) { const t = performance.now(); if (t - dernier < 1000 / LEGER.images - 8) return; dernier = t; }
   if (!cadrer(c)) return;
   const dt = Math.min(horloge.getDelta(), 0.1);
   if (!calme) mixers.forEach(m => m.update(dt));
   if (model) fxUpdate(calme ? 0 : dt);
   if (anneau) { anneau.userData.avancer(calme ? 0 : dt); anneau.visible = false; }
-  renderer.setRenderTarget(sol.cible); renderer.clear(); renderer.render(scene, miroir);
-  renderer.setRenderTarget(null); renderer.clear(); renderer.render(sol.scene, sol.cam);
+  if (!leger) { renderer.setRenderTarget(sol.cible); renderer.clear(); renderer.render(scene, miroir); }
+  renderer.setRenderTarget(null); renderer.clear();
+  if (!leger) renderer.render(sol.scene, sol.cam);
   if (anneau) anneau.visible = true;
   renderer.render(scene, camera);
 }
@@ -173,12 +194,23 @@ function jouer(j, vitesse) {
   return m;
 }
 
+// Réduit les textures d'un modèle avant leur premier usage.
+async function alleger(s) {
+  const T = new Set();
+  s.traverse(c => { if (c.isMesh) [].concat(c.material).forEach(m => Object.values(m).forEach(v => { if (v && v.isTexture && v.image) T.add(v); })); });
+  await Promise.all([...T].map(async t => {
+    const i = t.image, k = LEGER.texture / Math.max(i.width, i.height);
+    if (k < 1) t.image = await createImageBitmap(i, { resizeWidth: Math.round(i.width * k), resizeHeight: Math.round(i.height * k), resizeQuality: 'medium', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  }));
+}
+
 // Le modèle d'un héros : un seul fichier, ou plusieurs côte à côte (Vikings perdus).
 function charger(id) {
   if (!modeles.has(id)) modeles.set(id, Promise.all([
     Promise.all((FICHIERS_3D[id] || [id]).map(f => gltf.loadAsync(`assets/heroes/3d/${f}.glb`))),
     MODELES_3D[id] ? fetch(`assets/heroes/3d/${id}.json`).then(r => r.json()) : null
-  ]).then(([parts, effets]) => {
+  ]).then(async ([parts, effets]) => {
+    if (leger) await Promise.all(parts.map(g => alleger(g.scene)));
     const o = new THREE.Group(), places = PLACES_3D[id] || 1;
     const joues = parts.map((g, i) => {
       const [taille, x = 0, haut = 0, avant = 0, angle = 0] = places[i] || [places], s = g.scene;
