@@ -1156,22 +1156,22 @@ function lienVideo(v, contexte, classe, interieur) {
   return `<a class="${classe}" data-yt-id="${esc(id)}" data-video-track="${esc(videoSlug(v, id, contexte))}" data-video-title="${esc(videoTitreStable(v, id))}" href="https://www.youtube.com/watch?v=${esc(id)}" target="_blank" rel="noopener noreferrer">${interieur}</a>`;
 }
 
-// La dernière vidéo en grand ; l'analyse du patch et les précédentes en liste à côté.
+// La dernière vidéo et l'analyse du patch côte à côte, les précédentes en rangée dessous.
 function contenuVideosAccueil() {
   const [derniere, ...autres] = videosDeSource(SOURCES_VIDEOS[0]).filter(idVideo);
   const patchs = videosDeSource(SOURCES_VIDEOS[1]).filter(idVideo);
   if (!derniere && !patchs.length) return `<div class="empty-state">${t('noVideosYet')}</div>`;
   // Toutes les vidéos n'ont pas de miniature haute définition : YouTube renvoie alors
   // une image grise de 120 px, qu'on remplace par la miniature ordinaire.
-  const grande = v => lienVideo(v, 'derniere', 'video-grande',
+  const grande = (v, contexte) => lienVideo(v, contexte, 'video-grande',
     `<img src="https://i.ytimg.com/vi/${esc(idVideo(v))}/maxresdefault.jpg" alt="" onload="if(this.naturalWidth<=120)this.src='${ytThumb(idVideo(v))}'" onerror="this.onerror=null;this.src='${ytThumb(idVideo(v))}'" /><span class="video-titre">${esc(loc(v.title))}</span>`);
   const ligne = contexte => v => lienVideo(v, contexte, 'video-ligne', `<img src="${ytThumb(idVideo(v))}" alt="" loading="lazy" /><span>${esc(loc(v.title))}</span>`);
+  const cadre = (titre, contenu) => `<section class="carte"><h2 class="carte-titre">${titre}</h2>${contenu}</section>`;
   return `<div class="videos-accueil">`
-    + (derniere ? `<section><h2 class="section-title">${t('latestVideoTitle')}</h2>${grande(derniere)}</section>` : '')
-    + `<section>`
-      + (patchs.length ? `<h2 class="section-title">${t('patchAnalysisTitle')}</h2>${patchs.map(ligne('patch')).join('')}` : '')
-      + (autres.length ? `<h2 class="section-title">${t('previousVideos')}</h2>${autres.slice(0, 3).map(ligne('derniere')).join('')}` : '')
-    + `</section></div>`;
+      + (derniere ? cadre(t('latestVideoTitle'), grande(derniere, 'derniere')) : '')
+      + (patchs.length ? cadre(t('patchAnalysisTitle'), grande(patchs[0], 'patch') + patchs.slice(1).map(ligne('patch')).join('')) : '')
+    + `</div>`
+    + (autres.length ? cadre(t('previousVideos'), `<div class="videos-rangee">${autres.slice(0, 3).map(ligne('derniere')).join('')}</div>`) : '');
 }
 
 /* Les builds touchés le plus récemment, un par héros. L'ordre vient de la date
@@ -1188,7 +1188,7 @@ function renderDerniersBuilds() {
     return plus && plus.r ? plus : null;
   }).filter(Boolean).sort((a, b) => b.r - a.r).slice(0, 4);
   if (!liste.length) return '';
-  return `<section><h2 class="section-title">${t('latestBuilds')}</h2><div class="recents">${liste.map(({ h, i, b }) => {
+  return `<section class="carte"><h2 class="carte-titre">${t('latestBuilds')}</h2><div class="recents">${liste.map(({ h, i, b }) => {
     const ban = banniereDe(h);
     return `<button type="button" class="recent" style="--teinte:${ban.teinte}" data-recent-hero="${esc(h.id)}" data-recent-build="${i}"><img class="${ban.classe}" src="${esc(ban.src)}" alt="" loading="lazy" />`
       + `<strong>${esc(loc(h.name))}</strong><span>${esc(loc(b.label))}</span><span>${esc(loc(b.updatedAt))}</span></button>`;
@@ -1264,8 +1264,8 @@ function renderListeAuteurs() {
     return `<button class="auteur-puce${actif ? ' active' : ''}" type="button" data-auteur="${esc(a.nom)}" aria-pressed="${actif}">`
       + `<span class="auteur-nom">${esc(a.nom)}</span><span class="auteur-nb">${esc(nb)}</span></button>`;
   }).join('');
-  return `<section class="auteurs-section">`
-    + `<h2 class="section-title">${esc(t('seeBuildsBy'))}</h2>`
+  return `<section class="carte auteurs-section">`
+    + `<h2 class="carte-titre">${esc(t('seeBuildsBy'))}</h2>`
     + `<div class="auteurs-liste">${puces}</div>`
     + `</section>`;
 }
@@ -1408,7 +1408,7 @@ function currentRotationWindow(today = new Date()) {
 }
 
 function renderHeroRotationSection() {
-  return `<section><h2 class="section-title">${t('heroRotationTitle')}<span id="rotationDates"></span></h2><div id="heroRotationBody"></div></section>`;
+  return `<section class="carte"><h2 class="carte-titre">${t('heroRotationTitle')}<span id="rotationDates"></span></h2><div id="heroRotationBody"></div></section>`;
 }
 
 function renderHeroRotationBody(rotation) {
