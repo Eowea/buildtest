@@ -139,9 +139,7 @@ h1, h2, h3, h4 { line-height: 1.15; font-weight: 800; }
 .list-badge { margin-left: auto; padding: 2px 8px; border-radius: 4px; background: #0d2a20e6; }
 
 /* ── Bannière du héros ── */
-/* Les cadres de la fiche prennent une pointe de la couleur du héros, mêlée à l'indigo du site. */
-.fiche-heros { --cadre: color-mix(in oklab, #4d459a 35%, hsl(var(--teinte) 45% 45%)); --bandeau-haut: color-mix(in oklab, #2a2563 40%, hsl(var(--teinte) 55% 30%)); --carte-haute: color-mix(in oklab, #1f1b4d 50%, hsl(var(--teinte) 55% 23%)); --carte: color-mix(in oklab, #16133b 72%, hsl(var(--teinte) 55% 18%)); --trait: color-mix(in oklab, #37316f 45%, hsl(var(--teinte) 40% 38%)); }
-.banniere { position: relative; height: 208px; margin-top: 24px; overflow: hidden; border: 1px solid var(--cadre); border-radius: 10px; box-shadow: 0 10px 26px #0005; background: linear-gradient(100deg, hsl(var(--teinte) 45% 17%), hsl(var(--teinte) 55% 32%) 62%, hsl(var(--teinte) 50% 22%)); }
+.banniere { position: relative; height: 208px; margin-top: 24px; overflow: hidden; border: 1px solid hsl(var(--teinte) 42% 44%); border-radius: 10px; box-shadow: 0 10px 26px #0005; background: linear-gradient(100deg, hsl(var(--teinte) 45% 17%), hsl(var(--teinte) 55% 32%) 62%, hsl(var(--teinte) 50% 22%)); }
 .banniere-texte { position: relative; height: 100%; padding: 0 28px; display: flex; flex-direction: column; justify-content: center; }
 .banniere .art { position: absolute; right: 0; bottom: 0; height: 100%; width: auto; max-width: none; }
 .banniere .art-portrait { right: 48px; bottom: 20px; height: 168px; width: 152px; object-fit: cover; clip-path: var(--hexa); }
@@ -213,7 +211,7 @@ h1, h2, h3, h4 { line-height: 1.15; font-weight: 800; }
 .spell-name { min-height: 21px; }
 .bullet-list { display: grid; gap: 14px; }
 .bullet-list li { position: relative; padding-left: 24px; }
-.bullet-list li::before { content: ''; position: absolute; left: 0; top: 6px; width: 11px; height: 12px; background: hsl(var(--teinte) 80% 68%); clip-path: var(--hexa); }
+.bullet-list li::before { content: ''; position: absolute; left: 0; top: 6px; width: 11px; height: 12px; background: hsl(250 80% 68%); clip-path: var(--hexa); }
 .floating-demo { margin-top: 12px; border-radius: 6px; overflow: hidden; max-width: 420px; }
 .floating-demo img, .floating-demo video, .floating-demo iframe { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 0; }
 
