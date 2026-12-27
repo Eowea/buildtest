@@ -26,7 +26,10 @@ const MODELES_3D = {
 };
 
 // Héros dont le modèle n'est pas <id>.glb : D.Va se tient devant son robot, les Vikings sont trois.
-const FICHIERS_3D = { dva: ['dva', 'dvapilote'], lostvikings: ['erik', 'olaf', 'baleog'], rexxar: ['rexxar', 'misha'], ragnaros: ['ragnaros', 'ragsocle'] };
+const FICHIERS_3D = { dva: ['dva', 'dvapilote'], lostvikings: ['erik', 'olaf', 'baleog'], rexxar: ['rexxar', 'misha'], ragnaros: ['ragnaros', 'ragsocle'],
+  deckard: ['deckard', 'livre'], gall: ['gall', 'orbegall'] };
+// Objets que le héros porte : leur attache sur le modèle, et leur échelle à l'écran.
+const PORTES_3D = { livre: ['Ref_Hand_Left', 1], orbegall: ['Ref_Weapon_Left', 0.6] };
 // Taille et place de chaque héros à l'écran « Jouer » du jeu (scènes heroselect<Héros>) : son échelle,
 // ou une ligne [échelle, x, hauteur, vers la caméra, angle] par fichier. Ne pas les égaliser : Probius est petit.
 const PLACES_3D = {
@@ -52,11 +55,15 @@ const PLACES_3D = {
 const LUEUR_3D = {
   1: ['anduin_base', 'anduincard', 'auriel_base', 'lostbaleog_base', 'dva_base', 'losterik_base', 'steak', 'greymane_base', 'jaina_base',
     'medivh_base', 'storm_pet_rexxarmisha_base', 'lostolaf_base', 'lostolafturkey', 'orphea_base', 'ragnaros_base', 'sgthammertreads_base',
-    'sgthammerbama_base', 'stukov_base', 'd2necrom_base', 'zarya_base'],
+    'stukov_base', 'd2necrom_base', 'zarya_base', 'storm_hero_ragnarosskirt_base_diff'],
+  0.5: ['sgthammerbama_base'],
+  1.8: ['d2amazonf_base'],
+  2.3: ['tychus_base_v13', 'stitches', 'tyrael'],
   1.5: ['ana_base', 'diablo_base_v01', 'garrosh_base', 'genji_base'],
-  3: ['anubarak_base', 'junkrat_base', 'storm_malfurion', 'nova_base_v05'],
-  9: ['d2amazonf_base']
+  3: ['anubarak_base', 'junkrat_base', 'storm_malfurion', 'nova_base_v05', 'storm_fx_deckard_base_ability_diff']
 };
+// Textures que le jeu éclaircit un peu (× 1,15).
+const CLAIRS_3D = ['tychus_base_v13', 'stitches', 'tyrael'];
 // Angle de départ, quand le menu du jeu ne montre pas le héros de face.
 const ANGLE_3D = { sgthammer: -0.5 };
 // L'écran du jeu joue la pose au ralenti, à mi-vitesse, sauf pour ces héros.
@@ -219,7 +226,8 @@ async function eclairer(m) {
   const uS = { value: null };
   // Reflets : couleur (au quart de sa force) et, en transparence, leur finesse. Superflus sans accélération matérielle.
   const brille = !!spec && !leger;
-  const nom = spec && spec.replace(/^storm_hero_|_spec$/g, '');
+  const nom = spec ? spec.replace(/^storm_hero_|_spec$/g, '') : m.map.name;
+  if (CLAIRS_3D.includes(nom)) m.color.multiplyScalar(1.15);
   m.emissiveIntensity = FORCES.lueur * +(Object.keys(LUEUR_3D).find(k => LUEUR_3D[k].includes(nom)) || 2);
   m.roughnessMap = m.metalnessMap = null; m.toneMapped = false;
   m.onBeforeCompile = p => {
@@ -270,13 +278,15 @@ function charger(id) {
     const o = new THREE.Group(), places = PLACES_3D[id] || 1;
     const joues = parts.map((g, i) => {
       const [taille, x = 0, haut = 0, avant = 0, angle = 0] = places[i] || [places], s = g.scene;
-      s.scale.multiplyScalar(taille); s.position.set(x, haut, avant); s.rotation.y += angle; o.add(s);
+      const porte = PORTES_3D[FICHIERS_3D[id] && FICHIERS_3D[id][i]], main = porte && parts[0].scene.getObjectByName(porte[0]);
+      if (main) { s.scale.multiplyScalar(porte[1] / parts[0].scene.scale.x); s.rotation.set(Math.PI / 2, Math.PI / 2, 0); main.add(s); } // axes d'une attache du jeu
+      else { s.scale.multiplyScalar(taille); s.position.set(x, haut, avant); s.rotation.y += angle; o.add(s); }
       // La pose, et parfois la boucle permanente du jeu (ailes, drone, lune) qui joue par-dessus.
       return { racine: s, clips: g.animations };
     });
     const attentes = [];
     o.traverse(c => { if (!c.isMesh) return; c.castShadow = c.receiveShadow = true; c.frustumCulled = false; [].concat(c.material).forEach(m => { if (m.transparent) { m.depthWrite = false; c.castShadow = false; } if ('envMapIntensity' in m) { if (m.name === 'Embleme') Object.assign(m, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
-      if (m.map && (m.roughnessMap || m.name === 'Embleme')) attentes.push(eclairer(m)); else { m.envMapIntensity = ENV; m.metalness *= METAL; } } }); });
+      if (m.map && !(m.transparent && m.name !== 'Embleme')) attentes.push(eclairer(m)); else { m.envMapIntensity = ENV; m.metalness *= METAL; } } }); });
     await Promise.all(attentes);
     return { o, joues, effets };
   }).catch(e => { modeles.delete(id); throw e; }));
@@ -359,7 +369,7 @@ let fx=[],fxTime=0;
 let _v,_w,_c,_s,_o,_q;
 function fxClear(){fx.forEach(f=>{if(f.mesh){(f.mesh.parent||scene).remove(f.mesh);f.mesh.geometry.dispose()}f.mats.forEach(m=>m.dispose())});fx=[]}
 function fxTexUrl(skin,v,name){return (v&&v.fxTex&&v.fxTex[name])||(skin.fxTex||{})[name]}
-function fxIsDark(d){return d.color&&Math.max(...d.color)<0.5}
+function fxIsDark(d){return d.normal||d.color&&Math.max(...d.color)<0.5}
 function fxMaterial(d){
  const u={uT:{value:0},uSeuil:{value:d.seuil||0},uGain:{value:d.gain||(d.kind==='ribbon'?1.1:1.0)},uRib:{value:d.kind==='ribbon'},uNormal:{value:fxIsDark(d)},
   uC:{value:new THREE.Color(...(d.color||[1,1,1]))},uFlip:{value:new THREE.Vector2(...(d.flip&&d.flip[0]>1?d.flip:[0,0]))}};
@@ -436,17 +446,32 @@ vec3 stars=texture2D(tE,uv).rgb*1.6*ndv*ndv;
 vec3 col=vec3(0.006,0.004,0.016)+stars*uI+uC*(pow(fr,2.5)*0.9+pow(fr,7.0)*1.8);
 gl_FragColor=vec4(col,1.0);}`});
 }
-// Boule d'encre de Gall : sphère sombre et translucide, remous et bord violets éclairés par le dessous.
+// Boule d'encre de Gall (matériaux Ink et 07 - Default du jeu) : une peau sombre qui ondule, violette sur les bords,
+// et des taches vives là où les vagues qui la parcourent font face à la caméra.
 function fxEncreMaterial(d){
- return fxBlend(new THREE.ShaderMaterial({uniforms:{uT:{value:0},tE:{value:null},tA1:{value:null},uC:{value:new THREE.Color(...d.color)}},
-  vertexShader:`varying vec3 vN,vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.0);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,
-  fragmentShader:`uniform sampler2D tE,tA1;uniform vec3 uC;uniform float uT;varying vec3 vN,vV;
-void main(){vec3 n=normalize(vN);float fr=1.0-clamp(dot(n,normalize(vV)),0.0,1.0),bas=smoothstep(-0.35,0.95,-n.y);
-vec2 uv=n.xy*0.42;float flou=texture2D(tA1,uv*0.6+vec2(uT*0.03,-uT*0.05)).r;
-float r=texture2D(tA1,uv+vec2(flou*0.55-uT*0.04,uT*0.06)).r;
-float remous=smoothstep(0.5,0.66,r)*smoothstep(-0.5,0.4,-n.y);
-vec3 col=texture2D(tE,n.xy*0.35+0.5+vec2(uT*0.01,0.0)).rgb*0.35+uC*(pow(fr,1.1)*bas*2.0+remous*1.1)+vec3(0.7,0.55,0.8)*pow(fr,3.0)*bas*bas;
-float al=mix(0.8,0.95,max(remous,bas*0.6));gl_FragColor=vec4(col*al,al);}`}),true);
+ return fxBlend(new THREE.ShaderMaterial({extensions:{derivatives:true},uniforms:{uT:{value:0},uPush:{value:0},t0:{value:null},t1:{value:null}},
+  vertexShader:`#include <common>
+#include <skinning_pars_vertex>
+varying vec2 vUv;varying vec3 vN,vP;
+void main(){vUv=uv;
+#include <skinbase_vertex>
+#include <beginnormal_vertex>
+#include <skinnormal_vertex>
+#include <defaultnormal_vertex>
+vN=transformedNormal;
+#include <begin_vertex>
+#include <skinning_vertex>
+#include <project_vertex>
+vP=mvPosition.xyz;}`,
+  fragmentShader:`uniform sampler2D t0,t1;uniform float uT;varying vec2 vUv;varying vec3 vN,vP;
+void main(){vec3 n=normalize(vN),v=normalize(-vP);float fr=1.0-clamp(dot(n,v),0.0,1.0),bas=smoothstep(-0.3,0.9,-n.y);
+vec2 w=(texture2D(t1,vUv*vec2(1.0,2.0)+vec2(uT*0.24,-uT*0.24)).rg-0.5)*2.0;
+vec3 px=dFdx(vP),py=dFdy(vP);vec2 ux=dFdx(vUv),uy=dFdy(vUv);vec3 T=normalize(px*uy.y-py*ux.y+1e-6),B=normalize(py*ux.x-px*uy.x+1e-6);
+float face=dot(normalize(n+T*w.x+B*w.y),v);
+float tache=smoothstep(0.955,0.99,face)*smoothstep(-0.35,0.25,-n.y);
+vec3 col=texture2D(t0,gl_FragCoord.xy*0.004+vec2(0.0,uT*0.015)).rgb*0.45+vec3(0.22,0.0,0.31)*pow(fr,1.1)
++vec3(0.48,0.10,1.0)*(pow(fr,1.6)*bas*1.9+tache*0.9)+vec3(0.5,0.4,0.5)*pow(fr,3.0)*bas*bas;
+gl_FragColor=vec4(col,1.0);}`}),true);
 }
 function fxSetTextures(skin,v){
  fx.forEach(f=>{
@@ -466,12 +491,12 @@ function fxBuild(obj,skin,v){
  (skin&&skin.fx||[]).forEach(d=>{
   if(d.kind==='defile'){ // la texture d'un matériau ordinaire avance (flammes de la jupe de Ragnaros)
    const T=new Set();
-   obj.traverse(c=>{if(c.isMesh&&c.material.name===d.material){c.material.emissiveIntensity=2.2;c.material.envMapIntensity=0;['map','emissiveMap'].forEach(k=>{if(c.material[k])T.add(c.material[k])})}});
+   obj.traverse(c=>{if(c.isMesh&&c.material.name===d.material){['map','emissiveMap'].forEach(k=>{if(c.material[k])T.add(c.material[k])})}});
    fx.push({d,mats:[],textures:[...T]});return}
   if(d.kind==='mesh'){
    const mats=[],hits=[];
    obj.traverse(c=>{if(c.isMesh&&c.material&&c.material.name===d.material)hits.push(c)});
-   hits.forEach(c=>{const m=fxMeshMaterial(d);m.name=d.material;c.material=m; // le nom sert à le retrouver quand on revient sur ce héros
+   hits.forEach(c=>{const m=d.encre?fxEncreMaterial(d):fxMeshMaterial(d);m.name=d.material;c.material=m; // le nom sert à le retrouver quand on revient sur ce héros
    
     // second jeu de coordonnées (masques, contours) sous un nom à nous
     c.geometry.setAttribute('uvB',c.geometry.attributes.uv2||c.geometry.attributes.uv);c.castShadow=false;c.renderOrder=d.order??9;mats.push(m);
@@ -489,7 +514,7 @@ function fxBuild(obj,skin,v){
   const ici=d.node||'fx_'+d.place;let node=obj.getObjectByName(ici);
   if(!node&&d.place){node=new THREE.Object3D();node.name=ici;node.position.set(...d.place);obj.add(node)} // fixe devant le héros, sans suivre un os
   if(!node)return;
-  if(d.kind==='orb'){const m=d.encre?fxEncreMaterial(d):fxOrbMaterial(d),mesh=new THREE.Mesh(new THREE.SphereGeometry(d.radius,48,32),m);
+  if(d.kind==='orb'){const m=fxOrbMaterial(d),mesh=new THREE.Mesh(new THREE.SphereGeometry(d.radius,48,32),m);
    mesh.renderOrder=9;node.add(mesh);fx.push({d,node,mesh,mats:[m]});return}
   const n=d.kind==='ribbon'?64:Math.max(4,Math.min(d.max||30,64));
   const g=new THREE.BufferGeometry();
@@ -531,8 +556,8 @@ function fxUpdate(dt){
    if(d.billboard)f.hits.forEach(c=>{c.quaternion.copy(c.parent.getWorldQuaternion(_bq).invert().multiply(camera.quaternion))});
    return;
   }
-  const node=f.node,s=node.getWorldScale(_s).x,geo=f.mesh.geometry;
-  node.getWorldPosition(_o);
+  const node=f.node,s=d.droit?1:node.getWorldScale(_s).x,geo=f.mesh.geometry;
+  node.getWorldPosition(_o);if(d.monte)_o.y+=d.monte;
   let quads=0;
   if(d.kind==='ribbon'){
    const len=d.length*s,emit=fxAxis(node,'z',new THREE.Vector3()).multiplyScalar(d.speed*s),wd=fxAxis(node,'y',new THREE.Vector3());
@@ -576,7 +601,8 @@ function fxUpdate(dt){
     let a,b;
     if(d.world){p.v.y-=d.gravity*s*dt;if(d.drag)p.v.multiplyScalar(Math.max(0,1-d.drag*dt));p.p.addScaledVector(p.v,dt);b=p.p;
      a=_v.copy(p.v).multiplyScalar(-Math.min(d.tail*0.02,0.25)).add(p.p).clone()}
-    else{p.loc.addScaledVector(p.vloc,dt);b=node.localToWorld(p.loc.clone());a=_o.clone();
+    else{p.loc.addScaledVector(p.vloc,dt);b=d.droit?p.loc.clone().add(_o):node.localToWorld(p.loc.clone());a=_o.clone(); // droit : suit l'attache mais monte toujours vers le haut
+    
      if(d.kind==='ray'){const L=b.distanceTo(a),mx=(d.tail||1)*s;if(L>mx)b=a.clone().lerp(b,mx/L)}}
     if(d.kind==='billboard'){
      // carré face à la caméra, tourné de son angle propre
