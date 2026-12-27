@@ -28,6 +28,7 @@
   --carte-haute: #1f1b4d;
   --trait: #37316f;
   --cadre: #4d459a;
+  --bandeau-haut: #2a2563;
   --texte: #f4f1ff;
   --doux: #b5b0d6;
   --or: #f0b429;
@@ -53,11 +54,12 @@ h1, h2, h3, h4 { line-height: 1.15; font-weight: 800; }
 
 .hors-ecran { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .bloc { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: 32px; }
-.carte { background: var(--carte); border: 1px solid var(--cadre); border-radius: 8px; padding: 22px 24px; }
+.carte { background: var(--carte); border: 1px solid var(--cadre); border-radius: 10px; padding: 22px 24px; box-shadow: 0 10px 26px #0005; }
 .section-title { font-size: 22px; margin-bottom: 14px; }
 /* Le bandeau d'un cadre : il va jusqu'aux bords de la carte. */
-.carte-titre, #buildSection > .build-tabs-rangee { margin: -22px -24px 20px; padding: 12px 24px; background: var(--carte-haute); border-bottom: 1px solid var(--cadre); border-radius: 7px 7px 0 0; }
-.carte-titre { font-size: 19px; color: var(--or-clair); }
+.carte-titre, #buildSection > .build-tabs-rangee { margin: -22px -24px 20px; padding: 12px 24px; background: linear-gradient(var(--bandeau-haut), var(--carte-haute)); border-bottom: 1px solid var(--cadre); border-radius: 9px 9px 0 0; }
+.carte-titre { display: flex; align-items: center; font-size: 19px; color: var(--or-clair); }
+.carte-titre::before { content: ''; flex: none; width: 12px; height: 13px; margin-right: 12px; background: var(--or); clip-path: var(--hexa); }
 .carte-titre span { font-size: 15px; font-weight: 400; color: var(--doux); margin-left: 12px; }
 .empty-state { padding: 20px; color: var(--doux); }
 /* Image introuvable : les initiales du héros ou du talent à la place. */
@@ -65,7 +67,7 @@ h1, h2, h3, h4 { line-height: 1.15; font-weight: 800; }
 .fallback::after { content: attr(data-fallback); font-weight: 700; font-size: 14px; color: var(--doux); }
 
 /* ── Boutons ── */
-.btn { border: 1px solid var(--trait); border-radius: 6px; padding: 9px 16px; font-weight: 700; white-space: nowrap; }
+.btn { background: var(--fond); border: 1px solid var(--cadre); border-radius: 6px; padding: 9px 16px; font-weight: 700; white-space: nowrap; }
 .btn:hover { border-color: var(--or); }
 .bouton-or { background: var(--or); color: var(--sur-or); font-weight: 800; border-radius: 6px; padding: 10px 18px; white-space: nowrap; }
 .bouton-or:hover { background: var(--or-clair); }
@@ -73,7 +75,7 @@ h1, h2, h3, h4 { line-height: 1.15; font-weight: 800; }
 .is-copy-error { background: #ffb3a7; color: #3d0b03; }
 
 /* ── En-tête ── */
-.entete { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 22px; height: var(--entete); padding: 0 28px; background: var(--carte); border-bottom: 1px solid var(--trait); }
+.entete { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 22px; height: var(--entete); padding: 0 28px; background: linear-gradient(var(--carte-haute), var(--carte)); border-bottom: 1px solid var(--cadre); }
 .site-title { font-size: 25px; color: var(--or-clair); white-space: nowrap; }
 .site-logo-img { max-height: 44px; width: auto; }
 .header-nav { display: flex; gap: 20px; font-weight: 700; }
@@ -104,29 +106,44 @@ h1, h2, h3, h4 { line-height: 1.15; font-weight: 800; }
 
 /* ── Colonne des héros ── */
 .layout { display: grid; grid-template-columns: 292px minmax(0, 1fr); }
-.sidebar { position: sticky; top: var(--entete); height: calc(100vh - var(--entete)); display: flex; flex-direction: column; background: var(--fond-liste); border-right: 1px solid var(--trait); }
+.sidebar { position: sticky; top: var(--entete); height: calc(100vh - var(--entete)); display: flex; flex-direction: column; background: var(--fond-liste); border-right: 1px solid var(--cadre); }
 .layout-main { display: flex; flex-direction: column; min-height: calc(100vh - var(--entete)); }
-.filters { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 16px 16px 12px; }
-.filter-chip { display: flex; justify-content: space-between; gap: 6px; padding: 7px 10px; border-radius: 5px; background: var(--carte); color: var(--doux); font-size: 14px; font-weight: 600; line-height: 1.45; }
-.filter-chip:first-child, .filtre-auteur { grid-column: 1 / -1; }
-.filter-chip:hover { background: var(--carte-haute); color: var(--texte); }
-.filter-chip.active { background: var(--or); color: var(--sur-or); }
-.filter-nb { font-weight: 400; }
+.liste-titre { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: linear-gradient(var(--bandeau-haut), var(--carte-haute)); border-bottom: 1px solid var(--cadre); }
+.liste-titre .carte-titre { margin: 0; padding: 0; border: 0; background: none; }
+#resultsCount { font-size: 14px; color: var(--doux); white-space: nowrap; }
+.filters { display: grid; grid-template-columns: auto repeat(6, minmax(0, 1fr)); gap: 5px; padding: 12px 14px; background: var(--carte); border-bottom: 1px solid var(--cadre); }
+.filter-chip { height: 36px; padding: 0 9px; display: grid; place-items: center; border-radius: 6px; border: 1px solid var(--trait); background: var(--fond); color: var(--doux); font-size: 14px; font-weight: 700; }
+.filter-chip:has(.icone-role) { padding: 0; }
+.filter-chip:hover { border-color: var(--or); color: var(--texte); }
+.filter-chip.active { background: var(--or); border-color: var(--or); color: var(--sur-or); }
+.filtre-auteur { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; }
 .filtre-auteur.active { background: var(--carte-haute); color: var(--or-clair); }
-.hero-list { position: relative; flex: 1; overflow-y: auto; padding: 0 10px 20px; }
-.hero-link { width: 100%; display: flex; align-items: center; gap: 12px; padding: 5px 8px; border-radius: 6px; font-weight: 600; }
-.hero-link:hover { background: var(--carte); }
-.hero-link.active { background: var(--carte-haute); color: var(--or-clair); }
-.portrait { flex: none; width: 42px; height: 46px; clip-path: var(--hexa); }
-.portrait img { width: 100%; height: 100%; object-fit: cover; }
-.hero-role { margin-left: auto; font-size: 13px; font-weight: 400; color: var(--doux); white-space: nowrap; }
+.icone-role { display: block; width: 21px; height: 21px; background: currentColor; mask: url(assets/heroes/roles.png) calc(var(--i) * 20%) 0 / 600% 100% no-repeat; }
+.hero-list { position: relative; flex: 1; overflow-y: auto; padding: 8px 8px 24px; }
+.hero-link { position: relative; width: 100%; height: 47px; display: flex; align-items: center; gap: 11px; padding: 0 10px 0 6px; border: 1px solid transparent; border-radius: 7px; font-weight: 600; overflow: hidden; }
+.hero-link > * { position: relative; z-index: 1; }
+.hero-link:hover { background: var(--carte-haute); }
+/* Le héros ouvert, seule ligne en couleur (la sienne) : son illustration à droite remplace son portrait, pour ne pas le montrer deux fois. */
+.hero-link.active { height: 56px; margin-block: 3px; padding-left: 16px; border-color: hsl(var(--teinte) 50% 52%); background: linear-gradient(90deg, hsl(var(--teinte) 45% 19%), hsl(var(--teinte) 50% 30%)); font-size: 18px; font-weight: 800; }
+.hero-link.active:not(.sans-art)::before { content: ''; position: absolute; inset: 0 0 0 auto; width: 165px; background: var(--art) right center / auto 128% no-repeat; mask-image: linear-gradient(90deg, transparent, #000 70%); }
+.hero-link.active:not(.sans-art) :is(.portrait, .hero-role) { display: none; }
+.hero-link.sans-art.active { padding-left: 6px; }
+.hero-name { white-space: nowrap; text-shadow: 0 1px 4px var(--fond); }
+/* Portrait hexagonal : le fond du cadre fait le contour, l'image est découpée 2 px plus petit. */
+.portrait, .rotation-hero-portrait { flex: none; padding: 2px; background: #6a61bd; clip-path: var(--hexa); }
+.portrait { width: 39px; height: 43px; }
+.portrait img, .rotation-hero-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; clip-path: var(--hexa); background: linear-gradient(#3a3480, #1a1645); }
+.hero-role { margin-left: auto; font-size: 13px; font-weight: 400; color: #8d86bd; white-space: nowrap; }
+.hero-role .icone-role { width: 17px; height: 17px; }
 .new-badge, .updated-badge { font-size: 13px; font-weight: 700; color: var(--vert); white-space: nowrap; }
-.list-badge { margin-left: auto; }
+.list-badge { margin-left: auto; padding: 2px 8px; border-radius: 4px; background: #0d2a20e6; }
 
 /* ── Bannière du héros ── */
-.banniere { position: relative; height: 208px; overflow: hidden; background: linear-gradient(100deg, hsl(var(--teinte) 45% 17%), hsl(var(--teinte) 55% 32%) 62%, hsl(var(--teinte) 50% 22%)); }
-.banniere .bloc { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; }
-.banniere .art { position: absolute; right: 0; bottom: 0; height: 208px; width: auto; max-width: none; }
+/* Les cadres de la fiche prennent une pointe de la couleur du héros, mêlée à l'indigo du site. */
+.fiche-heros { --cadre: color-mix(in oklab, #4d459a 35%, hsl(var(--teinte) 45% 45%)); --bandeau-haut: color-mix(in oklab, #2a2563 40%, hsl(var(--teinte) 55% 30%)); --carte-haute: color-mix(in oklab, #1f1b4d 50%, hsl(var(--teinte) 55% 23%)); --carte: color-mix(in oklab, #16133b 72%, hsl(var(--teinte) 55% 18%)); --trait: color-mix(in oklab, #37316f 45%, hsl(var(--teinte) 40% 38%)); }
+.banniere { position: relative; height: 208px; margin-top: 24px; overflow: hidden; border: 1px solid var(--cadre); border-radius: 10px; box-shadow: 0 10px 26px #0005; background: linear-gradient(100deg, hsl(var(--teinte) 45% 17%), hsl(var(--teinte) 55% 32%) 62%, hsl(var(--teinte) 50% 22%)); }
+.banniere-texte { position: relative; height: 100%; padding: 0 28px; display: flex; flex-direction: column; justify-content: center; }
+.banniere .art { position: absolute; right: 0; bottom: 0; height: 100%; width: auto; max-width: none; }
 .banniere .art-portrait { right: 48px; bottom: 20px; height: 168px; width: 152px; object-fit: cover; clip-path: var(--hexa); }
 .role-badge { font-size: 17px; font-weight: 700; color: hsl(var(--teinte) 90% 84%); }
 .detail-title { font-size: 50px; line-height: 1.1; text-shadow: 0 2px 12px hsl(var(--teinte) 60% 8% / .7); }
@@ -134,7 +151,7 @@ h1, h2, h3, h4 { line-height: 1.15; font-weight: 800; }
 
 /* Écran de portable : une bannière plus basse laisse plus de place au build. */
 @media (max-height: 800px) {
-  .banniere, .banniere .art { height: 148px; }
+  .banniere { height: 148px; margin-top: 16px; }
   .banniere .art-portrait { height: 120px; width: 108px; bottom: 14px; }
   .detail-title { font-size: 40px; }
   .detail-headline { margin-top: 4px; font-size: 15px; }
@@ -245,16 +262,26 @@ h1, h2, h3, h4 { line-height: 1.15; font-weight: 800; }
 .videos-rangee { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 /* Le titre reste sous l'image : les miniatures portent déjà leur propre texte. */
 .video-grande { display: block; }
-.video-grande img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--trait); border-radius: 6px; }
+.vignette { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; border: 1px solid var(--trait); border-radius: 6px; }
+.vignette img { width: 100%; height: 100%; object-fit: cover; transition: scale .25s; }
+.vignette::after { content: ''; position: absolute; right: 10px; bottom: 10px; width: 46px; height: 32px; border-radius: 8px; background: var(--or); }
+.vignette::before { content: ''; position: absolute; z-index: 1; right: 25px; bottom: 18px; width: 15px; height: 16px; background: var(--sur-or); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+/* Trop petites pour porter le bouton sans cacher leur texte : il attend le survol. */
+.video-ligne .vignette::after, .video-ligne .vignette::before { opacity: 0; }
+.video-ligne .vignette::after { inset: 0; margin: auto; }
+.video-ligne .vignette::before { inset: 0; margin: auto; }
+.video-ligne:hover .vignette::after, .video-ligne:hover .vignette::before { opacity: 1; }
+a:hover > .vignette { border-color: var(--or); }
+a:hover > .vignette img { scale: 1.04; }
 .video-titre { display: block; margin-top: 12px; font-size: 18px; font-weight: 700; line-height: 1.3; }
 .video-grande + .video-ligne { margin-top: 14px; }
 .video-ligne { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 14px; align-items: center; font-size: 15px; font-weight: 600; line-height: 1.3; }
-.video-ligne img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--trait); border-radius: 5px; }
 .video-ligne:hover, .video-grande:hover { color: var(--or-clair); }
-.video-grande:hover img, .video-ligne:hover img { border-color: var(--or); }
 .recents { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.recent { position: relative; height: 132px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 8px; overflow: hidden; background: linear-gradient(110deg, hsl(var(--teinte) 45% 16%), hsl(var(--teinte) 50% 30%)); }
-.recent .art { position: absolute; right: -70px; bottom: 0; height: 100%; width: auto; max-width: none; }
+.recent { position: relative; height: 132px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: flex-end; border: 1px solid hsl(var(--teinte) 34% 40%); border-radius: 8px; overflow: hidden; background: linear-gradient(110deg, hsl(var(--teinte) 45% 16%), hsl(var(--teinte) 50% 30%)); }
+.recent .art { position: absolute; right: -70px; bottom: 0; height: 100%; width: auto; max-width: none; transition: scale .25s; transform-origin: 70% 100%; }
+.recent:hover { border-color: var(--or); }
+.recent:hover .art { scale: 1.05; }
 .recent .art-portrait { right: 14px; bottom: 16px; width: 90px; height: 100px; object-fit: cover; clip-path: var(--hexa); }
 .recent::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, hsl(var(--teinte) 50% 13%) 18%, hsl(var(--teinte) 50% 13% / .75) 46%, transparent 74%); }
 .recent strong, .recent span { position: relative; z-index: 2; white-space: nowrap; }
@@ -263,8 +290,7 @@ h1, h2, h3, h4 { line-height: 1.15; font-weight: 800; }
 .recent:hover strong { color: var(--or-clair); }
 .rotation-hero-grid { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 6px; }
 .rotation-hero { display: grid; justify-items: center; align-content: start; gap: 6px; text-align: center; }
-.rotation-hero-portrait { width: 62px; height: 68px; clip-path: var(--hexa); }
-.rotation-hero-portrait img { width: 100%; height: 100%; object-fit: cover; }
+.rotation-hero-portrait { width: 62px; height: 68px; }
 .rotation-hero-name { font-size: 13px; font-weight: 600; }
 button.rotation-hero:hover { color: var(--or-clair); }
 .auteurs-liste { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -382,8 +408,6 @@ a.contact-value:hover, .contact-card-hint a { color: var(--or-clair); }
   .search-wrap { order: 9; flex: 1 0 100%; max-width: none; }
   .layout { display: block; }
   .sidebar { position: static; height: 300px; border-right: 0; border-bottom: 1px solid var(--trait); }
-  .filters { display: flex; overflow-x: auto; }
-  .filter-chip { flex: none; }
   .bloc { padding-inline: 16px; }
   .videos-accueil, .videos-rangee, .deux { grid-template-columns: minmax(0, 1fr); }
   .plateau-rangee { grid-template-columns: repeat(4, minmax(0, 1fr)); }

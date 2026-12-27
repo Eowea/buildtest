@@ -54,9 +54,9 @@
   <main class="layout">
     <!-- La liste a son propre défilement : elle n'allonge plus la page. -->
     <aside class="sidebar">
-      <h2 class="hors-ecran" id="heroesTitle">Héros</h2>
+      <!-- Le titre suit le rôle choisi, et le nombre suit les filtres et la recherche. -->
+      <div class="liste-titre"><h2 class="carte-titre" id="heroesTitle">Héros</h2><span id="resultsCount" aria-live="polite"></span></div>
       <div class="filters" id="roleFilters" aria-label="Filtrer par rôle"></div>
-      <div class="hors-ecran" id="resultsCount" aria-live="polite"></div>
       <div class="hero-list" id="heroList" aria-label="Liste des héros"></div>
     </aside>
     <div class="layout-main">

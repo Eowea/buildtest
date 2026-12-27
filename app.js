@@ -11,10 +11,11 @@
        ========================================================================= */
     const DICT = {
       searchPlaceholder: { fr: "Rechercher un héros...", en: "Search for a hero..." },
-      resultsCount: { fr: "{n} résultats", en: "{n} results" },
-      resultsCountSingular: { fr: "{n} résultat", en: "{n} result" },
+      resultsCount: { fr: "{n} héros", en: "{n} heroes" },
+      resultsCountSingular: { fr: "{n} héros", en: "{n} hero" },
       emptyHeroList: { fr: "Aucun héros trouvé.", en: "No heroes found." },
       role_all: { fr: "Tous les héros", en: "All heroes" },
+      court_all: { fr: "Tous", en: "All" },
       role_Tank: { fr: "Tank", en: "Tank" },
       role_Bruiser: { fr: "Bruiser", en: "Bruiser" },
       role_Healer: { fr: "Soigneur", en: "Healer" },
@@ -330,7 +331,6 @@ function markEverythingAsSeen(hero) {
 
     function updateStaticLang() {
       const el = id => { const e = $(id); if (e) return e; return { textContent: '', placeholder: '' }; };
-      el('heroesTitle').textContent = t('heroesTitle');
       el('heroesNote').textContent = t('heroesNote');
       els.searchInput.placeholder = t('searchPlaceholder');
       document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === state.lang));
@@ -467,13 +467,22 @@ function markEverythingAsSeen(hero) {
       const de = /^[aeiouyàâäéèêëîïôöùûü]/i.test(nom) ? "d'" : 'de ';
       return t('buildsBy').replace('{n}', de + nom);
     }
+    // Les icônes de rôle du jeu, dans l'ordre de assets/heroes/roles.png. Elles prennent la
+    // couleur du texte. Un rôle inconnu garde son nom en toutes lettres.
+    const ICONES_ROLES = ['AssassinDistance', 'AssassinMelee', 'Tank', 'Bruiser', 'Healer', 'Support'];
+    function iconeRole(r) {
+      const i = ICONES_ROLES.indexOf(r);
+      return i < 0 ? esc(locRoleCourt(r)) : `<span class="icone-role" style="--i:${i}"></span>`;
+    }
     function renderFilters() {
       const ordre = ['all', 'AssassinDistance', 'AssassinMelee', 'Tank', 'Bruiser', 'Healer', 'Support'];
       const rang = r => { const i = ordre.indexOf(r); return i < 0 ? 99 : i; };
+      if ($('heroesTitle')) $('heroesTitle').textContent = locRole(state.role);
       const base = visibleHeroes().filter(h => !state.auteur || heroAUnBuildDe(h, state.auteur));
       const puces = roles().sort((a, b) => rang(a) - rang(b)).map(r => {
         const nb = base.filter(h => r === 'all' || h.role === r).length;
-        return `<button class="filter-chip${state.role===r?' active':''}" type="button" data-role="${r}" aria-pressed="${state.role===r}">${locRoleCourt(r)}<span class="filter-nb">${nb}</span></button>`;
+        const nom = `${locRole(r)} (${nb})`;
+        return `<button class="filter-chip${state.role===r?' active':''}" type="button" data-role="${r}" title="${esc(nom)}" aria-label="${esc(nom)}" aria-pressed="${state.role===r}">${r === 'all' ? locRoleCourt(r) : iconeRole(r)}</button>`;
       }).join('');
       // Le filtre auteur s'affiche à côté des rôles tant qu'il est actif : on voit sur
       // toutes les pages pourquoi la liste est réduite, et on le retire d'un clic.
@@ -512,9 +521,10 @@ function markEverythingAsSeen(hero) {
         // ---------------------------------------
 
         // Sans badge, la ligne rappelle le rôle — inutile quand on filtre déjà dessus.
-        const fin = badgeHtml || (state.role === 'all' ? `<span class="hero-role">${esc(locRoleCourt(h.role))}</span>`
+        const fin = badgeHtml || (state.role === 'all' ? `<span class="hero-role" title="${esc(locRole(h.role))}">${iconeRole(h.role)}</span>`
           : (bCount > 1 ? `<span class="hero-role">${bCount} builds</span>` : ''));
-        return `<button class="hero-link${h.id===state.heroId?' active':''}" type="button" data-hero-id="${h.id}"${h.id===state.heroId?' aria-current="true"':''}>`
+        const ban = banniereDe(h);
+        return `<button class="hero-link${ban.classe.includes('art-portrait')?' sans-art':''}${h.id===state.heroId?' active':''}" style="--teinte:${ban.teinte};--art:url(${esc(ban.src)})" type="button" data-hero-id="${h.id}"${h.id===state.heroId?' aria-current="true"':''}>`
             + `<span class="portrait" data-fallback="${esc(initials(loc(h.name)))}"><img src="${h.portrait}" alt="" loading="lazy" onerror="this.parentNode.classList.add('fallback');this.remove();" /></span>`
             + `<span class="hero-name">${esc(loc(h.name))}</span>${fin}</button>`;
     }).join('');
@@ -1164,8 +1174,8 @@ function contenuVideosAccueil() {
   // Toutes les vidéos n'ont pas de miniature haute définition : YouTube renvoie alors
   // une image grise de 120 px, qu'on remplace par la miniature ordinaire.
   const grande = (v, contexte) => lienVideo(v, contexte, 'video-grande',
-    `<img src="https://i.ytimg.com/vi/${esc(idVideo(v))}/maxresdefault.jpg" alt="" onload="if(this.naturalWidth<=120)this.src='${ytThumb(idVideo(v))}'" onerror="this.onerror=null;this.src='${ytThumb(idVideo(v))}'" /><span class="video-titre">${esc(loc(v.title))}</span>`);
-  const ligne = contexte => v => lienVideo(v, contexte, 'video-ligne', `<img src="${ytThumb(idVideo(v))}" alt="" loading="lazy" /><span>${esc(loc(v.title))}</span>`);
+    `<span class="vignette"><img src="https://i.ytimg.com/vi/${esc(idVideo(v))}/maxresdefault.jpg" alt="" onload="if(this.naturalWidth<=120)this.src='${ytThumb(idVideo(v))}'" onerror="this.onerror=null;this.src='${ytThumb(idVideo(v))}'" /></span><span class="video-titre">${esc(loc(v.title))}</span>`);
+  const ligne = contexte => v => lienVideo(v, contexte, 'video-ligne', `<span class="vignette"><img src="${ytThumb(idVideo(v))}" alt="" loading="lazy" /></span><span>${esc(loc(v.title))}</span>`);
   const cadre = (titre, contenu) => `<section class="carte"><h2 class="carte-titre">${titre}</h2>${contenu}</section>`;
   return `<div class="videos-accueil">`
       + (derniere ? cadre(t('latestVideoTitle'), grande(derniere, 'derniere')) : '')
@@ -1257,7 +1267,8 @@ function chargerVideosAuto() {
 // build. Un clic filtre la liste des héros ; un second clic sur le même le retire.
 function renderListeAuteurs() {
   const auteurs = listeAuteurs();
-  if (!auteurs.length) return '';
+  // Avec un seul auteur, il n'y a rien à choisir : la carte revient dès qu'il y en a deux.
+  if (auteurs.length < 2) return '';
   const puces = auteurs.map(a => {
     const actif = memeAuteur(a.nom, state.auteur);
     const nb = (a.nbHeros > 1 ? t('authorHeroCount') : t('authorHeroCountSingular')).replace('{n}', a.nbHeros);
@@ -1538,9 +1549,9 @@ function renderDetail() {
   clampBuildIndex(h);
   const ban = banniereDe(h);
   els.detailView.innerHTML = `<div class="fiche-heros" style="--teinte:${ban.teinte}">`
-    + `<section class="banniere"><img class="${ban.classe}" src="${esc(ban.src)}" alt="" onerror="this.remove()" />`
-      + `<div class="bloc"><div class="role-badge">${esc(locRole(h.role))}</div><h2 class="detail-title">${esc(loc(h.name))}</h2><p class="detail-headline">${esc(loc(h.headline))}</p></div></section>`
-    + `<div class="bloc"><div class="carte" id="buildSection"></div>`
+    + `<div class="bloc"><section class="banniere"><img class="${ban.classe}" src="${esc(ban.src)}" alt="" onerror="this.remove()" />`
+      + `<div class="banniere-texte"><div class="role-badge">${esc(locRole(h.role))}</div><h2 class="detail-title">${esc(loc(h.name))}</h2><p class="detail-headline">${esc(loc(h.headline))}</p></div></section>`
+      + `<div class="carte" id="buildSection"></div>`
       + `<div class="deux"><article class="carte" id="carteSorts"></article>`
       + `<div class="pile">${renderKnownIssues(h)}<article class="carte"><h3 class="carte-titre">${t('tips')}</h3><ul class="bullet-list">${(h.tips||[]).map(tip=>`<li>${esc(loc(tip))}</li>`).join('')}</ul></article></div></div>`
       + `<div id="buildVideos"></div></div></div>`;
