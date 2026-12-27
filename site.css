@@ -106,17 +106,17 @@ h1, h2, h3, h4 { line-height: 1.15; font-weight: 800; }
 .lang-btn:hover { opacity: 1; background: var(--carte-haute); }
 .lang-btn.active { opacity: 1; }
 
-/* ── Colonne des héros ── */
-.layout { display: grid; grid-template-columns: 292px minmax(0, 1fr); }
-.sidebar { position: sticky; top: var(--entete); height: calc(100vh - var(--entete)); display: flex; flex-direction: column; background: var(--fond-liste); border-right: 1px solid var(--cadre); }
-.liste-cachee { grid-template-columns: minmax(0, 1fr); }
-.liste-cachee .sidebar { display: none; }
-.liste-cachee.liste-provisoire .sidebar { display: flex; position: fixed; z-index: 15; left: 0; width: 292px; box-shadow: 12px 0 30px #000a; }
-.liste-bouton { flex: none; width: 40px; height: 40px; margin: 0 -8px 0 -12px; display: grid; place-items: center; border-radius: 6px; color: var(--doux); }
-.liste-bouton svg { width: 23px; height: 23px; }
-.liste-bouton:hover { color: var(--or-clair); background: var(--carte-haute); }
-.liste-bouton-plein { fill: currentColor; stroke: none; }
-.liste-bouton[aria-expanded=false] .liste-bouton-plein { display: none; }
+/* ── Bouton Retour du jeu : trois chevrons, leur lueur double au survol ── */
+.retour { position: relative; flex: none; height: 100%; margin: 0 4px 0 -28px; padding: 0 14px 0 98px; font-size: 25px; font-weight: 700; text-transform: uppercase; color: #8c80dc; text-shadow: 0 2px 3px #0009; }
+.retour::before, .retour::after { content: ''; position: absolute; left: 2px; top: 50%; width: 104px; height: 58px; margin-top: -29px; background: url(assets/heroes/retour.webp) center / contain no-repeat; }
+.retour::after { opacity: 0; mix-blend-mode: plus-lighter; transition: opacity .2s; }
+.retour:is(:hover, :focus-visible) { color: #d3ccff; }
+.retour:is(:hover, :focus-visible)::after { opacity: 1; }
+body:has(.est-accueil) .retour { display: none; }
+
+/* ── Liste des héros : les résultats d'une recherche, par-dessus la page d'un héros ── */
+.sidebar { display: none; position: fixed; z-index: 15; left: 0; top: var(--entete); width: 292px; height: calc(100vh - var(--entete)); flex-direction: column; background: var(--fond-liste); border-right: 1px solid var(--cadre); box-shadow: 12px 0 30px #000a; }
+.liste-provisoire .sidebar { display: flex; }
 .layout-main { display: flex; flex-direction: column; min-height: calc(100vh - var(--entete)); }
 .liste-titre { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: linear-gradient(var(--bandeau-haut), var(--carte-haute)); border-bottom: 1px solid var(--cadre); }
 .liste-titre .carte-titre { margin: 0; padding: 0; border: 0; background: none; }
@@ -266,8 +266,7 @@ h1, h2, h3, h4 { line-height: 1.15; font-weight: 800; }
 /* ── Écran de sélection (haut de l'accueil), disposé comme dans le jeu ──
    Tout se mesure en --p, la largeur d'un portrait : l'écran entier fait 22 portraits de
    large et tient dans la hauteur de la fenêtre. Les places viennent d'app.js (placeCase). */
-.est-accueil { grid-template-columns: minmax(0, 1fr); }
-.est-accueil .sidebar, body:has(.est-accueil) .liste-bouton { display: none; }
+.est-accueil .sidebar { display: none; }
 .selection { container-type: inline-size; overflow: hidden; border-bottom: 1px solid var(--cadre);
   background: radial-gradient(24% 54% at 50% 46%, #2458d8a6, #2a3fbf59 50%, transparent), radial-gradient(60% 46% at 50% 74%, #4a2fd088, transparent 70%), linear-gradient(transparent 73.8%, #5b8cff 74%, #3a36b455 74.6%, transparent 90%), linear-gradient(#0a0722, #140e42 55%, #2a1c7c 74%, #150f45 74.2%, #0a0722); }
 /* Décor 3D du jeu (fond3d.js) : posé derrière tout, il remplace le fond et le socle en CSS. */
@@ -480,6 +479,14 @@ a.contact-value:hover, .contact-card-hint a { color: var(--or-clair); }
 
 /* ── Fenêtres étroites sur ordinateur. Les téléphones voient la page en 1280 de
       large (balise viewport), c'est voulu : ces règles ne les concernent pas. ── */
+/* Page d'un héros sur un petit écran : le bouton Retour laisse sa place à la recherche. */
+@media (max-width: 1440px) {
+  .entete:has(+ .layout:not(.est-accueil)) { gap: 14px; padding: 0 20px; }
+  .retour { margin-left: -20px; padding: 0 4px 0 78px; font-size: 21px; }
+  .retour::before, .retour::after { left: -4px; width: 88px; height: 49px; margin-top: -24px; }
+  .entete:has(+ .layout:not(.est-accueil)) .social-link { width: 31px; }
+  .entete:has(+ .layout:not(.est-accueil)) .search { padding-right: 36px; }
+}
 @media (max-width: 1240px) {
   .site-update-label { display: none; }
   .entete { gap: 16px; padding: 0 20px; }
@@ -489,8 +496,6 @@ a.contact-value:hover, .contact-card-hint a { color: var(--or-clair); }
   :root { --entete: 0px; }
   .entete { position: static; height: auto; flex-wrap: wrap; padding: 12px 16px; }
   .search-wrap { order: 9; flex: 1 0 100%; max-width: none; }
-  .layout { display: block; }
-  .sidebar { position: static; height: 300px; border-right: 0; border-bottom: 1px solid var(--trait); }
   .bloc { padding-inline: 16px; }
   .videos-accueil, .videos-rangee, .deux { grid-template-columns: minmax(0, 1fr); }
   .plateau-rangee { grid-template-columns: repeat(4, minmax(0, 1fr)); }

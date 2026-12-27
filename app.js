@@ -97,8 +97,7 @@
       previewBuild: { fr: "Voir le rendu", en: "Preview" },
       prevIssue: { fr: "Bug précédent", en: "Previous issue" },
       nextIssue: { fr: "Bug suivant", en: "Next issue" },
-      hideHeroList: { fr: "Cacher la liste des héros", en: "Hide the hero list" },
-      showHeroList: { fr: "Afficher la liste des héros", en: "Show the hero list" },
+      back: { fr: "Retour", en: "Back" },
       // Écran de sélection de l'accueil.
       filterRole: { fr: "Rôle :", en: "Role:" },
       filterUniverse: { fr: "Univers :", en: "Universe:" },
@@ -361,32 +360,15 @@ function markEverythingAsSeen(hero) {
       el('heroesNote').textContent = t('heroesNote');
       els.searchInput.placeholder = t('searchPlaceholder');
       document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === state.lang));
-      majListe();
+      $('retourBtn').textContent = t('back');
     }
 
-    /* La colonne des héros se cache avec le bouton de l'en-tête, et le choix est retenu.
-       Cachée, elle revient par-dessus la page le temps d'une recherche : les résultats s'y
-       affichent. Un héros choisi, un clic ailleurs ou Échap la referme. */
-    let listeCachee = false;
-    try { listeCachee = localStorage.getItem('eowea_listeCachee') === '1'; } catch (e) { /* navigation privée */ }
+    /* Sur la page d'un héros, la liste n'apparaît que le temps d'une recherche, par-dessus la
+       page : les résultats s'y affichent. Un héros choisi, un clic ailleurs ou Échap la referme. */
     const layout = document.querySelector('.layout');
-    const listeVisible = () => !listeCachee || layout.classList.contains('liste-provisoire');
-    function majListe() {
-      layout.classList.toggle('liste-cachee', listeCachee);
-      const b = $('listeBouton'), visible = listeVisible(), nom = t(visible ? 'hideHeroList' : 'showHeroList');
-      b.setAttribute('aria-expanded', String(visible));
-      b.setAttribute('aria-label', nom);
-      b.title = nom;
-    }
-    function listeProvisoire(ouverte) { layout.classList.toggle('liste-provisoire', ouverte); majListe(); }
-    $('listeBouton').addEventListener('click', () => {
-      listeCachee = listeVisible();   // le bouton cache ce qu'on voit, même ouvert par la recherche
-      try { localStorage.setItem('eowea_listeCachee', listeCachee ? '1' : '0'); } catch (e) { /* navigation privée */ }
-      listeProvisoire(false);
-      montrerHerosActif();
-    });
+    function listeProvisoire(ouverte) { layout.classList.toggle('liste-provisoire', ouverte); }
     els.searchInput.addEventListener('input', () => listeProvisoire(!!els.searchInput.value.trim()));
-    document.addEventListener('pointerdown', e => { if (!e.target.closest('.sidebar, .search-wrap, #listeBouton')) listeProvisoire(false); });
+    document.addEventListener('pointerdown', e => { if (!e.target.closest('.sidebar, .search-wrap')) listeProvisoire(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') listeProvisoire(false); });
 
     // Pied de page : une phrase et un lien vers la page de contact. Il arrive masqué
@@ -1787,8 +1769,8 @@ function renderDetail() {
   hideFloatingTooltip(true);
   const h=currentHero();
   
-  // Aucun héros choisi : l'écran de sélection, puis les vidéos. La colonne des héros
-  // ferait double emploi, site.css la retire avec cette classe.
+  // Aucun héros choisi : l'écran de sélection, puis les vidéos. La liste des résultats et
+  // le bouton Retour n'y servent pas, site.css les retire avec cette classe.
   layout.classList.toggle('est-accueil', !h);
   if(!h){
     els.detailView.innerHTML = renderHomeVideoSections();
@@ -1826,10 +1808,23 @@ function renderDetail() {
     // « Builds de Malganyr » s'ouvre donc filtré. Pas sur un build de visiteur, qui
     // doit rester un lien autonome.
     const morceauAuteur = () => state.auteur ? '@' + looseHashEncode(state.auteur) + '/' : '';
+    // Ouvrir une fiche ou revenir à l'accueil ajoute une étape à l'historique : le bouton
+    // Précédent du navigateur ramène donc à la page d'avant. Changer de build, de talents
+    // ou d'auteur réécrit seulement l'adresse de la page en cours.
+    let pageEcrite, adresseEcrite, etapeDeRecherche = false;
+    function ecrireAdresse(url) {
+      const page = state.heroId || '', recherche = !!state.search.trim();
+      const change = pageEcrite !== undefined && page !== pageEcrite;
+      // Sur une fiche, chaque lettre tapée peut changer de héros : une seule étape pour toute la recherche.
+      if (change && !(recherche && etapeDeRecherche)) history.pushState(null, '', url);
+      else history.replaceState(null, '', url);
+      etapeDeRecherche = recherche && (change || etapeDeRecherche);
+      pageEcrite = page; adresseEcrite = location.href;
+    }
     function updateHash() {
       const h = currentHero();
       clampBuildIndex(h);
-      if (!h) { history.replaceState(null,'',location.pathname + (state.auteur ? '#' + morceauAuteur() : '')); renderFooter(); return; }
+      if (!h) { ecrireAdresse(location.pathname + (state.auteur ? '#' + morceauAuteur() : '')); renderFooter(); return; }
       const heroPart = looseHashEncode(state.heroId);
       // En mode « Partager mon build », c'est le code du visiteur qui part dans l'adresse :
       // la barre d'adresse reste donc partageable telle quelle, à tout moment. Tant
@@ -1839,7 +1834,7 @@ function renderDetail() {
         // Les optionnels ne s'ajoutent qu'une fois le build complet : seuls, ils
         // ne désignent rien de partageable.
         const suffixe = codePerso ? optionsVersTexte(h, state.custom.opts) : '';
-        history.replaceState(null, '', codePerso
+        ecrireAdresse(codePerso
           ? `#${heroPart}/${looseHashEncode(codePerso)}${suffixe ? '/' + suffixe : ''}/`
           : `#${heroPart}/`);
         renderFooter();
@@ -1848,9 +1843,9 @@ function renderDetail() {
       const b = h.builds[state.buildIndex];
       // Le fragment se termine toujours par un « / », comme l’adresse du site.
       if (b?.buildCode) {
-        history.replaceState(null,'',`#${heroPart}/${looseHashEncode(b.buildCode)}/${morceauAuteur()}`);
+        ecrireAdresse(`#${heroPart}/${looseHashEncode(b.buildCode)}/${morceauAuteur()}`);
       } else {
-        history.replaceState(null,'',`#${heroPart}/${morceauAuteur()}`);
+        ecrireAdresse(`#${heroPart}/${morceauAuteur()}`);
       }
       // Le lien du pied de page emporte le fragment : il faut le réécrire chaque fois
       // que celui-ci change. Un simple changement d'onglet de build ne repasse pas par
@@ -2448,6 +2443,16 @@ els.langSwitcher.addEventListener('click', (e) => {
   localStorage.setItem('eowea_lang', state.lang);
   renderAll();
 });
+// Retour à l'écran de sélection : le héros quitté y est au centre, les filtres sont gardés.
+$('retourBtn').addEventListener('click', () => {
+  clearTimeout(searchTimeout);
+  herosMontre = state.heroId;
+  state.heroId = null; state.formId = null; state.custom = null;
+  state.search = ''; els.searchInput.value = '';
+  listeProvisoire(false);
+  renderAll();
+  hautDePage();
+});
 els.homeBtn.addEventListener('click', (e) => {
   e.preventDefault();
   state.heroId = null;
@@ -2496,15 +2501,21 @@ initVideoTracking();
 initTalentTable();
 restoreFromHash(); renderAll();
 
-// Un lien vers un héros ouvert alors que le site est déjà affiché dans l'onglet : seul le
-// fragment change, la page ne se recharge pas. updateHash() passe par replaceState, qui
-// ne déclenche pas cet événement : on n'arrive ici que pour un vrai changement d'adresse.
-window.addEventListener('hashchange', () => {
-  state.heroId = null; state.buildIndex = 0; state.custom = null; state.auteur = null;
+// L'adresse a changé sans nous : boutons Précédent et Suivant, ou lien vers un héros ouvert
+// dans le même onglet. La page ne se recharge pas, on affiche ce que dit l'adresse. Les deux
+// événements peuvent arriver pour un même changement : le second n'a plus rien à faire.
+function suivreAdresse(e) {
+  if (location.href === adresseEcrite) return;
+  clearTimeout(searchTimeout);
+  state.search = ''; els.searchInput.value = '';
+  state.heroId = null; state.buildIndex = 0; state.formId = null; state.custom = null; state.auteur = null;
   restoreFromHash();
+  pageEcrite = state.heroId || '';   // déjà dans l'historique : à réécrire, pas à ajouter
   renderAll();
   hautDePage();
-});
+}
+window.addEventListener('popstate', suivreAdresse);
+window.addEventListener('hashchange', suivreAdresse);
 
 document.addEventListener('click', function(e) {
     const socials = document.getElementById('socials');

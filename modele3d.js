@@ -48,6 +48,15 @@ const PLACES_3D = {
   valla: 1.14, varian: 1.1, whitemane: 1.04, xalatath: 1.06, xul: 1.035, yrel: 1, zagara: 1.15, zarya: 1.069,
   zeratul: 1.044, zuljin: 1.069
 };
+// Force des lueurs (yeux, runes, armes) réglée par le jeu, par texture ; 2 quand elle n'est pas citée.
+const LUEUR_3D = {
+  1: ['anduin_base', 'anduincard', 'auriel_base', 'lostbaleog_base', 'dva_base', 'losterik_base', 'steak', 'greymane_base', 'jaina_base',
+    'medivh_base', 'storm_pet_rexxarmisha_base', 'lostolaf_base', 'lostolafturkey', 'orphea_base', 'ragnaros_base', 'sgthammertreads_base',
+    'sgthammerbama_base', 'stukov_base', 'd2necrom_base', 'zarya_base'],
+  1.5: ['ana_base', 'diablo_base_v01', 'garrosh_base', 'genji_base'],
+  3: ['anubarak_base', 'junkrat_base', 'storm_malfurion', 'nova_base_v05'],
+  9: ['d2amazonf_base']
+};
 // Angle de départ, quand le menu du jeu ne montre pas le héros de face.
 const ANGLE_3D = { sgthammer: -0.5 };
 // L'écran du jeu joue la pose au ralenti, à mi-vitesse, sauf pour ces héros.
@@ -194,6 +203,53 @@ function jouer(j, vitesse) {
   return m;
 }
 
+// Éclairage du jeu, lu dans la scène HeroSelect_Base et l'ambiance StormLightHeroSelect : couleurs brutes, sans
+// conversion, et reflets donnés par une texture en couleur (l'acier brille, le cuir et le bois restent mats).
+// Repère : x à droite, y en haut, z vers la caméra. [direction d'où vient la lumière, couleur × force].
+const LAMPES = [
+  [[-0.203, 0.545, 0.814], [0.992, 0.910, 0.729], 0.4],     // principale, chaude
+  [[0.680, -0.231, 0.696], [0.275, 0.329, 0.600], 1],       // d'appoint, bleue, d'en bas
+  [[0.327, 0.276, -0.904], [0.314, 0.514, 0.886], 2.5]      // de dos
+];
+// Forces réglées en comparant 24 héros aux captures du jeu : lueur d'ambiance, projecteur du visage, contours, reflets.
+const FORCES = { ambiance: 0.8, visage: 0.8, contour: 2, reflet: 0.15, lueur: 0.6 };
+async function eclairer(m) {
+  const v = a => `vec3(${a.map(x => x.toFixed(4)).join(',')})`, spec = m.roughnessMap && m.roughnessMap.name.replace(/_orm$/, '');
+  ['map', 'emissiveMap'].forEach(k => { if (m[k]) m[k].encoding = THREE.LinearEncoding; });
+  const uS = { value: null };
+  // Reflets : couleur (au quart de sa force) et, en transparence, leur finesse. Superflus sans accélération matérielle.
+  const brille = !!spec && !leger;
+  const nom = spec && spec.replace(/^storm_hero_|_spec$/g, '');
+  m.emissiveIntensity = FORCES.lueur * +(Object.keys(LUEUR_3D).find(k => LUEUR_3D[k].includes(nom)) || 2);
+  m.roughnessMap = m.metalnessMap = null; m.toneMapped = false;
+  m.onBeforeCompile = p => {
+    p.uniforms.tS = uS;
+    p.vertexShader = p.vertexShader.replace('void main() {', 'varying vec3 vMonde;void main() {').replace('#include <project_vertex>', '#include <project_vertex>\nvMonde=(modelMatrix*vec4(transformed,1.0)).xyz;');
+    const r = (a, b) => { p.fragmentShader = p.fragmentShader.replace(`#include <${a}>`, b); };
+    p.fragmentShader = p.fragmentShader.replace('void main() {', `uniform sampler2D tS;varying vec3 vMonde;
+vec3 jD=vec3(0.0),jS=vec3(0.0);
+void lampe(vec3 l,vec3 c,vec3 n,vec3 v,float e){l=normalize((viewMatrix*vec4(l,0.0)).xyz);float d=max(dot(n,l),0.0);jD+=c*d;if(d>0.0)jS+=c*pow(max(dot(n,normalize(l+v)),0.0),e);}
+void projecteur(vec3 p,vec3 a,float k0,float k1,float r0,float r1,vec3 c,vec3 n,vec3 v,float e){vec3 l=p-vMonde;float d=length(l);
+c*=clamp((r1-d)/(r1-r0),0.0,1.0)*(1.0-smoothstep(k0,k1,acos(clamp(dot(-l/d,a),-1.0,1.0))));lampe(l,c,n,v,e);}
+void main() {`);
+    r('lights_physical_fragment', ''); r('lights_fragment_maps', ''); r('lights_fragment_end', '');
+    r('lights_fragment_begin', `vec4 sp=${brille ? 'texture2D(tS,vUv)' : 'vec4(0.0)'};float ex=max(512.0*sp.a*sp.a,2.0);vec3 vv=normalize(vViewPosition);
+float om=1.0;
+#if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
+{DirectionalLightShadow o=directionalLightShadows[0];om=receiveShadow?getShadow(directionalShadowMap[0],o.shadowMapSize,o.shadowBias,o.shadowRadius,vDirectionalShadowCoord[0]):1.0;}
+#endif
+${LAMPES.map(([d, c, k], i) => `lampe(${v(d)},${v(c.map(x => x * k))}${i ? '' : '*om'},normal,vv,ex);`).join('\n')}
+projecteur(vec3(0.0,7.350,8.284),normalize(vec3(0.0,-0.539,-0.842)),0.0,0.25,8.93,13.39,vec3(${FORCES.visage.toFixed(2)}),normal,vv,ex);
+projecteur(vec3(-2.392,5.454,-3.854),normalize(vec3(2.392,-3.95,3.854)),0.3,0.8,5.0,10.0,vec3(0.784,1.0,1.0)*${FORCES.contour.toFixed(2)},normal,vv,ex);
+projecteur(vec3(1.838,5.609,-3.585),normalize(vec3(-1.838,-4.1,3.585)),0.3,0.8,5.0,10.0,vec3(0.784,1.0,1.0)*${FORCES.contour.toFixed(2)},normal,vv,ex);
+reflectedLight.directDiffuse=diffuseColor.rgb*(vec3(0.502,0.353,0.667)*${FORCES.ambiance.toFixed(2)}+jD);
+reflectedLight.directSpecular=sp.rgb*jS*${(4 * FORCES.reflet).toFixed(2)};`);
+    r('encodings_fragment', '');
+  };
+  m.customProgramCacheKey = () => 'jeu' + brille;
+  if (brille) m.reflets = uS.value = await getTex(`assets/heroes/3d/spec/${spec}.webp`, false).catch(() => null);
+}
+
 // Réduit les textures d'un modèle avant leur premier usage.
 async function alleger(s) {
   const T = new Set();
@@ -218,7 +274,10 @@ function charger(id) {
       // La pose, et parfois la boucle permanente du jeu (ailes, drone, lune) qui joue par-dessus.
       return { racine: s, clips: g.animations };
     });
-    o.traverse(c => { if (!c.isMesh) return; c.castShadow = c.receiveShadow = true; c.frustumCulled = false; [].concat(c.material).forEach(m => { if (m.transparent) { m.depthWrite = false; c.castShadow = false; } if ('envMapIntensity' in m) { m.envMapIntensity = ENV; m.metalness *= METAL; } }); });
+    const attentes = [];
+    o.traverse(c => { if (!c.isMesh) return; c.castShadow = c.receiveShadow = true; c.frustumCulled = false; [].concat(c.material).forEach(m => { if (m.transparent) { m.depthWrite = false; c.castShadow = false; } if ('envMapIntensity' in m) { if (m.name === 'Embleme') Object.assign(m, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
+      if (m.map && (m.roughnessMap || m.name === 'Embleme')) attentes.push(eclairer(m)); else { m.envMapIntensity = ENV; m.metalness *= METAL; } } }); });
+    await Promise.all(attentes);
     return { o, joues, effets };
   }).catch(e => { modeles.delete(id); throw e; }));
   return modeles.get(id);
@@ -377,6 +436,18 @@ vec3 stars=texture2D(tE,uv).rgb*1.6*ndv*ndv;
 vec3 col=vec3(0.006,0.004,0.016)+stars*uI+uC*(pow(fr,2.5)*0.9+pow(fr,7.0)*1.8);
 gl_FragColor=vec4(col,1.0);}`});
 }
+// Boule d'encre de Gall : sphère sombre et translucide, remous et bord violets éclairés par le dessous.
+function fxEncreMaterial(d){
+ return fxBlend(new THREE.ShaderMaterial({uniforms:{uT:{value:0},tE:{value:null},tA1:{value:null},uC:{value:new THREE.Color(...d.color)}},
+  vertexShader:`varying vec3 vN,vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.0);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`uniform sampler2D tE,tA1;uniform vec3 uC;uniform float uT;varying vec3 vN,vV;
+void main(){vec3 n=normalize(vN);float fr=1.0-clamp(dot(n,normalize(vV)),0.0,1.0),bas=smoothstep(-0.35,0.95,-n.y);
+vec2 uv=n.xy*0.42;float flou=texture2D(tA1,uv*0.6+vec2(uT*0.03,-uT*0.05)).r;
+float r=texture2D(tA1,uv+vec2(flou*0.55-uT*0.04,uT*0.06)).r;
+float remous=smoothstep(0.5,0.66,r)*smoothstep(-0.5,0.4,-n.y);
+vec3 col=texture2D(tE,n.xy*0.35+0.5+vec2(uT*0.01,0.0)).rgb*0.35+uC*(pow(fr,1.1)*bas*2.0+remous*1.1)+vec3(0.7,0.55,0.8)*pow(fr,3.0)*bas*bas;
+float al=mix(0.8,0.95,max(remous,bas*0.6));gl_FragColor=vec4(col*al,al);}`}),true);
+}
 function fxSetTextures(skin,v){
  fx.forEach(f=>{
   if(f.d.kind==='defile')return;
@@ -415,15 +486,17 @@ function fxBuild(obj,skin,v){
    if(mats.length)fx.push({d,mats,hits});
    return;
   }
-  const node=obj.getObjectByName(d.node);if(!node)return;
-  if(d.kind==='orb'){const m=fxOrbMaterial(d),mesh=new THREE.Mesh(new THREE.SphereGeometry(d.radius,48,32),m);
+  const ici=d.node||'fx_'+d.place;let node=obj.getObjectByName(ici);
+  if(!node&&d.place){node=new THREE.Object3D();node.name=ici;node.position.set(...d.place);obj.add(node)} // fixe devant le héros, sans suivre un os
+  if(!node)return;
+  if(d.kind==='orb'){const m=d.encre?fxEncreMaterial(d):fxOrbMaterial(d),mesh=new THREE.Mesh(new THREE.SphereGeometry(d.radius,48,32),m);
    mesh.renderOrder=9;node.add(mesh);fx.push({d,node,mesh,mats:[m]});return}
   const n=d.kind==='ribbon'?64:Math.max(4,Math.min(d.max||30,64));
   const g=new THREE.BufferGeometry();
   const attr=(k,size)=>g.setAttribute(k,new THREE.BufferAttribute(new Float32Array(n*4*size),size).setUsage(THREE.DynamicDrawUsage));
   attr('position',3);attr('uv',2);attr('a',1);attr('fr',1);
   const idx=[];for(let i=0;i<n;i++){const b=i*4;idx.push(b,b+1,b+2,b+2,b+1,b+3)}g.setIndex(idx);
-  const mesh=new THREE.Mesh(g,fxMaterial(d));mesh.frustumCulled=false;mesh.renderOrder=d.sprite?11:10; // le cœur passe sur ses anneaux
+  const mesh=new THREE.Mesh(g,fxMaterial(d));mesh.frustumCulled=false;if(d.devant)mesh.material.depthTest=false;mesh.renderOrder=d.order??(d.sprite?11:10); // le cœur passe sur ses anneaux
   scene.add(mesh);
   fx.push({d,node,mesh,mats:[mesh.material],n,pts:[],acc:0});
  });
@@ -511,7 +584,7 @@ function fxUpdate(dt){
      a=b.clone().sub(up);b=b.clone().add(up);
     }
     const side=_w.copy(b).sub(a).cross(camDir).normalize().multiplyScalar(size);
-    if(quads<f.n)fxQuad(f,quads++,a.clone().sub(side),a.clone().add(side),b.clone().sub(side),b.clone().add(side),0,1,al,al,d.film?Math.min(d.flip[0]*d.flip[1]-1,Math.floor(t*d.flip[0]*d.flip[1])):p.fr);
+    if(quads<f.n)fxQuad(f,quads++,a.clone().sub(side),a.clone().add(side),b.clone().sub(side),b.clone().add(side),0,1,al,al,d.film?Math.min(d.flip[0]*d.flip[1]-1,Math.floor(t*(d.film>1?d.film:d.flip[0]*d.flip[1]))):p.fr);
    });
   }
   geo.setDrawRange(0,quads*6);
