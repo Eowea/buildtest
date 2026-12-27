@@ -129,7 +129,7 @@ h1, h2, h3, h4 { line-height: 1.15; font-weight: 800; }
 
 /* Beaucoup d'illustrations touchent leur bord gauche : un fondu évite la coupure nette. */
 .banniere .art:not(.art-portrait) { mask-image: linear-gradient(90deg, transparent, #000 30%); }
-/* Écran de portable : une bannière plus basse laisse voir la description du talent. */
+/* Écran de portable : une bannière plus basse laisse plus de place au build. */
 @media (max-height: 800px) {
   .banniere, .banniere .art { height: 148px; }
   .banniere .art-portrait { height: 120px; width: 108px; bottom: 14px; }
@@ -158,35 +158,23 @@ h1, h2, h3, h4 { line-height: 1.15; font-weight: 800; }
 .build-date code { font: 14px/1.5 Consolas, 'Courier New', monospace; user-select: all; }
 
 .plateau-rangee { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
-.talent { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 4px 12px; border-radius: 8px; text-align: center; font-weight: 700; font-size: 15px; line-height: 1.2; }
-.talent:hover { background: #1b1745; }
-.talent[aria-pressed=true] { background: var(--carte-haute); }
+.talent { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 4px 12px; border-radius: 8px; text-align: center; font-weight: 700; font-size: 15px; line-height: 1.2; }
+.talent:hover { background: var(--carte-haute); }
 .talent-niveau { font-size: 14px; color: var(--doux); }
-.talent[aria-pressed=true] .talent-niveau { color: var(--or-clair); }
-.hexa { width: 80px; height: 88px; display: grid; place-items: center; background: var(--trait); clip-path: var(--hexa); }
-.talent[aria-pressed=true] .hexa { background: var(--or); }
-.hexa-img { width: 74px; height: 82px; clip-path: var(--hexa); background: var(--fond); }
+.hexa { flex: none; width: 80px; height: 88px; display: grid; place-items: center; background: var(--trait); clip-path: var(--hexa); }
+.hexa-img { width: calc(100% - 6px); height: calc(100% - 6px); clip-path: var(--hexa); background: var(--fond); }
 .hexa-img img { width: 100%; height: 100%; object-fit: cover; }
-.talent-option { font-size: 13px; font-weight: 400; color: var(--doux); }
-.plateau-detail { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; padding: 18px 22px; border-radius: 8px; background: var(--carte-haute); }
-.empile { display: grid; }
-.empile > * { grid-area: 1 / 1; }
-.plateau .empile { margin-top: 10px; }
-.gabarit { visibility: hidden; }
-/* Aperçu au survol, posé sur le panneau choisi, qui s'efface sans perdre sa place. */
-.empile.en-survol > :not(.survol), .plateau-detail.en-survol > .fiche:not(.survol) { visibility: hidden; }
-.plateau-detail.en-survol > .fiche { grid-area: 1 / 1; }
-.plateau-detail.en-survol > .choix { grid-column: 2; }
-.fiche-indice { margin-top: 8px; font-size: 14px; color: var(--doux); }
-.fiche-titre { font-size: 20px; color: var(--or-clair); margin-bottom: 6px; }
-.fiche p { max-width: 64ch; }
-.choix-titre { font-size: 14px; font-weight: 600; color: var(--doux); }
-.choix-ligne { width: 100%; display: flex; align-items: center; gap: 10px; padding: 4px 6px; border-radius: 5px; font-size: 15px; font-weight: 600; }
-.choix-ligne:hover { background: var(--trait); }
-.choix-ligne[aria-pressed=true] { color: var(--or-clair); }
-.choix-ligne em { margin-left: auto; font-style: normal; font-size: 13px; color: var(--or-clair); white-space: nowrap; }
-.choix-icone { flex: none; width: 28px; height: 28px; border-radius: 4px; overflow: hidden; }
-.choix-icone img { width: 100%; height: 100%; object-fit: cover; }
+.talent:hover .hexa, .talent-option:hover .hexa, .talent:focus-visible .hexa { background: var(--or); }
+.talent-options { text-align: center; }
+.talent-options-titre { font-size: 13px; color: var(--doux); }
+.talent-options div { display: flex; justify-content: center; gap: 4px; margin-top: 4px; }
+.talent-option .hexa { width: 40px; height: 44px; }
+.talent-option .hexa-img { width: calc(100% - 4px); height: calc(100% - 4px); }
+/* Tout déplié : les options sont déjà dans les colonnes, qui s'alignent sur deux lignes de nom. */
+.talents-ouverts .talent-options { display: none; }
+.talents-ouverts .talent-nom { min-height: 2.4em; }
+.talent-table-link { margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--doux); text-decoration: underline; text-underline-offset: 3px; }
+.talent-table-link:hover { color: var(--or-clair); }
 
 /* ── Sorts, conseils, bugs connus ── */
 .deux { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; margin: 20px 0; }
@@ -200,9 +188,8 @@ h1, h2, h3, h4 { line-height: 1.15; font-weight: 800; }
 .spell-trigger { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--doux); font-size: 14px; font-weight: 700; }
 .spell-icon { width: 58px; height: 58px; border: 2px solid var(--trait); border-radius: 6px; overflow: hidden; }
 .spell-icon img { width: 100%; height: 100%; object-fit: cover; }
-.spell-trigger:hover .spell-icon { border-color: var(--doux); }
-.spell-trigger[aria-pressed=true] { color: var(--or-clair); }
-.spell-trigger[aria-pressed=true] .spell-icon { border-color: var(--or); }
+.spell-trigger:hover { color: var(--or-clair); }
+.spell-trigger:hover .spell-icon { border-color: var(--or); }
 .spell-name { min-height: 21px; }
 .bullet-list { display: grid; gap: 14px; }
 .bullet-list li { position: relative; padding-left: 24px; }
@@ -391,9 +378,8 @@ a.contact-value:hover, .contact-card-hint a { color: var(--or-clair); }
   .filters { display: flex; overflow-x: auto; }
   .filter-chip { flex: none; }
   .bloc { padding-inline: 16px; }
-  .videos-accueil, .deux, .plateau-detail { grid-template-columns: minmax(0, 1fr); }
+  .videos-accueil, .deux { grid-template-columns: minmax(0, 1fr); }
   .plateau-rangee { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .detail-title { font-size: 38px; }
-  .plateau-detail.en-survol > .choix { grid-area: 2 / 1; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
