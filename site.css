@@ -92,10 +92,11 @@ h1, h2, h3, h4 { line-height: 1.15; font-weight: 800; }
 .social-link:hover { color: var(--or-clair); background: var(--carte-haute); }
 .social-link svg { width: 20px; height: 20px; }
 .social-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.lang-switcher { display: flex; }
-.lang-btn { padding: 6px 7px; font-size: 14px; color: var(--doux); font-weight: 700; }
-.lang-btn:hover { color: var(--texte); }
-.lang-btn.active { color: var(--or-clair); }
+.lang-switcher { display: flex; gap: 2px; }
+.lang-btn { padding: 6px; border-radius: 6px; opacity: .45; }
+.lang-btn svg { display: block; width: 27px; height: 18px; border-radius: 2px; }
+.lang-btn:hover { opacity: 1; background: var(--carte-haute); }
+.lang-btn.active { opacity: 1; }
 
 /* ── Colonne des héros ── */
 .layout { display: grid; grid-template-columns: 292px minmax(0, 1fr); }
