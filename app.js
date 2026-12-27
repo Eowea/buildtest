@@ -51,6 +51,7 @@
       copyBuild: { fr: "Copier le build", en: "Copy the build" },
       levelFull: { fr: "Niveau", en: "Level" },
       tierTalents: { fr: "Tous les talents du niveau {n}", en: "All level {n} talents" },
+      demoHint: { fr: "Clique pour voir la vidéo.", en: "Click to watch the video." },
       inBuild: { fr: "dans le build", en: "in the build" },
       asOption: { fr: "en option", en: "optional" },
       orTalent: { fr: "ou", en: "or" },
@@ -549,6 +550,18 @@ function ftHTML({cls,title,desc,demoId,inner,attrs=''}) {
 
 const imageIcone = (x) => `<img src="${x.icon||svgBadge(loc(x.name))}" alt="" loading="lazy" onerror="this.parentNode.classList.add('fallback');this.remove();" />`;
 
+// Un talent ou un sort décrit dans son panneau. Au survol, la vidéo attend le clic :
+// sinon elle démarrerait à chaque passage de la souris.
+function ficheDe(x, survol = false) {
+  const demo = x.demoYoutubeId || x.demoYoutubeUrl;
+  return `<h4 class="fiche-titre">${esc(loc(x.name))}</h4><p>${esc(loc(x.description) || t('descUnavailable'))}</p>`
+    + (!survol ? mediaDemo(demo) : demo ? `<p class="fiche-indice">${t('demoHint')}</p>` : '');
+}
+const plusLongTexte = liste => liste.map(x => String(loc(x.description) || '')).reduce((a, b) => b.length > a.length ? b : a, '');
+
+// Les sorts de la forme choisie, pour un héros qui en a plusieurs.
+const sortsAffiches = h => (h.spells || []).filter(s => !(h.forms || []).length || !s.form || [].concat(s.form).includes(state.formId));
+
 /* La carte des sorts : une rangée de touches, et le sort choisi décrit dessous. */
 function renderCarteSorts(h) {
   const el = $('carteSorts');
@@ -556,18 +569,18 @@ function renderCarteSorts(h) {
   const forms = h.forms || [];
   if (forms.length && !forms.some(f => f.id === state.formId)) state.formId = forms[0].id;
   if (!forms.length) state.formId = null;
-  const sorts = (h.spells || []).filter(s => !forms.length || !s.form || [].concat(s.form).includes(state.formId));
+  const sorts = sortsAffiches(h);
+  finirSurvol();
   const choisi = sorts[Math.min(state.sort, sorts.length - 1)];
   const formes = forms.length ? `<div class="form-switcher">${forms.map(f => `<button type="button" class="form-switch-btn${f.id===state.formId?' active':''}" data-form-id="${esc(f.id)}">${esc(loc(f.label))}</button>`).join('')}</div>` : '';
   const touches = sorts.map((s, i) => `<div class="spell-item">` + ftHTML({
-      cls: 'spell-trigger floating-trigger', title: s.name, desc: s.description, demoId: s.demoYoutubeId || s.demoYoutubeUrl,
+      cls: 'spell-trigger', title: s.name, desc: s.description, demoId: s.demoYoutubeId || s.demoYoutubeUrl,
       attrs: `data-panneau data-sort="${i}" aria-pressed="${s === choisi}"`,
       inner: `<span class="spell-icon" data-fallback="${esc(uiSpellKey(s.key) || initials(loc(s.name)))}">${imageIcone(s)}</span><span class="spell-name">${esc(uiSpellKey(s.key) || '')}</span>`
     }) + `</div>`).join('');
   el.innerHTML = `<h3 class="carte-titre">${t('gameplay')}</h3><p>${esc(loc(h.gameplay))}</p>${formes}`
     + (sorts.length ? `<div class="spell-strip">${touches}</div>` : '')
-    + (choisi ? `<div class="fiche"><h4 class="fiche-titre">${esc(loc(choisi.name))}</h4><p>${esc(loc(choisi.description) || t('descUnavailable'))}</p>${mediaDemo(choisi.demoYoutubeId || choisi.demoYoutubeUrl)}</div>` : '');
-  bindFloatingTriggers(el);
+    + (choisi ? `<div class="empile"><div class="fiche gabarit" aria-hidden="true"><h4 class="fiche-titre">&nbsp;</h4><p>${esc(plusLongTexte(sorts))}</p></div><div class="fiche">${ficheDe(choisi)}</div></div>` : '');
 }
 // Chromie débloque ses talents deux niveaux avant tout le monde. Le palier stocké
 // dans data.js reste celui du jeu (1, 4, 7, 10, 13, 16, 20) — c'est lui qui porte
@@ -622,16 +635,11 @@ function renderTalentBoard(hero, ts=[]) {
       if(!ts.length) return `<div class="empty-state" id="talentBoard">${t('emptyTalents')}</div>`;
       const pool = (hero && hero.talentPool) || [];
       const rang = Math.min(Math.max(0, state.palier), ts.length - 1);
-      const retenu = ts[rang], options = retenu.alternatives || [];
-      const palier = retenu.niveauBrut != null ? retenu.niveauBrut : retenu.level;
-      const duPalier = pool.filter(p => p.level === palier);
-      const liste = duPalier.length ? duPalier : [retenu, ...options];
-      const vu = liste.find(p => p.id && p.id === state.talentVu) || liste.find(p => p.id === retenu.id) || retenu;
 
       const colonnes = ts.map((x, i) => {
         const alt = (x.alternatives || []).slice(0, 3).map(a => esc(loc(a.name))).join(', ');
         return ftHTML({
-          cls: 'talent floating-trigger', title: x.name, desc: x.description, demoId: x.demoYoutubeId || x.demoYoutubeUrl,
+          cls: 'talent', title: x.name, desc: x.description, demoId: x.demoYoutubeId || x.demoYoutubeUrl,
           attrs: `data-panneau data-palier="${i}" aria-pressed="${i === rang}"`,
           inner: `<span class="talent-niveau">${t('levelFull')} ${esc(String(x.level))}</span>`
             + `<span class="hexa"><span class="hexa-img" data-fallback="${esc(initials(loc(x.name)))}">${imageIcone(x)}</span></span>`
@@ -640,27 +648,102 @@ function renderTalentBoard(hero, ts=[]) {
         });
       }).join('');
 
-      const choix = liste.map(p => {
-        const marque = p.id === retenu.id ? t('inBuild') : options.some(o => o.id === p.id) ? t('asOption') : '';
-        return `<button type="button" class="choix-ligne" data-talent-vu="${esc(p.id)}" aria-pressed="${p === vu}">`
-          + `<span class="choix-icone" data-fallback="${esc(initials(loc(p.name)))}">${imageIcone(p)}</span><span>${esc(loc(p.name))}</span>`
-          + (marque ? `<em>${marque}</em>` : '') + `</button>`;
+      // Un gabarit invisible par palier, avec son plus long texte : le panneau garde la même
+      // hauteur d'un talent à l'autre, et le reste de la page ne saute pas. Les vidéos de
+      // démonstration n'y sont pas comptées, elles laisseraient un grand vide ailleurs.
+      const gabarits = ts.map(x => {
+        const n = x.niveauBrut != null ? x.niveauBrut : x.level;
+        const l = pool.filter(p => p.level === n);
+        return `<div class="plateau-detail gabarit" aria-hidden="true"><div class="fiche"><h4 class="fiche-titre">&nbsp;</h4><p>${esc(plusLongTexte(l.length ? l : [x]))}</p></div>`
+          + `<div class="choix"><div class="choix-titre">&nbsp;</div>${'<div class="choix-ligne"><span class="choix-icone"></span></div>'.repeat(l.length || 1)}</div></div>`;
       }).join('');
 
       return `<section class="plateau" id="talentBoard"><div class="plateau-rangee">${colonnes}</div>`
-        + `<div class="plateau-detail"><div class="fiche"><h4 class="fiche-titre">${esc(loc(vu.name))}</h4><p>${esc(loc(vu.description) || t('descUnavailable'))}</p>${mediaDemo(vu.demoYoutubeId || vu.demoYoutubeUrl)}</div>`
-        + `<div class="choix"><div class="choix-titre">${esc(t('tierTalents', { n: retenu.level }))}</div>${choix}</div></div></section>`;
+        + `<div class="empile">${gabarits}<div class="plateau-detail">${panneauTalent(hero, ts, rang)}</div></div></section>`;
     }
+
+// Le panneau sous le plateau : un talent décrit, et tous ceux de son palier à côté.
+function panneauTalent(hero, ts, rang, survol = false) {
+  const retenu = ts[rang], options = retenu.alternatives || [];
+  const palier = retenu.niveauBrut != null ? retenu.niveauBrut : retenu.level;
+  const duPalier = ((hero && hero.talentPool) || []).filter(p => p.level === palier);
+  const liste = duPalier.length ? duPalier : [retenu, ...options];
+  const vu = (!survol && liste.find(p => p.id && p.id === state.talentVu)) || liste.find(p => p.id === retenu.id) || retenu;
+  const choix = liste.map(p => {
+    const marque = p.id === retenu.id ? t('inBuild') : options.some(o => o.id === p.id) ? t('asOption') : '';
+    return `<button type="button" class="choix-ligne" data-talent-vu="${esc(p.id)}" aria-pressed="${p === vu}">`
+      + `<span class="choix-icone" data-fallback="${esc(initials(loc(p.name)))}">${imageIcone(p)}</span><span>${esc(loc(p.name))}</span>`
+      + (marque ? `<em>${marque}</em>` : '') + `</button>`;
+  }).join('');
+  return `<div class="fiche">${ficheDe(vu, survol)}</div>`
+    + `<div class="choix"><div class="choix-titre">${esc(t('tierTalents', { n: retenu.level }))}</div>${choix}</div>`;
+}
+
+// Les talents affichés en ce moment : ceux du build choisi, ou d'un build partagé.
+function talentsAffiches(h) {
+  return state.custom && state.custom.heroId === h.id
+    ? talentsDepuisCustom(h, state.custom.picks || {}, state.custom.opts || {})
+    : resolveBuildTalents(h, h.builds[clampBuildIndex(h)]);
+}
+
+/* ── Survol ──
+   Passer la souris sur un talent ou un sort le montre dans le panneau ; la retirer
+   ramène à celui qu'on a choisi d'un clic. L'aperçu est posé par-dessus, dans la même
+   case : le panneau choisi n'est ni redessiné ni sa vidéo relancée. */
+let survolEnCours = null, survolTimer = null;
+function finirSurvol() {
+  clearTimeout(survolTimer);
+  survolEnCours = null;
+  els.detailView.querySelectorAll('.survol').forEach(x => x.remove());
+  els.detailView.querySelectorAll('.en-survol').forEach(x => x.classList.remove('en-survol'));
+}
+function poserSurvol(empile, classe, html) {
+  if (!empile) return;
+  empile.classList.add('en-survol');
+  empile.insertAdjacentHTML('beforeend', `<div class="${classe} survol">${html}</div>`);
+}
+function survoler(el) {
+  const h = currentHero();
+  if (!h || el === survolEnCours) return;
+  finirSurvol();
+  survolEnCours = el;
+  if (el.getAttribute('aria-pressed') === 'true') return;   // déjà affiché
+  if (el.dataset.palier !== undefined) {
+    poserSurvol(el.closest('.plateau').querySelector('.empile'), 'plateau-detail', panneauTalent(h, talentsAffiches(h), Number(el.dataset.palier), true));
+  } else if (el.dataset.sort !== undefined) {
+    const sort = sortsAffiches(h)[Number(el.dataset.sort)];
+    if (sort) poserSurvol($('carteSorts').querySelector('.empile'), 'fiche', ficheDe(sort, true));
+  } else {
+    // Une ligne « talents du niveau » : seule la description change, la liste reste.
+    const tal = (h.talentPool || []).find(p => p.id === el.dataset.talentVu);
+    const detail = el.closest('.plateau-detail');
+    if (!tal || !detail) return;
+    detail.classList.add('en-survol');
+    detail.insertAdjacentHTML('afterbegin', `<div class="fiche survol">${ficheDe(tal, true)}</div>`);
+  }
+}
+function initSurvol() {
+  const cible = e => e.target.closest('[data-panneau], [data-talent-vu]');
+  els.detailView.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse') return;
+    const el = cible(e);
+    if (el) { clearTimeout(survolTimer); survoler(el); }
+  });
+  els.detailView.addEventListener('pointerout', e => {
+    const el = cible(e);
+    if (e.pointerType !== 'mouse' || !el || el.contains(e.relatedTarget)) return;
+    // Un court délai : passer d'un talent au voisin ne fait pas clignoter le panneau.
+    clearTimeout(survolTimer);
+    survolTimer = setTimeout(finirSurvol, 90);
+  });
+}
 
 // Redessine le seul plateau, quand on y choisit un palier ou un talent.
 function rafraichirPlateau() {
   const h = currentHero(), el = $('talentBoard');
   if (!h || !el) return;
-  const perso = state.custom && state.custom.heroId === h.id;
-  const ts = perso ? talentsDepuisCustom(h, state.custom.picks || {}, state.custom.opts || {})
-    : resolveBuildTalents(h, h.builds[clampBuildIndex(h)]);
-  el.outerHTML = renderTalentBoard(h, ts);
-  bindFloatingTriggers($('talentBoard'));
+  finirSurvol();
+  el.outerHTML = renderTalentBoard(h, talentsAffiches(h));
 }
 
 /* Le même plateau, pour un héros qui n'a pas encore de build : faute de talent retenu,
@@ -1701,8 +1784,6 @@ function mediaDemo(ref) {
 }
 function showFloatingTooltip(tr) { 
     if(!tr) return; 
-    // Ce talent ou ce sort est déjà décrit dans le panneau : pas d'infobulle en plus.
-    if (tr.dataset.panneau !== undefined && tr.getAttribute('aria-pressed') === 'true') return;
     clearTimeout(hideTooltipTimer); 
     
     // --- NOUVEAUTÉ : On empêche le rechargement si l'infobulle est déjà active
@@ -1736,8 +1817,8 @@ function bindFloatingTriggers(root = document) {
       t.addEventListener('focus', () => showFloatingTooltip(t));
       t.addEventListener('blur', () => hideFloatingTooltip());
       
-    } else if (t.dataset.panneau === undefined) {
-      // Mobile / tactile. Ce qui a un panneau s'y affiche au toucher : pas d'infobulle.
+    } else {
+      // Mobile / tactile
       t.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -2188,7 +2269,6 @@ els.detailView.addEventListener('click', (e) => {
   const refocus = sel => els.detailView.querySelector(sel)?.focus({ preventScroll: true });
   const palier = e.target.closest('[data-palier]');
   if (palier) {
-    hideFloatingTooltip(true);
     state.palier = Number(palier.dataset.palier); state.talentVu = null;
     rafraichirPlateau(); refocus(`[data-palier="${state.palier}"]`);
     return;
@@ -2201,7 +2281,6 @@ els.detailView.addEventListener('click', (e) => {
   }
   const sort = e.target.closest('[data-sort]');
   if (sort) {
-    hideFloatingTooltip(true);
     state.sort = Number(sort.dataset.sort);
     renderCarteSorts(currentHero()); refocus(`[data-sort="${state.sort}"]`);
     return;
@@ -2286,6 +2365,7 @@ initAnalytics();
 initNavTracking();
 initVideoTracking();
 initTalentTable();
+initSurvol();
 restoreFromHash(); renderAll();
 
 // Un lien vers un héros ouvert alors que le site est déjà affiché dans l'onglet : seul le
