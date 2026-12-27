@@ -220,7 +220,10 @@ const LAMPES = [
 ];
 // Forces réglées en comparant 24 héros aux captures du jeu : lueur d'ambiance, projecteur du visage, contours, reflets.
 const FORCES = { ambiance: 0.8, visage: 0.8, contour: 2, reflet: 0.15, lueur: 0.6 };
+// Lampe portée par un effet (boule de Gall) : place et portée, couleur et début du fondu. Noire quand il n'y en a pas.
+const LAMPE_FX = { uLp: { value: null }, uLc: { value: null } };
 async function eclairer(m) {
+  LAMPE_FX.uLp.value = LAMPE_FX.uLp.value || new THREE.Vector4(0, 0, 0, 1); LAMPE_FX.uLc.value = LAMPE_FX.uLc.value || new THREE.Vector4(0, 0, 0, 0);
   const v = a => `vec3(${a.map(x => x.toFixed(4)).join(',')})`, spec = m.roughnessMap && m.roughnessMap.name.replace(/_orm$/, '');
   ['map', 'emissiveMap'].forEach(k => { if (m[k]) m[k].encoding = THREE.LinearEncoding; });
   const uS = { value: null };
@@ -231,10 +234,10 @@ async function eclairer(m) {
   m.emissiveIntensity = FORCES.lueur * +(Object.keys(LUEUR_3D).find(k => LUEUR_3D[k].includes(nom)) || 2);
   m.roughnessMap = m.metalnessMap = null; m.toneMapped = false;
   m.onBeforeCompile = p => {
-    p.uniforms.tS = uS;
+    p.uniforms.tS = uS; Object.assign(p.uniforms, LAMPE_FX);
     p.vertexShader = p.vertexShader.replace('void main() {', 'varying vec3 vMonde;void main() {').replace('#include <project_vertex>', '#include <project_vertex>\nvMonde=(modelMatrix*vec4(transformed,1.0)).xyz;');
     const r = (a, b) => { p.fragmentShader = p.fragmentShader.replace(`#include <${a}>`, b); };
-    p.fragmentShader = p.fragmentShader.replace('void main() {', `uniform sampler2D tS;varying vec3 vMonde;
+    p.fragmentShader = p.fragmentShader.replace('void main() {', `uniform sampler2D tS;uniform vec4 uLp,uLc;varying vec3 vMonde;
 vec3 jD=vec3(0.0),jS=vec3(0.0);
 void lampe(vec3 l,vec3 c,vec3 n,vec3 v,float e){l=normalize((viewMatrix*vec4(l,0.0)).xyz);float d=max(dot(n,l),0.0);jD+=c*d;if(d>0.0)jS+=c*pow(max(dot(n,normalize(l+v)),0.0),e);}
 void projecteur(vec3 p,vec3 a,float k0,float k1,float r0,float r1,vec3 c,vec3 n,vec3 v,float e){vec3 l=p-vMonde;float d=length(l);
@@ -250,6 +253,7 @@ ${LAMPES.map(([d, c, k], i) => `lampe(${v(d)},${v(c.map(x => x * k))}${i ? '' : 
 projecteur(vec3(0.0,7.350,8.284),normalize(vec3(0.0,-0.539,-0.842)),0.0,0.25,8.93,13.39,vec3(${FORCES.visage.toFixed(2)}),normal,vv,ex);
 projecteur(vec3(-2.392,5.454,-3.854),normalize(vec3(2.392,-3.95,3.854)),0.3,0.8,5.0,10.0,vec3(0.784,1.0,1.0)*${FORCES.contour.toFixed(2)},normal,vv,ex);
 projecteur(vec3(1.838,5.609,-3.585),normalize(vec3(-1.838,-4.1,3.585)),0.3,0.8,5.0,10.0,vec3(0.784,1.0,1.0)*${FORCES.contour.toFixed(2)},normal,vv,ex);
+{vec3 l=uLp.xyz-vMonde;float d=length(l);jD+=uLc.rgb*clamp((uLp.w-d)/(uLp.w-uLc.w),0.0,1.0)*max(dot(normal,normalize((viewMatrix*vec4(l,0.0)).xyz)),0.0);}
 reflectedLight.directDiffuse=diffuseColor.rgb*(vec3(0.502,0.353,0.667)*${FORCES.ambiance.toFixed(2)}+jD);
 reflectedLight.directSpecular=sp.rgb*jS*${(4 * FORCES.reflet).toFixed(2)};`);
     r('encodings_fragment', '');
@@ -340,16 +344,19 @@ let FX_AXIS;
 const FX_WIDTH=0.5;   // largeur d'un ruban (unités du modèle) pour une échelle de 1, réglée à l'œil
 const FX_VS=`attribute float a;attribute float fr;varying vec2 vUv;varying float vA,vFr;
 void main(){vUv=uv;vA=a;vFr=fr;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.0);}`;
+// Nébuleuse du jeu, fixe à l'écran : on la voit à travers l'encre et la fumée de Gall.
+const FX_CIEL=`vec3 ciel(sampler2D t,float s){return texture2D(t,gl_FragCoord.xy*0.0022+vec2(s*0.01,s*0.07)).rgb*0.75;}`;
 const FX_FS=`uniform sampler2D tE,tA1,tA2,tD;uniform vec4 uE,uA1,uA2,uD,cA1,cA2;uniform vec3 uC;uniform vec2 uFlip;
-uniform float uT,uGain,uSeuil;uniform bool uRib,uNormal;
+uniform float uT,uGain,uSeuil;uniform bool uRib,uNormal,uCiel;
 varying vec2 vUv;varying float vA,vFr;
 vec2 tc(vec4 L){
  vec2 t=uRib?vec2(vUv.x*L.y-uT*L.z,vUv.y*L.y):vec2(vUv.y*L.y,(1.0-vUv.x)*L.y-uT*L.z);
  if(uFlip.x>0.0){t=(fract(t)+vec2(mod(vFr,uFlip.x),floor(vFr/uFlip.x)))/uFlip;}
  return t;
 }
+${FX_CIEL}
 void main(){
- vec3 col=(uE.w>0.0?texture2D(tE,tc(uE)).rgb*uE.x:vec3(1.0))*uC;
+ vec3 col=uCiel?ciel(tE,uT):(uE.w>0.0?texture2D(tE,tc(uE)).rgb*uE.x:vec3(1.0))*uC;
  float al=vA;
  if(uA1.w>0.0)al*=clamp((dot(texture2D(tA1,tc(uA1)),cA1)*uA1.x-uSeuil)/(1.0-uSeuil),0.0,1.0); // seuil : efface le grain autour des flammes
  if(uA2.w>0.0)al*=clamp(dot(texture2D(tA2,tc(uA2)),cA2)*uA2.x,0.0,1.0);
@@ -367,11 +374,11 @@ function fxBlend(m,normal){
 }
 let fx=[],fxTime=0;
 let _v,_w,_c,_s,_o,_q;
-function fxClear(){fx.forEach(f=>{if(f.mesh){(f.mesh.parent||scene).remove(f.mesh);f.mesh.geometry.dispose()}f.mats.forEach(m=>m.dispose())});fx=[]}
+function fxClear(){if(LAMPE_FX.uLc.value)LAMPE_FX.uLc.value.set(0,0,0,0);fx.forEach(f=>{if(f.mesh){(f.mesh.parent||scene).remove(f.mesh);f.mesh.geometry.dispose()}f.mats.forEach(m=>m.dispose())});fx=[]}
 function fxTexUrl(skin,v,name){return (v&&v.fxTex&&v.fxTex[name])||(skin.fxTex||{})[name]}
 function fxIsDark(d){return d.normal||d.color&&Math.max(...d.color)<0.5}
 function fxMaterial(d){
- const u={uT:{value:0},uSeuil:{value:d.seuil||0},uGain:{value:d.gain||(d.kind==='ribbon'?1.1:1.0)},uRib:{value:d.kind==='ribbon'},uNormal:{value:fxIsDark(d)},
+ const u={uT:{value:0},uSeuil:{value:d.seuil||0},uGain:{value:d.gain||(d.kind==='ribbon'?1.1:1.0)},uRib:{value:d.kind==='ribbon'},uNormal:{value:fxIsDark(d)},uCiel:{value:!!d.ciel},
   uC:{value:new THREE.Color(...(d.color||[1,1,1]))},uFlip:{value:new THREE.Vector2(...(d.flip&&d.flip[0]>1?d.flip:[0,0]))}};
  [['emis1','tE','uE',null],['alpha1','tA1','uA1','cA1'],['alpha2','tA2','uA2','cA2'],['diff','tD','uD',null]].forEach(([slot,t,l,c])=>{
   const L=d.layers[slot],ok=L&&(!L.uv||L.uv==='UV0');
@@ -464,18 +471,19 @@ vN=transformedNormal;
 #include <project_vertex>
 vP=mvPosition.xyz;}`,
   fragmentShader:`uniform sampler2D t0,t1;uniform float uT;varying vec2 vUv;varying vec3 vN,vP;
-void main(){vec3 n=normalize(vN),v=normalize(-vP);float fr=1.0-clamp(dot(n,v),0.0,1.0),bas=smoothstep(-0.3,0.9,-n.y);
+${FX_CIEL}
+void main(){vec3 n=normalize(vN),v=normalize(-vP);float fr=1.0-clamp(dot(n,v),0.0,1.0);
 vec2 w=(texture2D(t1,vUv*vec2(1.0,2.0)+vec2(uT*0.24,-uT*0.24)).rg-0.5)*2.0;
 vec3 px=dFdx(vP),py=dFdy(vP);vec2 ux=dFdx(vUv),uy=dFdy(vUv);vec3 T=normalize(px*uy.y-py*ux.y+1e-6),B=normalize(py*ux.x-px*uy.x+1e-6);
-float face=dot(normalize(n+T*w.x+B*w.y),v);
-float tache=smoothstep(0.955,0.99,face)*smoothstep(-0.35,0.25,-n.y);
-vec3 col=texture2D(t0,gl_FragCoord.xy*0.004+vec2(0.0,uT*0.015)).rgb*0.45+vec3(0.22,0.0,0.31)*pow(fr,1.1)
-+vec3(0.48,0.10,1.0)*(pow(fr,1.6)*bas*1.9+tache*0.9)+vec3(0.5,0.4,0.5)*pow(fr,3.0)*bas*bas;
+vec3 o=normalize(n+(T*w.x+B*w.y)*0.9),h=normalize(v+normalize(vec3(-0.15,-1.0,0.25))); // lampe sous la boule
+float tache=smoothstep(0.976,0.987,dot(o,h))*smoothstep(0.05,0.35,-n.y);
+float bord=pow(fr,3.5)*smoothstep(0.35,0.85,-n.y);
+vec3 col=ciel(t0,uT)+vec3(0.16,0.0,0.26)*pow(fr,1.5)*smoothstep(-0.1,0.7,-n.y)+vec3(0.62,0.10,1.0)*(bord*1.5+tache*0.9)+vec3(0.35,0.35,0.2)*bord*bord;
 gl_FragColor=vec4(col,1.0);}`}),true);
 }
 function fxSetTextures(skin,v){
  fx.forEach(f=>{
-  if(f.d.kind==='defile')return;
+  if(f.d.kind==='defile'||f.d.kind==='lampe')return;
   if(f.d.kind==='mesh'){f.d.layers.slice(0,6).forEach((l,i)=>{const url=fxTexUrl(skin,v,l.tex);
    if(url)getTex(url,l.ch==='rgb'&&!l.brut).then(x=>{f.mats.forEach(m=>{if(m.uniforms['t'+i])m.uniforms['t'+i].value=x})}).catch(()=>{})});return}
   const u=f.mesh.material.uniforms;
@@ -514,6 +522,7 @@ function fxBuild(obj,skin,v){
   const ici=d.node||'fx_'+d.place;let node=obj.getObjectByName(ici);
   if(!node&&d.place){node=new THREE.Object3D();node.name=ici;node.position.set(...d.place);obj.add(node)} // fixe devant le héros, sans suivre un os
   if(!node)return;
+  if(d.kind==='lampe'){LAMPE_FX.uLc.value.set(...d.color,d.pres);fx.push({d,node,mats:[]});return}
   if(d.kind==='orb'){const m=fxOrbMaterial(d),mesh=new THREE.Mesh(new THREE.SphereGeometry(d.radius,48,32),m);
    mesh.renderOrder=9;node.add(mesh);fx.push({d,node,mesh,mats:[m]});return}
   const n=d.kind==='ribbon'?64:Math.max(4,Math.min(d.max||30,64));
@@ -556,6 +565,7 @@ function fxUpdate(dt){
    if(d.billboard)f.hits.forEach(c=>{c.quaternion.copy(c.parent.getWorldQuaternion(_bq).invert().multiply(camera.quaternion))});
    return;
   }
+  if(d.kind==='lampe'){f.node.getWorldPosition(_o);LAMPE_FX.uLp.value.set(_o.x,_o.y+d.monte,_o.z,d.loin);return}
   const node=f.node,s=d.droit?1:node.getWorldScale(_s).x,geo=f.mesh.geometry;
   node.getWorldPosition(_o);if(d.monte)_o.y+=d.monte;
   let quads=0;
