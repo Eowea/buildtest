@@ -538,13 +538,64 @@ function montrerHerosActif() {
     if (haut < liste.scrollTop || bas > liste.scrollTop + liste.clientHeight) liste.scrollTop = haut - liste.clientHeight / 2;
 }
 
-function ftHTML({cls,title,desc,demoId,inner}) { 
+// La touche affichée dans le titre de l'infobulle : le trait est en D, les héroïques en R.
+// Un talent n'en a une que s'il donne un sort du même nom, comme les héroïques.
+function toucheDe(title) {
+  const nom = loc(title), sorts = currentHero()?.spells || [];
+  const s = sorts.find(x => x.name === title) || sorts.find(x => loc(x.name) === nom);
+  if (!s) return '';
+  const k = uiSpellKey(s.key);
+  return k === 'TRAIT' ? 'D' : k.replace(/^R\d$/, 'R');
+}
+function donneesBulle(title, desc, demoId) {
   const dStr = String(demoId||'').toLowerCase();
   // On vérifie si c'est un GIF, un WEBP ou un MP4
   const isMedia = dStr.endsWith('.gif') || dStr.endsWith('.webp') || dStr.endsWith('.mp4');
   const finalDemo = isMedia ? demoId : parseYouTubeId(demoId||'');
   
-  return `<button class="${cls}" type="button" aria-label="${esc(loc(title))}" data-floating-title="${esc(loc(title))}" data-floating-description="${esc(loc(desc)||t('descUnavailable'))}" data-floating-demo="${esc(finalDemo)}">${inner}</button>`; 
+  return `data-floating-title="${esc(loc(title))}" data-floating-description="${esc(loc(desc)||t('descUnavailable'))}" data-floating-demo="${esc(finalDemo)}" data-floating-key="${esc(toucheDe(title))}"`;
+}
+function ftHTML({cls,title,desc,demoId,inner}) {
+  return `<button class="${cls}" type="button" aria-label="${esc(loc(title))}" ${donneesBulle(title, desc, demoId)}>${inner}</button>`;
+}
+
+/* Les sorts et talents cités dans un texte : chaque nom ouvre l'infobulle au survol. Rien à
+   écrire dans data.js, les noms sont reconnus tels qu'ils y figurent. Deux cas :
+   - le nom exact ; un sort passe avant le talent du même nom ;
+   - un trait en minuscules après un petit mot (« ta fureur », « en mode siège »). */
+const citationsParHeros = new Map();
+function citationsDe(hero) {
+  const cle = hero.id + '|' + state.lang;
+  if (citationsParHeros.has(cle)) return citationsParHeros.get(cle);
+  const plat = s => String(s || '').replace(/\s+/g, ' ').replace(/’/g, "'").trim();
+  const motif = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+').replace(/'/g, "['’]");
+  const noms = new Map(), traits = new Map();
+  for (const x of [...(hero.spells || []), ...(hero.talentPool || [])]) {
+    const nom = plat(loc(x.name));
+    if (!nom) continue;
+    if (!noms.has(nom.toLowerCase())) noms.set(nom.toLowerCase(), [nom, x]);
+    if (x.key === 'Trait') traits.set(nom.toLowerCase(), [nom, x]);
+  }
+  // La majuscule du premier mot est exigée (sauf pour un trait), celle des suivants est libre.
+  const libre = s => s.replace(/(?<=\\s\+)\p{L}/gu, c => `[${c.toLowerCase()}${c.toUpperCase()}]`);
+  const liste = (m, f) => [...m.values()].map(v => f(v[0])).sort((a, b) => b.length - a.length).map(n => libre(motif(n))).join('|') || '(?!)';
+  const petits = "le|la|les|un|une|son|sa|ses|ton|ta|tes|du|de|en|the|his|her|your|an?";
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])(?:(?<nom>${liste(noms, n => n)})|(?<=(?<![\\p{L}])(?:${petits})\\s)(?<trait>${liste(traits, n => n.toLowerCase())}))(?![\\p{L}\\p{N}])`, 'gu');
+  const r = { re, noms, traits, plat };
+  citationsParHeros.set(cle, r);
+  return r;
+}
+function lierSorts(hero, texte) {
+  const s = String(texte || '');
+  const { re, noms, traits, plat } = citationsDe(hero);
+  let html = '', fin = 0;
+  for (const m of s.matchAll(re)) {
+    const { nom, trait } = m.groups;
+    const x = nom ? noms.get(plat(nom).toLowerCase())[1] : traits.get(plat(trait).toLowerCase())[1];
+    html += esc(s.slice(fin, m.index)) + `<span class="cite-sort floating-trigger" tabindex="0" ${donneesBulle(x.name, x.description, x.demoYoutubeId || x.demoYoutubeUrl)}>${esc(m[0])}</span>`;
+    fin = m.index + m[0].length;
+  }
+  return html + esc(s.slice(fin));
 }
 
 const imageIcone = (x) => `<img src="${x.icon||svgBadge(loc(x.name))}" alt="" loading="lazy" onerror="this.parentNode.classList.add('fallback');this.remove();" />`;
@@ -564,7 +615,7 @@ function renderCarteSorts(h) {
       cls: 'spell-trigger floating-trigger', title: s.name, desc: s.description, demoId: s.demoYoutubeId || s.demoYoutubeUrl,
       inner: `<span class="spell-icon" data-fallback="${esc(uiSpellKey(s.key) || initials(loc(s.name)))}">${imageIcone(s)}</span><span class="spell-name">${esc(uiSpellKey(s.key) || '')}</span>`
     }) + `</div>`).join('');
-  el.innerHTML = `<h3 class="carte-titre">${t('gameplay')}</h3><p>${esc(loc(h.gameplay))}</p>${formes}`
+  el.innerHTML = `<h3 class="carte-titre">${t('gameplay')}</h3><p>${lierSorts(h, loc(h.gameplay))}</p>${formes}`
     + (touches ? `<div class="spell-strip">${touches}</div>` : '');
   bindFloatingTriggers(el);
 }
@@ -1144,7 +1195,7 @@ const tabsHtml = sortedBuildIndices.map(i => {
     + `<div class="build-tabs">${tabsHtml}</div>`
     + `<div class="mon-build-actions"><button class="btn faire-mon-build" type="button" id="faireMonBuild">${esc(t('makeBuild'))}</button>${boutonCopier(b.buildCode)}</div>`
     + `</div>`;
-  el.innerHTML = `${rangeeOnglets}<div class="build-resume"><p class="build-summary">${esc(loc(b.summary))}</p>${dateHtml}</div>${renderTalentBoard(hero, resolveBuildTalents(hero, b))}`;
+  el.innerHTML = `${rangeeOnglets}<div class="build-resume"><p class="build-summary">${lierSorts(hero, loc(b.summary))}</p>${dateHtml}</div>${renderTalentBoard(hero, resolveBuildTalents(hero, b))}`;
   if ($('buildVideos')) $('buildVideos').innerHTML = renderBuildVideos(hero, b);
   // Le build qu'on vient d'afficher est désormais vu : son badge disparaîtra au prochain
   // rendu. Le marquage est différé pour qu'il reste visible sur celui-ci.
@@ -1487,7 +1538,7 @@ function renderKnownIssues(hero) {
     // Un talent se repère par son palier, un sort par sa touche.
     const repere = cible.level != null ? `${t('level')} ${esc(String(niveauAffiche(hero, cible.level)))}` : esc(uiSpellKey(cible.key) || '');
     const repereHtml = repere ? `<span class="issue-level">${repere}</span>` : '';
-    return `<div class="issue-slide"><div class="issue-row">${trigger}<div class="issue-text"><div class="issue-name">${esc(loc(cible.name))}${repereHtml}</div><p class="issue-note">${esc(note)}</p></div></div></div>`;
+    return `<div class="issue-slide"><div class="issue-row">${trigger}<div class="issue-text"><div class="issue-name">${esc(loc(cible.name))}${repereHtml}</div><p class="issue-note">${lierSorts(hero, note)}</p></div></div></div>`;
   }).filter(Boolean);
 
   if (!slides.length) return '';
@@ -1550,10 +1601,10 @@ function renderDetail() {
   const ban = banniereDe(h);
   els.detailView.innerHTML = `<div class="fiche-heros" style="--teinte:${ban.teinte}">`
     + `<div class="bloc"><section class="banniere"><img class="${ban.classe}" src="${esc(ban.src)}" alt="" onerror="this.remove()" />`
-      + `<div class="banniere-texte"><div class="role-badge">${esc(locRole(h.role))}</div><h2 class="detail-title">${esc(loc(h.name))}</h2><p class="detail-headline">${esc(loc(h.headline))}</p></div></section>`
+      + `<div class="banniere-texte"><div class="role-badge">${esc(locRole(h.role))}</div><h2 class="detail-title">${esc(loc(h.name))}</h2><p class="detail-headline">${lierSorts(h, loc(h.headline))}</p></div></section>`
       + `<div class="carte" id="buildSection"></div>`
       + `<div class="deux"><article class="carte" id="carteSorts"></article>`
-      + `<div class="pile">${renderKnownIssues(h)}<article class="carte"><h3 class="carte-titre">${t('tips')}</h3><ul class="bullet-list">${(h.tips||[]).map(tip=>`<li>${esc(loc(tip))}</li>`).join('')}</ul></article></div></div>`
+      + `<div class="pile">${renderKnownIssues(h)}<article class="carte"><h3 class="carte-titre">${t('tips')}</h3><ul class="bullet-list">${(h.tips||[]).map(tip=>`<li>${lierSorts(h, loc(tip))}</li>`).join('')}</ul></article></div></div>`
       + `<div id="buildVideos"></div></div></div>`;
   renderCarteSorts(h);
   renderBuildSection(h);
@@ -1666,7 +1717,7 @@ function renderDetail() {
     }
 
     function hideFloatingTooltip(imm=false) { clearTimeout(hideTooltipTimer); const r=()=>{els.tooltipPortal.innerHTML='';els.tooltipPortal.setAttribute('aria-hidden','true');activeFloatingTrigger=null;}; imm?r():(hideTooltipTimer=setTimeout(r,40)); }
-    function positionTooltip(tr,tt) { if(!tr||!tt) return; const r=tr.getBoundingClientRect(),m=12,vw=innerWidth,vh=innerHeight; let l=r.left+r.width/2-tt.offsetWidth/2; l=Math.max(m,Math.min(l,vw-tt.offsetWidth-m)); let tPos=r.top-tt.offsetHeight-10,pl='top'; if(tPos<m){tPos=r.bottom+10;pl='bottom';} tPos=Math.max(m,Math.min(tPos,vh-tt.offsetHeight-m)); const a=Math.max(16,Math.min(r.left+r.width/2-l,tt.offsetWidth-16)); tt.style.left=l+'px'; tt.style.top=tPos+'px'; tt.dataset.placement=pl; tt.style.setProperty('--arrow-left',a+'px'); }
+    function positionTooltip(tr,tt) { if(!tr||!tt) return; const r=tr.getClientRects()[0]||tr.getBoundingClientRect(),m=12,vw=innerWidth,vh=innerHeight; let l=r.left+r.width/2-tt.offsetWidth/2; l=Math.max(m,Math.min(l,vw-tt.offsetWidth-m)); let tPos=r.top-tt.offsetHeight-10,pl='top'; if(tPos<m){tPos=r.bottom+10;pl='bottom';} tPos=Math.max(m,Math.min(tPos,vh-tt.offsetHeight-m)); const a=Math.max(16,Math.min(r.left+r.width/2-l,tt.offsetWidth-16)); tt.style.left=l+'px'; tt.style.top=tPos+'px'; tt.dataset.placement=pl; tt.style.setProperty('--arrow-left',a+'px'); }
     function queueTooltipPosition() { if (!activeFloatingTrigger || tooltipRaf) return; tooltipRaf = requestAnimationFrame(() => { tooltipRaf = 0; const t = $('activeFloatingTooltip'); if (activeFloatingTrigger && t) positionTooltip(activeFloatingTrigger, t); }); }
 // La démonstration d'un sort ou d'un talent : image animée, vidéo locale ou YouTube.
 function mediaDemo(ref) {
@@ -1693,7 +1744,7 @@ function showFloatingTooltip(tr) {
     
     const mediaHtml = mediaDemo(did);
 
-    els.tooltipPortal.innerHTML=`<div class="floating-tooltip" id="activeFloatingTooltip"><div class="floating-tooltip-title">${title}</div><div class="floating-tooltip-body">${desc}</div>${mediaHtml}</div>`; 
+    els.tooltipPortal.innerHTML=`<div class="floating-tooltip" id="activeFloatingTooltip"><div class="floating-tooltip-title">${title}${tr.dataset.floatingKey ? `<kbd>${esc(tr.dataset.floatingKey)}</kbd>` : ''}</div><div class="floating-tooltip-body">${desc}</div>${mediaHtml}</div>`; 
     els.tooltipPortal.setAttribute('aria-hidden','false'); 
     queueTooltipPosition(); 
 }

@@ -348,8 +348,8 @@ const HEROES = [
       "en": "A fire Mage that punishes enemies that stay close together."
     },
     "gameplay": {
-      "fr": "Kael'thas est le maître du zoning. En utilisant ses Sphères verdoyantes (Trait), il peut booster ses sorts pour infliger plus de dégâts, étendre ses zones d'effet ou étourdir plusieurs cibles.",
-      "en": "Kael'thas is the master of zoning. By using Verdant Spheres (Trait), he can empower his spells to deal more damage, increase area of effect, or stun multiple targets."
+      "fr": "Kael'thas est le maître du zoning. En utilisant ses Sphères verdoyantes, il peut booster ses sorts pour infliger plus de dégâts, étendre ses zones d'effet ou étourdir plusieurs cibles.",
+      "en": "Kael'thas is the master of zoning. By using Verdant Spheres, he can empower his spells to deal more damage, increase area of effect, or stun multiple targets."
     },
     "spells": [
       {
@@ -433,16 +433,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Utilise Sphères verdoyantes (D) avant Bombe vivante (Z) pour consommer un minimum de mana.",
-        "en": "Use Verdant Spheres (D) before Living Bomb (W) to consume no mana."
+        "fr": "Utilise Sphères verdoyantes avant Bombe vivante pour consommer un minimum de mana.",
+        "en": "Use Verdant Spheres before Living Bomb to consume no mana."
       },
       {
-        "fr": "L'augmentation du Choc de flammes (A) grâce à ton trait n'augmente que sa zone d'effet, pas ses dégâts.",
-        "en": "The Flamestrike (Q) empowerment from your Trait only increases its area of effect, not its damage."
+        "fr": "L'augmentation du Choc de flammes grâce à ton trait n'augmente que sa zone d'effet, pas ses dégâts.",
+        "en": "The Flamestrike empowerment from your Trait only increases its area of effect, not its damage."
       },
       {
-        "fr": "La Rupture de gravité (E) boostée par le Trait est vitale pour stopper un dive à plusieurs, ou pour suivre ton tank de très loin.",
-        "en": "Trait-empowered Gravity Lapse (E) is vital for stopping a multi-enemy dive or following up your tank from a distance."
+        "fr": "La Rupture de gravité boostée par le Trait est vitale pour stopper un dive à plusieurs, ou pour suivre ton tank de très loin.",
+        "en": "Trait-empowered Gravity Lapse is vital for stopping a multi-enemy dive or following up your tank from a distance."
       }
     ],
     "builds": [
@@ -974,16 +974,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "N'attends pas que ton allié soit sur le point de mourir, utilise Saut de foi (D) avant !",
-        "en": "Don't wait until your ally is about to die, use Leap of Faith (D) sooner!"
+        "fr": "N'attends pas que ton allié soit sur le point de mourir, utilise Saut de foi avant !",
+        "en": "Don't wait until your ally is about to die, use Leap of Faith sooner!"
       },
       {
-        "fr": "Utilise Châtier (E) en suivi, ou pour protéger tes alliés.",
-        "en": "Use your Chastise (E) as a follow-up or to protect your allies."
+        "fr": "Utilise Châtier en suivi, ou pour protéger tes alliés.",
+        "en": "Use your Chastise as a follow-up or to protect your allies."
       },
       {
-        "fr": "Bombe de lumière (R) est à utiliser quand l'un de tes alliés engage, pas à la fin du fight !",
-        "en": "Use Lightbomb (R) when one of your allies engages the enemy, not at the end of the fight!"
+        "fr": "Bombe de lumière est à utiliser quand l'un de tes alliés engage, pas à la fin du fight !",
+        "en": "Use Lightbomb when one of your allies engages the enemy, not at the end of the fight!"
       }
     ],
     "builds": [
@@ -1542,12 +1542,12 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Utilise Totem de lien terrestre (E) pour protéger un allié ou attraper un ennemi.",
-        "en": "Use Earthbind Totem (E) to protect an ally or catch an enemy."
+        "fr": "Utilise Totem de lien terrestre pour protéger un allié ou attraper un ennemi.",
+        "en": "Use Earthbind Totem to protect an ally or catch an enemy."
       },
       {
-        "fr": "Place ton Bouclier de foudre (Z) sur ton tank.",
-        "en": "Place Lightning Shield (W) on your frontline tank."
+        "fr": "Place ton Bouclier de foudre sur ton tank.",
+        "en": "Place Lightning Shield on your frontline tank."
       },
       {
         "fr": "N'aie pas peur d'aller placer des attaques de base.",
@@ -2108,16 +2108,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Utilise Métamorphe (Z) pour casser les canalisations adverses ou protéger un allié.",
-        "en": "Use Polymorph (W) to interrupt enemy channels or protect your allies."
+        "fr": "Utilise Métamorphe pour casser les canalisations adverses ou protéger un allié.",
+        "en": "Use Polymorph to interrupt enemy channels or protect your allies."
       },
       {
-        "fr": "Garde un œil sur la mini-carte : Déphasage (W) te téléporte sur n'importe quel allié, où qu'il soit.",
-        "en": "Keep an eye on the minimap: Phase Shift (Z) teleports you to any ally, wherever they are."
+        "fr": "Garde un œil sur la mini-carte : Déphasage te téléporte sur n'importe quel allié, où qu'il soit.",
+        "en": "Keep an eye on the minimap: Phase Shift teleports you to any ally, wherever they are."
       },
       {
-        "fr": "Essaye d'utiliser Poudre de perlimpinpin (E) sur allié quand il va se faire burst.",
-        "en": "Try to use Pixie Dust (E) on an ally when they're about to get bursted."
+        "fr": "Essaye d'utiliser Poudre de perlimpinpin sur allié quand il va se faire burst.",
+        "en": "Try to use Pixie Dust on an ally when they're about to get bursted."
       }
     ],
     "builds": [
@@ -2603,16 +2603,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Prépare toujours Potion de soin (A) au sol avant l'objectif.",
-        "en": "Always set up Healing Potion (Q) on the ground before the objective starts."
+        "fr": "Prépare toujours Potion de soin au sol avant l'objectif.",
+        "en": "Always set up Healing Potion on the ground before the objective starts."
       },
       {
-        "fr": "Combine Cube horadrique (Z) et Parchemin de confinement (E) pour garantir l'immobilisation.",
-        "en": "Combine Horadric Cube (W) with Scroll of Sealing (E) to guarantee the Root."
+        "fr": "Combine Cube horadrique et Parchemin de confinement pour garantir l'immobilisation.",
+        "en": "Combine Horadric Cube with Scroll of Sealing to guarantee the Root."
       },
       {
-        "fr": "Vise Potion de soin (A) directement sur tes alliés, personne ne veut courir après un soin !",
-        "en": "Aim Healing Potion (Q) directly on your allies — no one wants to walk to get healed!"
+        "fr": "Vise Potion de soin directement sur tes alliés, personne ne veut courir après un soin !",
+        "en": "Aim Healing Potion directly on your allies — no one wants to walk to get healed!"
       }
     ],
     "builds": [
@@ -3226,16 +3226,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Ne crame pas Reine-dragon (D) sur une escarmouche : garde-la pour les objectifs.",
-        "en": "Don't burn Dragonqueen (D) on a small skirmish: save it for the objectives."
+        "fr": "Ne crame pas Reine-dragon sur une escarmouche : garde-la pour les objectifs.",
+        "en": "Don't burn Dragonqueen on a small skirmish: save it for the objectives."
       },
       {
-        "fr": "Pose Luxuriance (Z) là où tes alliés vont.",
-        "en": "Place Abundance (W) where your allies will go."
+        "fr": "Pose Luxuriance là où tes alliés vont.",
+        "en": "Place Abundance where your allies will go."
       },
       {
-        "fr": "Pendant Reine-dragon (D), tu deviens inciblable un court instant.",
-        "en": "During Dragonqueen (D), you become untargetable for a brief moment."
+        "fr": "Pendant Reine-dragon, tu deviens inciblable un court instant.",
+        "en": "During Dragonqueen, you become untargetable for a brief moment."
       }
     ],
     "builds": [
@@ -3771,16 +3771,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Garde Grenade biotique (Z) pour empêcher un sauvetage ennemi.",
-        "en": "Save Biotic Grenade (W) to prevent an enemy rescue."
+        "fr": "Garde Grenade biotique pour empêcher un sauvetage ennemi.",
+        "en": "Save Biotic Grenade to prevent an enemy rescue."
       },
       {
-        "fr": "Place-toi très en arrière : Fléchette soignante (A) porte assez loin pour soigner de là.",
-        "en": "Position yourself very far back: Healing Dart (Q) reaches far enough to heal from there."
+        "fr": "Place-toi très en arrière : Fléchette soignante porte assez loin pour soigner de là.",
+        "en": "Position yourself very far back: Healing Dart reaches far enough to heal from there."
       },
       {
-        "fr": "Touché par Fléchette hypodermique (E), un ennemi ne peut pas être réveillé pendant le premier instant.",
-        "en": "When you hit an enemy with Sleep Dart (E), they cannot be woken up for 0.5 seconds."
+        "fr": "Touché par Fléchette hypodermique, un ennemi ne peut pas être réveillé pendant le premier instant.",
+        "en": "When you hit an enemy with Sleep Dart, they cannot be woken up for 0.5 seconds."
       }
     ],
     "builds": [
@@ -4321,16 +4321,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Change la cible de Don d'espoir (D) si ton allié ne fait pas de dégâts ou s'il est mort.",
-        "en": "Switch Bestow Hope (D) to another target if your ally deals no damage or is dead."
+        "fr": "Change la cible de Don d'espoir si ton allié ne fait pas de dégâts ou s'il est mort.",
+        "en": "Switch Bestow Hope to another target if your ally deals no damage or is dead."
       },
       {
-        "fr": "Cherche les étourdissements sur les murs avec Entrave (E).",
-        "en": "Look for wall stuns with Detainment Strike (E)."
+        "fr": "Cherche les étourdissements sur les murs avec Entrave.",
+        "en": "Look for wall stuns with Detainment Strike."
       },
       {
-        "fr": "Utiliser Arc vertueux (A) sur des vagues de serviteurs te donne beaucoup d'énergie.",
-        "en": "Using Sacred Sweep (Q) on minion waves gives you a lot of Energy."
+        "fr": "Utiliser Arc vertueux sur des vagues de serviteurs te donne beaucoup d'énergie.",
+        "en": "Using Sacred Sweep on minion waves gives you a lot of Energy."
       }
     ],
     "builds": [
@@ -4876,16 +4876,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Tape sans arrêt pour maximiser ton passif (D).",
-        "en": "Attack constantly to maximize your passive (D)."
+        "fr": "Tape sans arrêt pour maximiser ton passif.",
+        "en": "Attack constantly to maximize your passive."
       },
       {
-        "fr": "Garde une charge de Frappe éclair (A) pour fuir.",
-        "en": "Keep a Radiant Dash (Q) charge to escape."
+        "fr": "Garde une charge de Frappe éclair pour fuir.",
+        "en": "Keep a Radiant Dash charge to escape."
       },
       {
-        "fr": "Les Sept frappes (R) inflige plus de dégâts sur une seule cible que réparti sur plusieurs.",
-        "en": "Seven-Sided Strike (R) deals more damage on a single target than spread across several."
+        "fr": "Les Sept frappes inflige plus de dégâts sur une seule cible que réparti sur plusieurs.",
+        "en": "Seven-Sided Strike deals more damage on a single target than spread across several."
       }
     ],
     "builds": [
@@ -5434,16 +5434,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Tu peux maintenir Infusion requinquante (A) pour soigner.",
-        "en": "Hold down Healing Brew (Q) during combat."
+        "fr": "Tu peux maintenir Infusion requinquante pour soigner.",
+        "en": "Hold down Healing Brew during combat."
       },
       {
-        "fr": "Approche-toi de la cible que tu veux soigner : Infusion requinquante (A) part toujours sur l'allié le plus bas à portée.",
-        "en": "Move closer to the target you want to heal: Healing Brew (Q) always goes to the lowest-Health ally in range."
+        "fr": "Approche-toi de la cible que tu veux soigner : Infusion requinquante part toujours sur l'allié le plus bas à portée.",
+        "en": "Move closer to the target you want to heal: Healing Brew always goes to the lowest-Health ally in range."
       },
       {
-        "fr": "De temps en temps, prends des dégâts pour déclencher Prompts petons (D).",
-        "en": "Now and then, take some damage to trigger Fast Feet (D)."
+        "fr": "De temps en temps, prends des dégâts pour déclencher Prompts petons.",
+        "en": "Now and then, take some damage to trigger Fast Feet."
       }
     ],
     "builds": [
@@ -5518,8 +5518,8 @@ const HEROES = [
           "en": "Serpent Build"
         },
         "summary": {
-          "fr": "Soins supplémentaires via le Z.",
-          "en": "Extra healing via W."
+          "fr": "Soins supplémentaires via Serpent-nuage.",
+          "en": "Extra healing via Cloud Serpent."
         },
         "buildCodeTitle": {
           "fr": "CLIQUER POUR COPIER LE BUILD",
@@ -6036,16 +6036,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Tu peux soigner les serviteurs avec Rayon de soins (A).",
-        "en": "You can heal Minions with Healing Beam (Q)."
+        "fr": "Tu peux soigner les serviteurs avec Rayon de soins.",
+        "en": "You can heal Minions with Healing Beam."
       },
       {
-        "fr": "Grenade de distorsion (E) est ton seul moyen de te défendre.",
-        "en": "Displacement Grenade (E) is your only self-defense tool."
+        "fr": "Grenade de distorsion est ton seul moyen de te défendre.",
+        "en": "Displacement Grenade is your only self-defense tool."
       },
       {
-        "fr": "Pense à mettre Rayon de soins (A) sur un allié ou un serviteur pour te soigner grâce à ton trait !",
-        "en": "Remember to target an ally or minion with Healing Beam (Q) to heal yourself using your trait!"
+        "fr": "Pense à mettre Rayon de soins sur un allié ou un serviteur pour te soigner grâce à ton trait !",
+        "en": "Remember to target an ally or minion with Healing Beam to heal yourself using your trait!"
       }
     ],
     "builds": [
@@ -6578,16 +6578,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Maintiens Rétablissement (A) sur autant d'alliés que possible.",
-        "en": "Keep Regrowth (Q) on as many allies as possible."
+        "fr": "Maintiens Rétablissement sur autant d'alliés que possible.",
+        "en": "Keep Regrowth on as many allies as possible."
       },
       {
-        "fr": "Spam Éclat lunaire (Z) sur les ennemis pour soigner.",
-        "en": "Spam Moonfire (W) on enemies to heal."
+        "fr": "Spam Éclat lunaire sur les ennemis pour soigner.",
+        "en": "Spam Moonfire on enemies to heal."
       },
       {
-        "fr": "Utilise Sarments (E) pour suivre des contrôles ou protéger tes alliés.",
-        "en": "Use Entangling Roots (E) to follow up on crowd control or protect your allies."
+        "fr": "Utilise Sarments pour suivre des contrôles ou protéger tes alliés.",
+        "en": "Use Entangling Roots to follow up on crowd control or protect your allies."
       }
     ],
     "builds": [
@@ -7100,16 +7100,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Tu n'as aucune mobilité et tu ne roames pas : reste collé au groupe, Virus régénérateur (A) ne se propage qu'entre alliés proches.",
-        "en": "You have no mobility and you don't roam: stay with the group, Healing Pathogen (Q) only spreads between allies who are close together."
+        "fr": "Tu n'as aucune mobilité et tu ne roames pas : reste collé au groupe, Virus régénérateur ne se propage qu'entre alliés proches.",
+        "en": "You have no mobility and you don't roam: stay with the group, Healing Pathogen only spreads between allies who are close together."
       },
       {
-        "fr": "Éruption virale (D) est d'abord un soin : laisse Virus régénérateur (A) faire le tour de l'équipe avant de la déclencher, sinon tu la gâches.",
-        "en": "Bio-Kill Switch (D) is a heal first: let Healing Pathogen (Q) go round the whole team before you set it off, or you waste it."
+        "fr": "Éruption virale est d'abord un soin : laisse Virus régénérateur faire le tour de l'équipe avant de la déclencher, sinon tu la gâches.",
+        "en": "Bio-Kill Switch is a heal first: let Healing Pathogen go round the whole team before you set it off, or you waste it."
       },
       {
-        "fr": "Canalise Menace larvée (E) sur un choke, pas au milieu du fight : son silence ne vaut que si ton équipe a le CC pour garder les gens dedans.",
-        "en": "Channel Lurking Arm (E) on a choke, not mid-fight: its Silence only pays if your team has the crowd control to keep people inside."
+        "fr": "Canalise Menace larvée sur un choke, pas au milieu du fight : son silence ne vaut que si ton équipe a le CC pour garder les gens dedans.",
+        "en": "Channel Lurking Arm on a choke, not mid-fight: its Silence only pays if your team has the crowd control to keep people inside."
       }
     ],
     "builds": [
@@ -7657,16 +7657,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Lance Sentinelle (Z) pour scouter les boss.",
-        "en": "Use Sentinel (W) to scout Bosses."
+        "fr": "Lance Sentinelle pour scouter les boss.",
+        "en": "Use Sentinel to scout Bosses."
       },
       {
-        "fr": "Pose Marque du chasseur (D) sur la cible que ton tank engage.",
-        "en": "Put Hunter's Mark (D) on the target your tank engages."
+        "fr": "Pose Marque du chasseur sur la cible que ton tank engage.",
+        "en": "Put Hunter's Mark on the target your tank engages."
       },
       {
-        "fr": "Les dégâts que fait Tyrande réduisent le temps de recharge de Lumière d'Élune (A), même les dégâts de sa capacité héroïque !",
-        "en": "Any damage Tyrande deals reduces Light of Elune (Q)'s cooldown, even the damage from her Heroic Ability!"
+        "fr": "Les dégâts que fait Tyrande réduisent le temps de recharge de Lumière d'Élune, même les dégâts de sa capacité héroïque !",
+        "en": "Any damage Tyrande deals reduces Light of Elune's cooldown, even the damage from her Heroic Ability!"
       }
     ],
     "builds": [
@@ -8319,16 +8319,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "N'utilise pas tes soins juste pour la vie : chaque capacité de base donne aussi de l'armure grâce à Dévotion (D).",
-        "en": "Don't just heal for HP: every Basic Ability also grants Armor through Devotion (D)."
+        "fr": "N'utilise pas tes soins juste pour la vie : chaque capacité de base donne aussi de l'armure grâce à Dévotion.",
+        "en": "Don't just heal for HP: every Basic Ability also grants Armor through Devotion."
       },
       {
-        "fr": "N'hésite pas à mourir pour sauver ton équipe : Dévotion (D) te laisse encore agir en esprit.",
-        "en": "Don't hesitate to die to save your team: Devotion (D) still lets you act as a spirit."
+        "fr": "N'hésite pas à mourir pour sauver ton équipe : Dévotion te laisse encore agir en esprit.",
+        "en": "Don't hesitate to die to save your team: Devotion still lets you act as a spirit."
       },
       {
-        "fr": "Lâche Bouclier divin (R) quand ton allié saute dedans ou va prendre gros, pas quand il est déjà sur le point de mourir.",
-        "en": "Use Divine Shield (R) when your ally jumps in or is about to take a huge hit, not when they're already about to die."
+        "fr": "Lâche Bouclier divin quand ton allié saute dedans ou va prendre gros, pas quand il est déjà sur le point de mourir.",
+        "en": "Use Divine Shield when your ally jumps in or is about to take a huge hit, not when they're already about to die."
       }
     ],
     "builds": [
@@ -8892,16 +8892,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Gère ton mana, ne spamme pas Supplique (A).",
-        "en": "Manage your Mana, do not spam Desperate Plea (Q)."
+        "fr": "Gère ton mana, ne spamme pas Supplique.",
+        "en": "Manage your Mana, do not spam Desperate Plea."
       },
       {
-        "fr": "Égide écarlate (R) est parfaite pour répondre à un engage : elle soigne tout le groupe et lui donne de l'armure au bon moment.",
-        "en": "Scarlet Aegis (R) is perfect to answer an engage: it heals the whole group and gives it Armor at the right moment."
+        "fr": "Égide écarlate est parfaite pour répondre à un engage : elle soigne tout le groupe et lui donne de l'armure au bon moment.",
+        "en": "Scarlet Aegis is perfect to answer an engage: it heals the whole group and gives it Armor at the right moment."
       },
       {
-        "fr": "Utilise Mansuétude (&) entre deux lancers de Supplique (A) pour consommer le moins de mana possible.",
-        "en": "Use Clemency (1) between Desperate Plea (Q) casts to minimize Mana consumption."
+        "fr": "Utilise Mansuétude entre deux lancers de Supplique pour consommer le moins de mana possible.",
+        "en": "Use Clemency between Desperate Plea casts to minimize Mana consumption."
       }
     ],
     "builds": [
@@ -8918,7 +8918,7 @@ const HEROES = [
         },
         "summary": {
           "fr": "Build tourné autour du laser.",
-          "en": "Build focused on Inquisition (W)."
+          "en": "Build focused on Inquisition."
         },
         "buildCodeTitle": {
           "fr": "CLIQUER POUR COPIER LE BUILD",
@@ -9518,16 +9518,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Pense à toujours être en Wall Ride : c'est ce qui porte ta mobilité et ouvre Saute-muraille (D).",
-        "en": "Remember to always stay on Wall Ride: it carries your mobility and unlocks Push Off (D)."
+        "fr": "Pense à toujours être en Wall Ride : c'est ce qui porte ta mobilité et ouvre Saute-muraille.",
+        "en": "Remember to always stay on Wall Ride: it carries your mobility and unlocks Push Off."
       },
       {
-        "fr": "Onde sonore (A) sert dans la majorité des cas à protéger tes alliés, pas seulement à faire des dégâts.",
-        "en": "Soundwave (Q) is mostly there to protect your allies, not just to deal damage."
+        "fr": "Onde sonore sert dans la majorité des cas à protéger tes alliés, pas seulement à faire des dégâts.",
+        "en": "Soundwave is mostly there to protect your allies, not just to deal damage."
       },
       {
-        "fr": "Crossfade (Z) alterne deux morceaux : le jaune soigne, le vert accélère.",
-        "en": "Crossfade (W) switches between two tracks: the yellow one heals, the green one speeds you up."
+        "fr": "Crossfade alterne deux morceaux : le jaune soigne, le vert accélère.",
+        "en": "Crossfade switches between two tracks: the yellow one heals, the green one speeds you up."
       }
     ],
     "builds": [
@@ -10125,16 +10125,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Reste sur ta backline : Tunnel (W) te déplace, ta présence physique ne sert à rien.",
-        "en": "Stay in your back line: Tunnel (Z) moves you around, your physical presence is worthless."
+        "fr": "Reste sur ta backline : Tunnel te déplace, ta présence physique ne sert à rien.",
+        "en": "Stay in your back line: Deep Tunnel moves you around, your physical presence is worthless."
       },
       {
-        "fr": "Symbiote (A) sur un serviteur pousse une lane vide et te donne de la vision gratuite.",
-        "en": "Symbiote (Q) on a Minion pushes an empty lane and gives you free vision."
+        "fr": "Symbiote sur un serviteur pousse une lane vide et te donne de la vision gratuite.",
+        "en": "Symbiote on a Minion pushes an empty lane and gives you free vision."
       },
       {
-        "fr": "Empile Nid toxique (Z) sur les objectifs avant qu'ils ne s'ouvrent.",
-        "en": "Stack Toxic Nest (W) on objectives before they open."
+        "fr": "Empile Nid toxique sur les objectifs avant qu'ils ne s'ouvrent.",
+        "en": "Stack Toxic Nest on objectives before they open."
       }
     ],
     "builds": [
@@ -10665,12 +10665,12 @@ const HEROES = [
         "en": "The Sadism your Talents build up vanishes when you die: back out of a lost fight, your stacks are worth more than a kill."
       },
       {
-        "fr": "Télékinésie (Z) te pousse toi aussi : lance-la sur toi-même pour rentrer sur une cible, ou pour te sortir d'un mauvais pas.",
-        "en": "Telekinesis (W) pushes you too: self-cast it to close on a target, or to shove yourself out of trouble."
+        "fr": "Télékinésie te pousse toi aussi : lance-la sur toi-même pour rentrer sur une cible, ou pour te sortir d'un mauvais pas.",
+        "en": "Telekinesis pushes you too: self-cast it to close on a target, or to shove yourself out of trouble."
       },
       {
-        "fr": "Frappe de discorde (A) part avec un délai et sur un arc étroit : garde-la pour un ennemi déjà bloqué, son silence vaut plus que ses dégâts.",
-        "en": "Discord Strike (Q) has a delay and a narrow arc: save it for an enemy already locked down, its Silence is worth more than its damage."
+        "fr": "Frappe de discorde part avec un délai et sur un arc étroit : garde-la pour un ennemi déjà bloqué, son silence vaut plus que ses dégâts.",
+        "en": "Discord Strike has a delay and a narrow arc: save it for an enemy already locked down, its Silence is worth more than its damage."
       }
     ],
     "builds": [
@@ -11255,12 +11255,12 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Armée de scarabées (D) sert à tanker les sorts et à assiéger les bâtiments.",
-        "en": "Scarab Host (D) is there to soak spells and to siege Structures."
+        "fr": "Armée de scarabées sert à tanker les sorts et à assiéger les bâtiments.",
+        "en": "Scarab Host is there to soak spells and to siege Structures."
       },
       {
-        "fr": "Utilise Empaler (A) en premier pour sécuriser Charge enfouie (E) et ne pas la louper.",
-        "en": "Use Impale (Q) first to set up Burrow Charge (E) so you don't miss it."
+        "fr": "Utilise Empaler en premier pour sécuriser Charge enfouie et ne pas la louper.",
+        "en": "Use Impale first to set up Burrow Charge so you don't miss it."
       },
       {
         "fr": "Vaut mieux parfois attendre dans un buisson que de se montrer sur la carte !",
@@ -11734,16 +11734,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Prisme de phase (E) est utilisable pendant Célérité tranchante (A).",
-        "en": "Phase Prism (E) can be used while Blade Dash (Q) is active."
+        "fr": "Prisme de phase est utilisable pendant Célérité tranchante.",
+        "en": "Phase Prism can be used while Blade Dash is active."
       },
       {
-        "fr": "Évite de vouloir Prisme de phase (E) à tout prix, parfois ça peut sauver des ennemis.",
-        "en": "Avoid trying to get Phase Prism (E) at all costs; sometimes it can save enemies."
+        "fr": "Évite de vouloir Prisme de phase à tout prix, parfois ça peut sauver des ennemis.",
+        "en": "Avoid trying to get Phase Prism at all costs; sometimes it can save enemies."
       },
       {
-        "fr": "Chaque ennemi touché par Célérité tranchante (A) ou attaques de base réduit le temps de recharge du Trait.",
-        "en": "Each enemy hit by Sharp Speed (Q) or basic attacks reduces the cooldown of the Trait."
+        "fr": "Chaque ennemi touché par Célérité tranchante ou attaques de base réduit le temps de recharge du Trait.",
+        "en": "Each enemy hit by Blade Dash or basic attacks reduces the cooldown of the Trait."
       }
     ],
     "builds": [
@@ -12232,16 +12232,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Rafale hurlante (Z) te sert autant à engage qu'à attraper un ennemi en fuite.",
-        "en": "Howling Blast (W) is just as useful for engaging an enemy as it is for catching one on the run."
+        "fr": "Rafale hurlante te sert autant à engage qu'à attraper un ennemi en fuite.",
+        "en": "Howling Blast is just as useful for engaging an enemy as it is for catching one on the run."
       },
       {
-        "fr": "Tempête gelée (E) draine ton mana en continu : coupe-la hors combat.",
-        "en": "Frozen Tempest (E) drains Mana continuously: turn it off out of combat."
+        "fr": "Tempête gelée draine ton mana en continu : coupe-la hors combat.",
+        "en": "Frozen Tempest drains Mana continuously: turn it off out of combat."
       },
       {
-        "fr": "Armée des morts (R) peut tanker les sorts ennemis.",
-        "en": "Army of the Dead (R) can absorb enemy spells."
+        "fr": "Armée des morts peut tanker les sorts ennemis.",
+        "en": "Army of the Dead can absorb enemy spells."
       }
     ],
     "builds": [
@@ -12716,16 +12716,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Lance Globe d'annihilation (A) sur les vagues de serviteurs : chaque victime le renforce à vie.",
-        "en": "Throw Globe of Annihilation (Q) at Minion waves: every kill strengthens it for good."
+        "fr": "Lance Globe d'annihilation sur les vagues de serviteurs : chaque victime le renforce à vie.",
+        "en": "Throw Globe of Annihilation at Minion waves: every kill strengthens it for good."
       },
       {
-        "fr": "Tout doit brûler (E) te ralentit fortement : ne le canalise jamais sans protection.",
-        "en": "All Shall Burn (E) heavily Slows you: never channel it unprotected."
+        "fr": "Tout doit brûler te ralentit fortement : ne le canalise jamais sans protection.",
+        "en": "All Shall Burn heavily Slows you: never channel it unprotected."
       },
       {
-        "fr": "Guerrier démoniaque (Z) peut tanker les sorts ennemis.",
-        "en": "Summon Demon Warrior (W) can soak enemy spells."
+        "fr": "Guerrier démoniaque peut tanker les sorts ennemis.",
+        "en": "Summon Demon Warrior can soak enemy spells."
       }
     ],
     "builds": [
@@ -13259,16 +13259,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Flaque d'huile (Z) ralentit tant que tu ne l'allumes pas. L'enflammer avec Flambée (A) supprime le ralentissement, mais ça blesse et ça soigne.",
-        "en": "Oil Spill (W) Slows as long as you leave it unlit. Igniting it with Flame Stream (Q) removes the Slow, but it damages and heals you."
+        "fr": "Flaque d'huile ralentit tant que tu ne l'allumes pas. L'enflammer avec Flambée supprime le ralentissement, mais ça blesse et ça soigne.",
+        "en": "Oil Spill Slows as long as you leave it unlit. Igniting it with Flame Stream removes the Slow, but it damages and heals you."
       },
       {
-        "fr": "Le Bunker (R) abrite tes alliés et les renforce à la sortie, mais l'ennemi peut le détruire.",
-        "en": "The Bunker (R) shelters your allies and empowers them on exit, but the enemy can destroy it."
+        "fr": "Le Bunker abrite tes alliés et les renforce à la sortie, mais l'ennemi peut le détruire.",
+        "en": "The Bunker shelters your allies and empowers them on exit, but the enemy can destroy it."
       },
       {
-        "fr": "Charge à réaction (E) sert autant à engager qu'à fuir un combat.",
-        "en": "Jet Propulsion (E) is as good for engaging as for disengaging."
+        "fr": "Charge à réaction sert autant à engager qu'à fuir un combat.",
+        "en": "Jet Propulsion is as good for engaging as for disengaging."
       }
     ],
     "builds": [
@@ -13798,16 +13798,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Ne t'arrête jamais : l'armure de Fluidité (D) disparaît presque aussitôt à l'arrêt.",
-        "en": "Never stand still: Avoidance (D) Armor falls off almost immediately."
+        "fr": "Ne t'arrête jamais : l'armure de Fluidité disparaît presque aussitôt à l'arrêt.",
+        "en": "Never stand still: Avoidance Armor falls off almost immediately."
       },
       {
-        "fr": "Aveugle avec Lumière aveuglante (Z) d'abord, frappe ensuite : tu fais bien plus mal aux cibles aveuglées.",
-        "en": "Blind with Blinding Light (W) first, then strike: you hit Blinded targets far harder."
+        "fr": "Aveugle avec Lumière aveuglante d'abord, frappe ensuite : tu fais bien plus mal aux cibles aveuglées.",
+        "en": "Blind with Blinding Light first, then strike: you hit Blinded targets far harder."
       },
       {
-        "fr": "Javelot foudroyant (A) se divise à l'impact : c'est ce qui en fait ton meilleur outil de siège.",
-        "en": "Lightning Fury (Q) splits upon impact, allowing you to deal more damage during a siege."
+        "fr": "Javelot foudroyant se divise à l'impact : c'est ce qui en fait ton meilleur outil de siège.",
+        "en": "Lightning Fury splits upon impact, allowing you to deal more damage during a siege."
       }
     ],
     "builds": [
@@ -14346,16 +14346,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Report (E) ne fait que décaler la facture : Boisson fortifiante (D) pendant qu'elle tombe, le bouclier absorbe les dégâts différés.",
-        "en": "Stagger (E) only delays the bill: Fortifying Brew (D) while it comes due, the Shield eats the deferred damage."
+        "fr": "Report ne fait que décaler la facture : Boisson fortifiante pendant qu'elle tombe, le bouclier absorbe les dégâts différés.",
+        "en": "Stagger only delays the bill: Fortifying Brew while it comes due, the Shield eats the deferred damage."
       },
       {
-        "fr": "Place une attaque de base entre Fracasse-tonneau (Z) et Souffle de feu : c'est ce qui fait tout ton dégât, pas l'enchaînement direct.",
-        "en": "Land a Basic Attack between Keg Smash (W) and Breath of Fire: that's where your damage comes from, not the raw chain."
+        "fr": "Place une attaque de base entre Fracasse-tonneau et Souffle de feu : c'est ce qui fait tout ton dégât, pas l'enchaînement direct.",
+        "en": "Land a Basic Attack between Keg Smash and Breath of Fire: that's where your damage comes from, not the raw chain."
       },
       {
-        "fr": "Coup de pied volant (A) se lance sur n'importe quelle unité : vise un serviteur ou un mur pour sortir d'un mauvais pas.",
-        "en": "Flying Kick (Q) works on any unit: target a Minion or a wall to get yourself out of trouble."
+        "fr": "Coup de pied volant se lance sur n'importe quelle unité : vise un serviteur ou un mur pour sortir d'un mauvais pas.",
+        "en": "Flying Kick works on any unit: target a Minion or a wall to get yourself out of trouble."
       }
     ],
     "builds": [
@@ -14898,12 +14898,12 @@ const HEROES = [
         "en": "Communicate constantly with your Gall: you share the same Health bar."
       },
       {
-        "fr": "Plus tu prépares Poing rageur (A) longtemps, plus la charge porte loin.",
-        "en": "The longer you wind up Surging Fist (Q), the farther the charge carries."
+        "fr": "Plus tu prépares Poing rageur longtemps, plus la charge porte loin.",
+        "en": "The longer you wind up Surging Fist, the farther the charge carries."
       },
       {
-        "fr": "N'oublie pas d'activer Peau d'ogre (D) quand tu as peu de points de vie.",
-        "en": "Don't forget to activate Ogre Hide (D) when your Health is low."
+        "fr": "N'oublie pas d'activer Peau d'ogre quand tu as peu de points de vie.",
+        "en": "Don't forget to activate Ogre Hide when your Health is low."
       }
     ],
     "builds": [
@@ -15379,12 +15379,12 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "N'aie pas peur de rater ton Souffle de sable (A) : mieux vaut le relancer souvent qu'attendre le tir parfait. Vise le chemin, pas la position.",
-        "en": "Don't be afraid to miss Sand Blast (Q): casting it often beats waiting for the perfect shot. Aim where the target is going, not where it is."
+        "fr": "N'aie pas peur de rater ton Souffle de sable : mieux vaut le relancer souvent qu'attendre le tir parfait. Vise le chemin, pas la position.",
+        "en": "Don't be afraid to miss Sand Blast: casting it often beats waiting for the perfect shot. Aim where the target is going, not where it is."
       },
       {
-        "fr": "Piège temporel (E) n'est pas qu'offensif : déclenché à Incursion temporelle (D), il met aussi tes alliés en stase et leur évite un burst.",
-        "en": "Time Trap (E) isn't only offensive: detonated with Timewalker (D), it also freezes allies and saves them from a burst."
+        "fr": "Piège temporel n'est pas qu'offensif : déclenché à Incursion temporelle, il met aussi tes alliés en stase et leur évite un burst.",
+        "en": "Time Trap isn't only offensive: detonated with Timewalker, it also freezes allies and saves them from a burst."
       },
       {
         "fr": "Tu meurs au moindre dive : reste derrière ta frontline, hors de portée d'engage, et laisse ta portée faire le travail.",
@@ -16052,12 +16052,12 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Aspect de la Mort (D) ne recharge ses plaques d'armure qu'en Vol draconique (W) : décolle pour les regagner.",
-        "en": "Aspect of Death (D) only recharges its Armor Plates during Dragonflight (Z): take off to get them back."
+        "fr": "Aspect de la Mort ne recharge ses plaques d'armure qu'en Vol draconique : décolle pour les regagner.",
+        "en": "Aspect of Death only recharges its Armor Plates during Dragonflight: take off to get them back."
       },
       {
-        "fr": "Forme Destructeur (A) pour le corps à corps, Brise-monde (Z) pour le contrôle de zone.",
-        "en": "Destroyer form (Q) for close quarters, World Breaker (W) for zone control."
+        "fr": "Forme Destructeur pour le corps à corps, Brise-monde pour le contrôle de zone.",
+        "en": "Destroyer form for close quarters, World Breaker for zone control."
       },
       {
         "fr": "Personne ne peut te soigner : chaque combat pris est un aller simple.",
@@ -16554,16 +16554,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Ne lance pas Traction (A) dès que la cible entre à portée : avance en tapant, et pull seulement quand tu es sûr de toucher.",
-        "en": "Don't fire Drag (Q) the second a target is in range: walk in weaving Basic Attacks, and pull only when you're sure it lands."
+        "fr": "Ne lance pas Traction dès que la cible entre à portée : avance en tapant, et pull seulement quand tu es sûr de toucher.",
+        "en": "Don't fire Drag the second a target is in range: walk in weaving Basic Attacks, and pull only when you're sure it lands."
       },
       {
-        "fr": "Traction (A) sert à sortir un ennemi de sa position : ramène-le sous ta tour ou dans les sorts de ton équipe.",
-        "en": "Drag (Q) is there to pull an enemy out of position: bring them under your tower or into your team's Abilities."
+        "fr": "Traction sert à sortir un ennemi de sa position : ramène-le sous ta tour ou dans les sorts de ton équipe.",
+        "en": "Drag is there to pull an enemy out of position: bring them under your tower or into your team's Abilities."
       },
       {
-        "fr": "Garde Collecte d'essence (D) pleine pour les fights : hors combat, remonte ta vie à la fontaine, Traqueur de la jungle (W) te ramène.",
-        "en": "Keep Essence Collection (D) full for fights: out of combat, top up at the fountain, Brushstalker (Z) brings you back."
+        "fr": "Garde Collecte d'essence pleine pour les fights : hors combat, remonte ta vie à la fontaine, Traqueur de la jungle te ramène.",
+        "en": "Keep Essence Collection full for fights: out of combat, top up at the fountain, Brushstalker brings you back."
       }
     ],
     "builds": [
@@ -17088,16 +17088,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Charge d'ombre (A) n'étourdit que si la cible percute un obstacle : vise le mur.",
-        "en": "Shadow Charge (Q) only Stuns if the target hits terrain: aim for the wall."
+        "fr": "Charge d'ombre n'étourdit que si la cible percute un obstacle : vise le mur.",
+        "en": "Shadow Charge only Stuns if the target hits terrain: aim for the wall."
       },
       {
-        "fr": "Correction (E) jette la cible derrière toi : place-toi entre elle et sa fuite.",
-        "en": "Overpower (E) slams the target behind you: stand between them and their escape."
+        "fr": "Correction jette la cible derrière toi : place-toi entre elle et sa fuite.",
+        "en": "Overpower slams the target behind you: stand between them and their escape."
       },
       {
-        "fr": "Si ta Pierre d'âme noire (D) est pleine, n'aie pas peur de mourir : tu reviens juste après.",
-        "en": "If your Black Soulstone (D) is full, don't be afraid to die: you come back right away."
+        "fr": "Si ta Pierre d'âme noire est pleine, n'aie pas peur de mourir : tu reviens juste après.",
+        "en": "If your Black Soulstone is full, don't be afraid to die: you come back right away."
       }
     ],
     "builds": [
@@ -17689,16 +17689,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Matrice défensive (Z) se réoriente en la relançant et s'annule au trait (D) : pose-la sur celui qui tape, pas devant toi par réflexe.",
-        "en": "Defense Matrix (W) is re-aimed by recasting and cancelled with your trait (D): put it on whoever is dealing the damage, not in front of you."
+        "fr": "Matrice défensive se réoriente en la relançant et s'annule au trait : pose-la sur celui qui tape, pas devant toi par réflexe.",
+        "en": "Defense Matrix is re-aimed by recasting and cancelled with your trait: put it on whoever is dealing the damage, not in front of you."
       },
       {
-        "fr": "Autodestruction (E) se lance pendant Turboréacteurs (A) : projette ton méca au milieu d'eux au lieu de le poser à leurs pieds.",
-        "en": "Self-Destruct (E) can be launched during Boosters (Q): fling your Mech into the middle of them instead of dropping it at their feet."
+        "fr": "Autodestruction se lance pendant Turboréacteurs : projette ton méca au milieu d'eux au lieu de le poser à leurs pieds.",
+        "en": "Self-Destruct can be launched during Boosters: fling your Mech into the middle of them instead of dropping it at their feet."
       },
       {
-        "fr": "Ton méca réapparaît toujours au même endroit : décale-toi avant Appel du méca (Z), sinon l'équipe d'en face t'accueille au contrôle.",
-        "en": "Your Mech always lands in the same spot: move before Call Mech (W), or the enemy team greets it with crowd control."
+        "fr": "Ton méca réapparaît toujours au même endroit : décale-toi avant Appel du méca, sinon l'équipe d'en face t'accueille au contrôle.",
+        "en": "Your Mech always lands in the same spot: move before Call Mech, or the enemy team greets it with crowd control."
       }
     ],
     "builds": [
@@ -18178,16 +18178,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Glissade (A) sert autant à engager qu'à protéger tes alliés.",
-        "en": "Powerslide (Q) is used both to engage enemies and to protect your allies."
+        "fr": "Glissade sert autant à engager qu'à protéger tes alliés.",
+        "en": "Powerslide is used both to engage enemies and to protect your allies."
       },
       {
-        "fr": "Ton Fondu (Z) ne sert qu'à protéger tes alliés, et peut aussi annuler des sorts.",
-        "en": "Your Face Melt (W) is used solely to protect your allies, and can also dispel spells."
+        "fr": "Ton Fondu ne sert qu'à protéger tes alliés, et peut aussi annuler des sorts.",
+        "en": "Your Face Melt is used solely to protect your allies, and can also dispel spells."
       },
       {
-        "fr": "Solo (E) te soigne beaucoup : lance-le très souvent, il active aussi ton Trait.",
-        "en": "Guitar Solo (E) heals you a lot: use it often—it also activates your Trait."
+        "fr": "Solo te soigne beaucoup : lance-le très souvent, il active aussi ton Trait.",
+        "en": "Guitar Solo heals you a lot: use it often—it also activates your Trait."
       }
     ],
     "builds": [
@@ -18684,16 +18684,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Vol (W) sert à rotate et à gank, pas à fuir : traverse la carte pour arriver là où l'équipe d'en face ne t'attend pas.",
-        "en": "Flight (Z) is for rotating and ganking, not for running: cross the map to show up where the enemy team isn't expecting you."
+        "fr": "Vol sert à rotate et à gank, pas à fuir : traverse la carte pour arriver là où l'équipe d'en face ne t'attend pas.",
+        "en": "Flight is for rotating and ganking, not for running: cross the map to show up where the enemy team isn't expecting you."
       },
       {
-        "fr": "Ne pose pas Paratonnerre (Z) sur une cible en limite de portée : elle fait un pas en arrière et tu perds tout le reste des décharges.",
-        "en": "Don't put Lightning Rod (W) on a target at the edge of your range: one step back and you lose every remaining strike."
+        "fr": "Ne pose pas Paratonnerre sur une cible en limite de portée : elle fait un pas en arrière et tu perds tout le reste des décharges.",
+        "en": "Don't put Lightning Rod on a target at the edge of your range: one step back and you lose every remaining strike."
       },
       {
-        "fr": "Tonneau (E) est ta seule mobilité : le cramer pour entrer te laisse sans issue au premier dive sur toi.",
-        "en": "Barrel Roll (E) is your only mobility: burning it to go in leaves you with no way out on the first dive at you."
+        "fr": "Tonneau est ta seule mobilité : le cramer pour entrer te laisse sans issue au premier dive sur toi.",
+        "en": "Barrel Roll is your only mobility: burning it to go in leaves you with no way out on the first dive at you."
       }
     ],
     "builds": [
@@ -19218,16 +19218,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Condensateur de bouclier (D) se recharge hors combat, pas leurs points de vie : trade, recule deux secondes, reviens.",
-        "en": "Shield Capacitor (D) recharges out of combat, their Health does not: trade, back off two seconds, come back."
+        "fr": "Condensateur de bouclier se recharge hors combat, pas leurs points de vie : trade, recule deux secondes, reviens.",
+        "en": "Shield Capacitor recharges out of combat, their Health does not: trade, back off two seconds, come back."
       },
       {
-        "fr": "Stutter-step à ta portée maximale : Découpeur à plasma (A) d'abord, attaques de base ensuite, jamais l'inverse.",
-        "en": "Stutter-step at your maximum range: Plasma Cutter (Q) first, Basic Attacks after, never the other way around."
+        "fr": "Stutter-step à ta portée maximale : Découpeur à plasma d'abord, attaques de base ensuite, jamais l'inverse.",
+        "en": "Stutter-step at your maximum range: Plasma Cutter first, Basic Attacks after, never the other way around."
       },
       {
-        "fr": "Salve de purification (R) frappe bien plus fort les cibles ralenties : ouvre au Découpeur à plasma (A), et garde-la pour un fight, pas pour du poke.",
-        "en": "Purification Salvo (R) hits Slowed targets far harder: open with Plasma Cutter (Q), and save it for a fight, not for poke."
+        "fr": "Salve de purification frappe bien plus fort les cibles ralenties : ouvre au Découpeur à plasma, et garde-la pour un fight, pas pour du poke.",
+        "en": "Purification Salvo hits Slowed targets far harder: open with Plasma Cutter, and save it for a fight, not for poke."
       }
     ],
     "builds": [
@@ -19732,16 +19732,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Ombreflamme (A) est ton gros dégât et il part instantanément : balance-la dès qu'elle est up plutôt que de la garder pour un combo.",
-        "en": "Shadowflame (Q) is your big damage and it lands instantly: throw it the moment it's up instead of saving it for a combo."
+        "fr": "Ombreflamme est ton gros dégât et il part instantanément : balance-la dès qu'elle est up plutôt que de la garder pour un combo.",
+        "en": "Shadowflame is your big damage and it lands instantly: throw it the moment it's up instead of saving it for a combo."
       },
       {
-        "fr": "Explosion runique (E) ne part que si Cho a lancé sa Bombe runique : demande-lui de la call, sinon tu perds ton meilleur burst.",
-        "en": "Runic Blast (E) only fires if Cho has thrown his Rune Bomb: ask him to call it, or you lose your best burst."
+        "fr": "Explosion runique ne part que si Cho a lancé sa Bombe runique : demande-lui de la call, sinon tu perds ton meilleur burst.",
+        "en": "Runic Blast only fires if Cho has thrown his Rune Bomb: ask him to call it, or you lose your best burst."
       },
       {
-        "fr": "Rage d'ogre (D) te boost mais fait fondre l'armure de Cho : ne la pop pas quand il se fait focus, garde-la pour poke tranquille.",
-        "en": "Ogre Rage (D) buffs you but melts Cho's Armor: don't pop it while he's getting focused, save it for safe poke."
+        "fr": "Rage d'ogre te boost mais fait fondre l'armure de Cho : ne la pop pas quand il se fait focus, garde-la pour poke tranquille.",
+        "en": "Ogre Rage buffs you but melts Cho's Armor: don't pop it while he's getting focused, save it for safe poke."
       }
     ],
     "builds": [
@@ -20279,16 +20279,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Seul le bord extérieur de Brise-roc (A) étourdit : recule d'un pas avant de l'utiliser.",
-        "en": "Only the outer edge of Groundbreaker (Q) Stuns: step back before you swing."
+        "fr": "Seul le bord extérieur de Brise-roc étourdit : recule d'un pas avant de l'utiliser.",
+        "en": "Only the outer edge of Groundbreaker Stuns: step back before you swing."
       },
       {
-        "fr": "Dans la mêlée (&) sauve un allié : il est insensible aux contrôles en vol.",
-        "en": "Into the Fray (1) saves an ally: they are Unstoppable while airborne."
+        "fr": "Dans la mêlée sauve un allié : il est insensible aux contrôles en vol.",
+        "en": "Into the Fray saves an ally: they are Unstoppable while airborne."
       },
       {
-        "fr": "Défi du seigneur de guerre (R) peut être utilisé juste après Boulet de démolition (E).",
-        "en": "Warlord's Challenge (R) can be used immediately after Wrecking Ball (E)."
+        "fr": "Défi du seigneur de guerre peut être utilisé juste après Boulet de démolition.",
+        "en": "Warlord's Challenge can be used immediately after Wrecking Ball."
       }
     ],
     "builds": [
@@ -20766,16 +20766,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Trucidolaser (Z) te soigne beaucoup plus sur les héros : attends qu'ils s'alignent ou qu'un CC tombe avant de le lâcher.",
-        "en": "Deth Lazor (W) heals you far more off Heroes: wait for them to line up or for a CC to land before you let it go."
+        "fr": "Trucidolaser te soigne beaucoup plus sur les héros : attends qu'ils s'alignent ou qu'un CC tombe avant de le lâcher.",
+        "en": "Deth Lazor heals you far more off Heroes: wait for them to line up or for a CC to land before you let it go."
       },
       {
-        "fr": "Charge d'X-plosium (E) est trop lente pour toucher seule : garde-la en suivi d'un CC allié, ou enchaîne-la sur Gravitobombe 3000 (R).",
-        "en": "Xplodium Charge (E) is too slow to land on its own: hold it as follow-up to an ally's CC, or chain it off Grav-O-Bomb 3000 (R) if you take it."
+        "fr": "Charge d'X-plosium est trop lente pour toucher seule : garde-la en suivi d'un CC allié, ou enchaîne-la sur Gravitobombe 3000.",
+        "en": "Xplodium Charge is too slow to land on its own: hold it as follow-up to an ally's CC, or chain it off Grav-O-Bomb 3000 if you take it."
       },
       {
-        "fr": "Tourelle Sulfatt (A) tape trop peu pour clear : sers-t'en pour bloquer les skillshots, démonter les ennemis et scout les rotations.",
-        "en": "Rock-It! Turret (Q) hits far too softly to clear: use it to block skillshots, dismount enemies and scout rotations."
+        "fr": "Tourelle Sulfatt tape trop peu pour clear : sers-t'en pour bloquer les skillshots, démonter les ennemis et scout les rotations.",
+        "en": "Rock-It! Turret hits far too softly to clear: use it to block skillshots, dismount enemies and scout rotations."
       }
     ],
     "builds": [
@@ -21240,12 +21240,12 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Frappe du vent (E) t'est rendue si ta cible meurt juste après : elle sert à finish, pas à engage, et c'est ce qui te fait enchaîner.",
-        "en": "Swift Strike (E) is refunded if your target dies right after: it's a finisher, not an engage, and that's what lets you chain."
+        "fr": "Frappe du vent t'est rendue si ta cible meurt juste après : elle sert à finish, pas à engage, et c'est ce qui te fait enchaîner.",
+        "en": "Swift Strike is refunded if your target dies right after: it's a finisher, not an engage, and that's what lets you chain."
       },
       {
-        "fr": "Riposte (Z) bloque même les tirs des bâtiments quand tu dives, mais pas les dégâts sur la durée : ils continuent de tomber après.",
-        "en": "Deflect (W) blocks even Structure fire while you dive, but not damage over time: it keeps ticking afterwards."
+        "fr": "Riposte bloque même les tirs des bâtiments quand tu dives, mais pas les dégâts sur la durée : ils continuent de tomber après.",
+        "en": "Deflect blocks even Structure fire while you dive, but not damage over time: it keeps ticking afterwards."
       },
       {
         "fr": "Regarde ton mana avant d'engage : en dessous du quart tu n'as plus de combo et tu meurs pour rien.",
@@ -21804,16 +21804,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Ton passage en worgen avec Malédiction des worgens (D) est ton moment le plus vulnérable : n'entre qu'après le contrôle de ton équipe.",
-        "en": "Shifting with Curse of the Worgen (D) is when you're most exposed: only go in after your team has landed its crowd control."
+        "fr": "Ton passage en worgen avec Malédiction des worgens est ton moment le plus vulnérable : n'entre qu'après le contrôle de ton équipe.",
+        "en": "Shifting with Curse of the Worgen is when you're most exposed: only go in after your team has landed its crowd control."
       },
       {
-        "fr": "Balle maudite (R) te repasse en forme humaine, mais elle ne te propulse pas comme Désengagement.",
-        "en": "Cursed Bullet (R) shifts you back to Human Form, but it doesn't launch you clear the way Disengage does."
+        "fr": "Balle maudite te repasse en forme humaine, mais elle ne te propulse pas comme Désengagement.",
+        "en": "Cursed Bullet shifts you back to Human Form, but it doesn't launch you clear the way Disengage does."
       },
       {
-        "fr": "L'armure de Malédiction des worgens (D) est là pour encaisser : reste au corps à corps tant que tu frappes, repasse humain si on te bloque.",
-        "en": "The Armor from Curse of the Worgen (D) is there to absorb: stay in melee while you land hits, shift back to Human if you get locked down."
+        "fr": "L'armure de Malédiction des worgens est là pour encaisser : reste au corps à corps tant que tu frappes, repasse humain si on te bloque.",
+        "en": "The Armor from Curse of the Worgen is there to absorb: stay in melee while you land hits, shift back to Human if you get locked down."
       }
     ],
     "builds": [
@@ -22294,16 +22294,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Connexion (D) se paie sur ta vie : n'en abuse pas avant un fight, sinon tu arrives à moitié mort et sans moyen de remonter.",
-        "en": "Life Tap (D) is paid in Health: don't spam it before a fight, or you show up half dead with no way back up."
+        "fr": "Connexion se paie sur ta vie : n'en abuse pas avant un fight, sinon tu arrives à moitié mort et sans moyen de remonter.",
+        "en": "Life Tap is paid in Health: don't spam it before a fight, or you show up half dead with no way back up."
       },
       {
-        "fr": "Gangreflamme (A) revient très vite : relance-la sans arrêt sur ce qui passe plutôt que de la garder pour une cible précise.",
-        "en": "Fel Flame (Q) comes back fast: keep throwing it at whatever is in front of you instead of saving it for one target."
+        "fr": "Gangreflamme revient très vite : relance-la sans arrêt sur ce qui passe plutôt que de la garder pour une cible précise.",
+        "en": "Fel Flame comes back fast: keep throwing it at whatever is in front of you instead of saving it for one target."
       },
       {
-        "fr": "Drain de vie (Z) ne tient que si la cible ne peut pas partir : lance-le sur un ennemi déjà pris dans un CC allié.",
-        "en": "Drain Life (W) only holds if the target can't leave: cast it on an enemy already caught in an ally's CC."
+        "fr": "Drain de vie ne tient que si la cible ne peut pas partir : lance-le sur un ennemi déjà pris dans un CC allié.",
+        "en": "Drain Life only holds if the target can't leave: cast it on an enemy already caught in an ally's CC."
       }
     ],
     "builds": [
@@ -22828,16 +22828,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "La portée d'Arc tempête (A) monte pendant que tu canalises : recule en chargeant pour le lâcher de bien plus loin que ce que l'adversaire croit.",
-        "en": "Storm Bow (Q) gains range while you channel: back up as you charge so you let it go from far beyond what the enemy expects."
+        "fr": "La portée d'Arc tempête monte pendant que tu canalises : recule en chargeant pour le lâcher de bien plus loin que ce que l'adversaire croit.",
+        "en": "Storm Bow gains range while you channel: back up as you charge so you let it go from far beyond what the enemy expects."
       },
       {
-        "fr": "Mille-flèches (Z) part instantanément : de quoi démonter un ennemi ou couper une pierre de foyer. Il ricoche, alors garde-le pour les couloirs.",
-        "en": "Scatter Arrow (W) fires instantly: enough to dismount someone or cut a Hearthstone. It ricochets, so save it for corridors."
+        "fr": "Mille-flèches part instantanément : de quoi démonter un ennemi ou couper une pierre de foyer. Il ricoche, alors garde-le pour les couloirs.",
+        "en": "Scatter Arrow fires instantly: enough to dismount someone or cut a Hearthstone. It ricochets, so save it for corridors."
       },
       {
-        "fr": "Flèche du dragon (R) frappe d'autant plus fort qu'elle vient de loin : garde-la pour une équipe qui recule en ligne droite.",
-        "en": "Dragon's Arrow (R) hits harder the farther it has flown: save it for a team backing off in a straight line."
+        "fr": "Flèche du dragon frappe d'autant plus fort qu'elle vient de loin : garde-la pour une équipe qui recule en ligne droite.",
+        "en": "Dragon's Arrow hits harder the farther it has flown: save it for a team backing off in a straight line."
       }
     ],
     "builds": [
@@ -23422,16 +23422,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Coup ahurissant (A) ne paie vraiment que contre un mur : place-toi pour renvoyer la cible dedans, tu gagnes l'étourdissement et la rage.",
-        "en": "Staggering Blow (Q) only really pays against terrain: position so the target slams into it, and you get the Stun and the Rage."
+        "fr": "Coup ahurissant ne paie vraiment que contre un mur : place-toi pour renvoyer la cible dedans, tu gagnes l'étourdissement et la rage.",
+        "en": "Staggering Blow only really pays against terrain: position so the target slams into it, and you get the Stun and the Rage."
       },
       {
-        "fr": "Chope butin (D) n'est pas qu'un dégât : c'est un obstacle que tu poses toi-même, donc un mur à renvoyer les ennemis dedans.",
-        "en": "Loot Hoard (D) isn't just damage: it's terrain you place yourself, so it's a wall to slam enemies into."
+        "fr": "Chope butin n'est pas qu'un dégât : c'est un obstacle que tu poses toi-même, donc un mur à renvoyer les ennemis dedans.",
+        "en": "Loot Hoard isn't just damage: it's terrain you place yourself, so it's a wall to slam enemies into."
       },
       {
-        "fr": "Lardée sauvage (E) rebondit sur les obstacles et te rend insensible aux contrôles : elle sert autant à engage qu'à disengage.",
-        "en": "Hogg Wild (E) bounces off terrain and makes you Unstoppable: it's as much an engage as a way out."
+        "fr": "Lardée sauvage rebondit sur les obstacles et te rend insensible aux contrôles : elle sert autant à engage qu'à disengage.",
+        "en": "Hogg Wild bounces off terrain and makes you Unstoppable: it's as much an engage as a way out."
       }
     ],
     "builds": [
@@ -23896,16 +23896,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Tape en permanence, même hors combat : Soif du Traître (D) te soigne à chaque attaque de base et fait descendre tes temps de recharge.",
-        "en": "Keep attacking, even out of combat: Betrayer's Thirst (D) heals you on every Basic Attack and ticks your cooldowns down."
+        "fr": "Tape en permanence, même hors combat : Soif du Traître te soigne à chaque attaque de base et fait descendre tes temps de recharge.",
+        "en": "Keep attacking, even out of combat: Betrayer's Thirst heals you on every Basic Attack and ticks your cooldowns down."
       },
       {
-        "fr": "Plongeon (A) te dépose toujours derrière la cible : sers-t'en pour te mettre à l'abri d'une AoE, pas seulement pour entrer.",
-        "en": "Dive (Q) always drops you behind the target: use it to get out of an AoE, not only to go in."
+        "fr": "Plongeon te dépose toujours derrière la cible : sers-t'en pour te mettre à l'abri d'une AoE, pas seulement pour entrer.",
+        "en": "Dive always drops you behind the target: use it to get out of an AoE, not only to go in."
       },
       {
-        "fr": "Dérobade (E) esquive aussi les tirs des bâtiments : c'est elle qui te permet d'aller finir un fort ou un noyau.",
-        "en": "Evasion (E) dodges Structure fire too: it's what lets you go finish a Fort or a Core."
+        "fr": "Dérobade esquive aussi les tirs des bâtiments : c'est elle qui te permet d'aller finir un fort ou un noyau.",
+        "en": "Evasion dodges Structure fire too: it's what lets you go finish a Fort or a Core."
       }
     ],
     "builds": [
@@ -24370,16 +24370,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Fer de vaillance (D) te soigne à chaque fois que tu le déclenches.",
-        "en": "Valorous Brand (D) heals you every time you trigger it."
+        "fr": "Fer de vaillance te soigne à chaque fois que tu le déclenches.",
+        "en": "Valorous Brand heals you every time you trigger it."
       },
       {
-        "fr": "Arsenal angélique (R) te donne un bouclier : engage avec.",
-        "en": "Angelic Armaments (R) gives you a shield: engage with it."
+        "fr": "Arsenal angélique te donne un bouclier : engage avec.",
+        "en": "Angelic Armaments gives you a shield: engage with it."
       },
       {
-        "fr": "Fureur des Angiris (R) est un excellent outil pour isoler un ennemi et se replacer.",
-        "en": "Wrath of the Angiris (R) is an excellent tool for isolating an enemy and repositioning yourself."
+        "fr": "Fureur des Angiris est un excellent outil pour isoler un ennemi et se replacer.",
+        "en": "Wrath of the Angiris is an excellent tool for isolating an enemy and repositioning yourself."
       }
     ],
     "builds": [
@@ -24882,16 +24882,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Glace d'abord, frappe ensuite : Morsure de givre (D) fait bien plus mal à une cible déjà glacée.",
-        "en": "Chill first, then strike: Frostbite (D) hurts far more against an already Chilled target."
+        "fr": "Glace d'abord, frappe ensuite : Morsure de givre fait bien plus mal à une cible déjà glacée.",
+        "en": "Chill first, then strike: Frostbite hurts far more against an already Chilled target."
       },
       {
-        "fr": "Anneau de givre (R) met un temps avant de se refermer : pose-le là où l'ennemi ira, pas là où il est.",
-        "en": "Ring of Frost (R) takes a moment to close: place it where the enemy is going, not where they are."
+        "fr": "Anneau de givre met un temps avant de se refermer : pose-le là où l'ennemi ira, pas là où il est.",
+        "en": "Ring of Frost takes a moment to close: place it where the enemy is going, not where they are."
       },
       {
-        "fr": "Ton Blizzard (Z) waveclear les serviteurs tout seul, pas besoin des autres sorts.",
-        "en": "Your Blizzard (W) clears Minion waves on its own — no need for your other spells."
+        "fr": "Ton Blizzard waveclear les serviteurs tout seul, pas besoin des autres sorts.",
+        "en": "Your Blizzard clears Minion waves on its own — no need for your other spells."
       }
     ],
     "builds": [
@@ -25368,16 +25368,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Galvanisation (D) absorbe un burst et les contrôles : anticipe plutôt que de la lancer trop tard.",
-        "en": "Iron Skin (D) absorbs burst and controls: anticipate rather than casting it too late."
+        "fr": "Galvanisation absorbe un burst et les contrôles : anticipe plutôt que de la lancer trop tard.",
+        "en": "Iron Skin absorbs burst and controls: anticipate rather than casting it too late."
       },
       {
-        "fr": "Éblouissement (E) aveugle : parfait contre les héros qui vivent de leurs attaques de base.",
-        "en": "Shield Glare (E) Blinds: perfect against Heroes who live off their Basic Attacks."
+        "fr": "Éblouissement aveugle : parfait contre les héros qui vivent de leurs attaques de base.",
+        "en": "Shield Glare Blinds: perfect against Heroes who live off their Basic Attacks."
       },
       {
-        "fr": "Bouclier divin (R) est à utiliser pour démarrer un combat ou protéger ses alliés, pas à la fin.",
-        "en": "Blessed Shield (R) should be used to start a battle or protect your allies, not at the end."
+        "fr": "Bouclier divin est à utiliser pour démarrer un combat ou protéger ses alliés, pas à la fin.",
+        "en": "Blessed Shield should be used to start a battle or protect your allies, not at the end."
       }
     ],
     "builds": [
@@ -25907,16 +25907,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Vise juste devant ta cible au Lance-grenades (A) : la grenade rebondit dedans, alors qu'un tir trop long lui passe derrière.",
-        "en": "Aim just in front of your target with Frag Launcher (Q): the grenade bounces into them, while an overshoot sails past behind."
+        "fr": "Vise juste devant ta cible au Lance-grenades : la grenade rebondit dedans, alors qu'un tir trop long lui passe derrière.",
+        "en": "Aim just in front of your target with Frag Launcher: the grenade bounces into them, while an overshoot sails past behind."
       },
       {
-        "fr": "Mine incapacitante (Z) est ton seul disengage : ne la crame pas dès qu'elle est up, et joue très safe tant qu'elle est down.",
-        "en": "Concussion Mine (W) is your only disengage: don't burn it the second it's up, and play very safe while it's down."
+        "fr": "Mine incapacitante est ton seul disengage : ne la crame pas dès qu'elle est up, et joue très safe tant qu'elle est down.",
+        "en": "Concussion Mine is your only disengage: don't burn it the second it's up, and play very safe while it's down."
       },
       {
-        "fr": "Piège d'acier (E) met deux secondes à s'armer : pose-le en amont sur un point de passage, jamais une fois le fight lancé.",
-        "en": "Steel Trap (E) takes two seconds to arm: place it before the fight on a choke, never in the middle of the brawl."
+        "fr": "Piège d'acier met deux secondes à s'armer : pose-le en amont sur un point de passage, jamais une fois le fight lancé.",
+        "en": "Steel Trap takes two seconds to arm: place it before the fight on a choke, never in the middle of the brawl."
       }
     ],
     "builds": [
@@ -26468,12 +26468,12 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Ton combo : Chaînes de Kel'Thuzad (E), Nova de givre (Z) entre les cibles, puis les Chaînes à nouveau. Séparés, tes sorts ne font presque rien.",
-        "en": "Your combo: Chains of Kel'Thuzad (E), Frost Nova (W) between the targets, then the Chains again. Apart, your spells do almost nothing."
+        "fr": "Ton combo : Chaînes de Kel'Thuzad, Nova de givre entre les cibles, puis les Chaînes à nouveau. Séparés, tes sorts ne font presque rien.",
+        "en": "Your combo: Chains of Kel'Thuzad, Frost Nova between the targets, then the Chains again. Apart, your spells do almost nothing."
       },
       {
-        "fr": "Remplis la quête de chancre de Maître des ténèbres glaciales (D) au plus tôt : tout ton pic de dégâts en dépend.",
-        "en": "Finish the Blight quest on Master of the Cold Dark (D) as early as you can: your whole damage spike depends on it."
+        "fr": "Remplis la quête de chancre de Maître des ténèbres glaciales au plus tôt : tout ton pic de dégâts en dépend.",
+        "en": "Finish the Blight quest on Master of the Cold Dark as early as you can: your whole damage spike depends on it."
       },
       {
         "fr": "Tu n'as aucune escape : un héros mobile te tue avant même que tes sorts ne touchent, reste derrière ton équipe.",
@@ -27062,16 +27062,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Poigne primordiale (E) puis Lames perforantes (Z) : l'attraction regroupe, l'étourdissement tombe dessus. Pris séparément, les deux se dodgent.",
-        "en": "Primal Grasp (E) then Impaling Blades (W): the pull bunches them up, the Stun lands on top. Cast apart, both get dodged."
+        "fr": "Poigne primordiale puis Lames perforantes : l'attraction regroupe, l'étourdissement tombe dessus. Pris séparément, les deux se dodgent.",
+        "en": "Primal Grasp then Impaling Blades: the pull bunches them up, the Stun lands on top. Cast apart, both get dodged."
       },
       {
-        "fr": "Ravage (A) porte ta quête : monte-la sur les serviteurs à distance en priorité, plutôt que de clear la vague au plus vite.",
-        "en": "Ravage (Q) carries your quest: build it on Ranged Minions first rather than clearing the wave as fast as possible."
+        "fr": "Ravage porte ta quête : monte-la sur les serviteurs à distance en priorité, plutôt que de clear la vague au plus vite.",
+        "en": "Ravage carries your quest: build it on Ranged Minions first rather than clearing the wave as fast as possible."
       },
       {
-        "fr": "Assimilation (D) ne monte qu'en tapant : c'est en restant au contact que tu survis, pas en reculant.",
-        "en": "Assimilation (D) only builds while you deal damage: you survive by staying in, not by backing off."
+        "fr": "Assimilation ne monte qu'en tapant : c'est en restant au contact que tu survis, pas en reculant.",
+        "en": "Assimilation only builds while you deal damage: you survive by staying in, not by backing off."
       }
     ],
     "builds": [
@@ -27536,16 +27536,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "En spectre, ne rentre pas à la base : va poser Drain d'espoir (Z) sur un héros. Ça n'inflige plus rien, mais ça soigne et ça te ramène.",
-        "en": "As a wraith, don't head home: put Drain Hope (W) on a Hero. It deals no damage now, but it heals and it brings you back."
+        "fr": "En spectre, ne rentre pas à la base : va poser Drain d'espoir sur un héros. Ça n'inflige plus rien, mais ça soigne et ça te ramène.",
+        "en": "As a wraith, don't head home: put Drain Hope on a Hero. It deals no damage now, but it heals and it brings you back."
       },
       {
-        "fr": "Frappe du squelette (A) te rend la moitié de sa recharge et de son mana sur un héros : c'est ton moteur, et son ralentissement tient le drain.",
-        "en": "Skeletal Swing (Q) gives back half its cooldown and Mana on a Hero: it's your engine, and its Slow keeps the drain connected."
+        "fr": "Frappe du squelette te rend la moitié de sa recharge et de son mana sur un héros : c'est ton moteur, et son ralentissement tient le drain.",
+        "en": "Skeletal Swing gives back half its cooldown and Mana on a Hero: it's your engine, and its Slow keeps the drain connected."
       },
       {
-        "fr": "Marche spectrale (E) te rend insensible aux contrôles : sers-t'en pour traverser un combo adverse, pas seulement pour fuir.",
-        "en": "Wraith Walk (E) makes you Unstoppable: use it to walk through an enemy combo, not just to escape."
+        "fr": "Marche spectrale te rend insensible aux contrôles : sers-t'en pour traverser un combo adverse, pas seulement pour fuir.",
+        "en": "Wraith Walk makes you Unstoppable: use it to walk through an enemy combo, not just to escape."
       }
     ],
     "builds": [
@@ -28130,16 +28130,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Masse critique (D) remet tous tes sorts à zéro à chaque élimination : enchaîne immédiatement.",
-        "en": "Critical Mass (D) resets all your Abilities on every Takedown: chain immediately."
+        "fr": "Masse critique remet tous tes sorts à zéro à chaque élimination : enchaîne immédiatement.",
+        "en": "Critical Mass resets all your Abilities on every Takedown: chain immediately."
       },
       {
-        "fr": "Pense à poke les structures à l'Orbe arcanique (Z) de temps en temps.",
-        "en": "Remember to poke structures with Arcane Orb (W) from time to time."
+        "fr": "Pense à poke les structures à l'Orbe arcanique de temps en temps.",
+        "en": "Remember to poke structures with Arcane Orb from time to time."
       },
       {
-        "fr": "Téléportation (E) peut annuler des attaques de base des héros ou structures.",
-        "en": "Teleportation (E) can cancel basic attacks by heroes or structures."
+        "fr": "Téléportation peut annuler des attaques de base des héros ou structures.",
+        "en": "Teleport can cancel basic attacks by heroes or structures."
       }
     ],
     "builds": [
@@ -29202,12 +29202,12 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Toxine naturelle (D) est ta seule source de dégâts continue : étale-la sur toute l'équipe d'en face plutôt que d'en focus une.",
-        "en": "Nature's Toxin (D) is your only steady damage: spread it across the whole enemy team instead of tunnelling one target."
+        "fr": "Toxine naturelle est ta seule source de dégâts continue : étale-la sur toute l'équipe d'en face plutôt que d'en focus une.",
+        "en": "Nature's Toxin is your only steady damage: spread it across the whole enemy team instead of tunnelling one target."
       },
       {
-        "fr": "Spores affaiblissantes (Z) relance le poison sur tout le monde d'un coup : garde-le pour rafraîchir plusieurs cibles, pas pour le ralentissement.",
-        "en": "Crippling Spores (W) refreshes the poison on everyone at once: save it to top several targets up, not just for the Slow."
+        "fr": "Spores affaiblissantes relance le poison sur tout le monde d'un coup : garde-le pour rafraîchir plusieurs cibles, pas pour le ralentissement.",
+        "en": "Crippling Spores refreshes the poison on everyone at once: save it to top several targets up, not just for the Slow."
       },
       {
         "fr": "Sans monture, tu traverses la carte plus lentement que les autres : pars vers l'objectif avant ton équipe, sinon tu arrives le fight lancé.",
@@ -29718,16 +29718,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Garde Éventail de dagues (A) jusqu'à pouvoir toucher deux héros : c'est ça qui le remet à zéro, le lâcher sur une seule cible le gâche.",
-        "en": "Hold Fan of Knives (Q) until you can hit two Heroes: that's what resets it, throwing it at a single target wastes it."
+        "fr": "Garde Éventail de dagues jusqu'à pouvoir toucher deux héros : c'est ça qui le remet à zéro, le lâcher sur une seule cible le gâche.",
+        "en": "Hold Fan of Knives until you can hit two Heroes: that's what resets it, throwing it at a single target wastes it."
       },
       {
-        "fr": "Ouvre depuis un buisson ou hors vision : Esprit vengeur (E) pour rentrer, Entraves d'ombre (Z) dans la foulée — ils n'ont pas le temps de réagir.",
-        "en": "Open from a bush or out of vision: Spirit of Vengeance (E) to close, Umbral Bind (W) right after — they get no time to react."
+        "fr": "Ouvre depuis un buisson ou hors vision : Esprit vengeur pour rentrer, Entraves d'ombre dans la foulée — ils n'ont pas le temps de réagir.",
+        "en": "Open from a bush or out of vision: Spirit of Vengeance to close, Umbral Bind right after — they get no time to react."
       },
       {
-        "fr": "Un stun ou un aveuglement annule Entraves d'ombre (Z) : en face d'une équipe qui a du CC, ne rentre pas en premier — laisse-le partir, puis dive.",
-        "en": "A Stun or a Blind cancels Umbral Bind (W): against a team with crowd control, don't go in first — let it go out, then dive."
+        "fr": "Un stun ou un aveuglement annule Entraves d'ombre : en face d'une équipe qui a du CC, ne rentre pas en premier — laisse-le partir, puis dive.",
+        "en": "A Stun or a Blind cancels Umbral Bind: against a team with crowd control, don't go in first — let it go out, then dive."
       }
     ],
     "builds": [
@@ -30238,16 +30238,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Ailes de la nuit (E) peut punir les ennemis tout comme protéger tes alliés.",
-        "en": "Night Rush (E) can both punish enemies and protect your allies."
+        "fr": "Ailes de la nuit peut punir les ennemis tout comme protéger tes alliés.",
+        "en": "Night Rush can both punish enemies and protect your allies."
       },
       {
-        "fr": "Sers-toi de Ailes de la nuit (E) pour toucher un maximum d'ennemis avec Griffes gangrenées (A).",
-        "en": "Use Night Rush (E) to reach as many people as possible with Fel Claws (Q)."
+        "fr": "Sers-toi de Ailes de la nuit pour toucher un maximum d'ennemis avec Griffes gangrenées.",
+        "en": "Use Night Rush to reach as many people as possible with Fel Claws."
       },
       {
-        "fr": "Reste au contact de plusieurs ennemis : Toucher vampirique (D) te rend une part de tous les dégâts que tu infliges.",
-        "en": "Stay in contact with several enemies: Vampiric Touch (D) returns part of all the damage you deal."
+        "fr": "Reste au contact de plusieurs ennemis : Toucher vampirique te rend une part de tous les dégâts que tu infliges.",
+        "en": "Stay in contact with several enemies: Vampiric Touch returns part of all the damage you deal."
       }
     ],
     "builds": [
@@ -30717,16 +30717,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Tes attaques de base frappent en arc : balaie plusieurs ennemis pour poser un max de Marque du faucheur (D) plutôt que d'en focus un.",
-        "en": "Your Basic Attacks hit in an arc: sweep several enemies to spread Reaper's Mark (D) instead of tunnelling one."
+        "fr": "Tes attaques de base frappent en arc : balaie plusieurs ennemis pour poser un max de Marque du faucheur plutôt que d'en focus un.",
+        "en": "Your Basic Attacks hit in an arc: sweep several enemies to spread Reaper's Mark instead of tunnelling one."
       },
       {
-        "fr": "N'engage jamais seul : poke la frontline à la Moisson d'âmes (A) jusqu'à ce qu'elle brûle ses contrôles, puis rentre dedans.",
-        "en": "Never engage alone: poke the frontline with Soul Rip (Q) until it burns its crowd control, then go in."
+        "fr": "N'engage jamais seul : poke la frontline à la Moisson d'âmes jusqu'à ce qu'elle brûle ses contrôles, puis rentre dedans.",
+        "en": "Never engage alone: poke the frontline with Soul Rip until it burns its crowd control, then go in."
       },
       {
-        "fr": "Extrême-onction (R) ne se garde pas : lance-la dès qu'elle peut achever une cible, chaque victime en réduit définitivement le temps de recharge.",
-        "en": "Last Rites (R) isn't meant to be held: cast it as soon as a target is executable — every kill permanently cuts its cooldown."
+        "fr": "Extrême-onction ne se garde pas : lance-la dès qu'elle peut achever une cible, chaque victime en réduit définitivement le temps de recharge.",
+        "en": "Last Rites isn't meant to be held: cast it as soon as a target is executable — every kill permanently cuts its cooldown."
       }
     ],
     "builds": [
@@ -31205,16 +31205,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Force de volonté (Z) annule tous les dégâts pendant un instant : garde-la pour le burst qui tue, pas pour du poke.",
-        "en": "Force of Will (W) cancels all damage for a moment: save it for the burst that kills, not for chip damage."
+        "fr": "Force de volonté annule tous les dégâts pendant un instant : garde-la pour le burst qui tue, pas pour du poke.",
+        "en": "Force of Will cancels all damage for a moment: save it for the burst that kills, not for chip damage."
       },
       {
-        "fr": "Portail (E) se pose avant le fight, pas pendant : le traverser prend du temps, et l'équipe d'en face peut poser son CC à la sortie.",
-        "en": "Portal (E) goes down before the fight, not during: walking through takes time, and the enemy team can drop CC on the exit."
+        "fr": "Portail se pose avant le fight, pas pendant : le traverser prend du temps, et l'équipe d'en face peut poser son CC à la sortie.",
+        "en": "Portal goes down before the fight, not during: walking through takes time, and the enemy team can drop CC on the exit."
       },
       {
-        "fr": "Forme de corbeau (D) te rend intouchable et survole les murs : sers-t'en pour scout et couper les rotations, mais tu es plus lent qu'à cheval.",
-        "en": "Raven Form (D) makes you untouchable and flies over walls: use it to scout and cut rotations, but you're slower than mounted."
+        "fr": "Forme de corbeau te rend intouchable et survole les murs : sers-t'en pour scout et couper les rotations, mais tu es plus lent qu'à cheval.",
+        "en": "Raven Form makes you untouchable and flies over walls: use it to scout and cut rotations, but you're slower than mounted."
       }
     ],
     "builds": [
@@ -31753,16 +31753,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Cryostase (D) te soigne et te rend insensible aux contrôles : garde-la pour le burst.",
-        "en": "Cryo-Freeze (D) heals you and makes you Unstoppable: save it for the burst."
+        "fr": "Cryostase te soigne et te rend insensible aux contrôles : garde-la pour le burst.",
+        "en": "Cryo-Freeze heals you and makes you Unstoppable: save it for the burst."
       },
       {
-        "fr": "Blizzard (Z) étourdit à son expiration : place-le là où l'ennemi devra rester.",
-        "en": "Blizzard (W) Stuns when it ends: place it where the enemy has to stand."
+        "fr": "Blizzard étourdit à son expiration : place-le là où l'ennemi devra rester.",
+        "en": "Blizzard Stuns when it ends: place it where the enemy has to stand."
       },
       {
-        "fr": "Utilise Givrage (E) pour repousser les ennemis dans ton Blizzard (Z).",
-        "en": "Use Frostbite (E) to push enemies into your Blizzard (W)."
+        "fr": "Utilise Givrage pour repousser les ennemis dans ton Blizzard.",
+        "en": "Use Icing to push enemies into your Blizzard."
       }
     ],
     "builds": [
@@ -32232,16 +32232,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Nova de foudre (Z) a exactement la portée de tes attaques de base : si tu peux auto-attaquer, tu es dedans — c'est ton repère de placement.",
-        "en": "Lightning Nova (W) has exactly your Basic Attack range: if you can auto-attack, you are inside it — that's your positioning cue."
+        "fr": "Nova de foudre a exactement la portée de tes attaques de base : si tu peux auto-attaquer, tu es dedans — c'est ton repère de placement.",
+        "en": "Lightning Nova has exactly your Basic Attack range: if you can auto-attack, you are inside it — that's your positioning cue."
       },
       {
-        "fr": "Ombre de Méphisto (E) te ramène toujours à ton point de départ : choisis-le avant de partir, pas une fois dedans.",
-        "en": "Shade of Mephisto (E) always pulls you back to where you cast it: pick that spot before you go in, not once you're there."
+        "fr": "Ombre de Méphisto te ramène toujours à ton point de départ : choisis-le avant de partir, pas une fois dedans.",
+        "en": "Shade of Mephisto always pulls you back to where you cast it: pick that spot before you go in, not once you're there."
       },
       {
-        "fr": "Tu es un follow-up, pas un engage : garde Crâne maudit (A) pour les cibles déjà bloquées, et évite le solo lane contre un vrai duelliste.",
-        "en": "You are follow-up, not engage: save Skull Missile (Q) for targets already locked down, and avoid solo laning against a real duelist."
+        "fr": "Tu es un follow-up, pas un engage : garde Crâne maudit pour les cibles déjà bloquées, et évite le solo lane contre un vrai duelliste.",
+        "en": "You are follow-up, not engage: save Skull Missile for targets already locked down, and avoid solo laning against a real duelist."
       }
     ],
     "builds": [
@@ -32766,16 +32766,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Recule quelques instants hors des dégâts pour relancer Second souffle (D).",
-        "en": "Step out of damage for a moment to let Second Wind (D) kick in."
+        "fr": "Recule quelques instants hors des dégâts pour relancer Second souffle.",
+        "en": "Step out of damage for a moment to let Second Wind kick in."
       },
       {
-        "fr": "Lancer de nain (E) sert aussi à fuir un engagement raté.",
-        "en": "Dwarf Toss (E) is also a great escape from a failed engage."
+        "fr": "Lancer de nain sert aussi à fuir un engagement raté.",
+        "en": "Dwarf Toss is also a great escape from a failed engage."
       },
       {
-        "fr": "Sers-toi du ralentissement de Coup de tonnerre (Z) pour sécuriser ton Éclair de tempête (A).",
-        "en": "Use the slow effect from Thunder Clap (W) to set up your Storm Bolt (Q)."
+        "fr": "Sers-toi du ralentissement de Coup de tonnerre pour sécuriser ton Éclair de tempête.",
+        "en": "Use the slow effect from Thunder Clap to set up your Storm Bolt."
       }
     ],
     "builds": [
@@ -33245,16 +33245,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Planque ton Œuf (D) dans un buisson ou un recoin, et change d'endroit à chaque fois : sans lui, ta mort redevient un vrai cadeau pour l'adversaire.",
-        "en": "Hide your Egg (D) in a bush or a corner, and move it every time: without it, dying turns back into a real gift for the enemy."
+        "fr": "Planque ton Œuf dans un buisson ou un recoin, et change d'endroit à chaque fois : sans lui, ta mort redevient un vrai cadeau pour l'adversaire.",
+        "en": "Hide your Spawn Egg in a bush or a corner, and move it every time: without it, dying turns back into a real gift for the enemy."
       },
       {
-        "fr": "Bourbe (A) avant tout le reste : elle fait bien plus mal sur une cible déjà embourbée, et la quête de Poisson-globe (Z) ne monte que là.",
-        "en": "Slime (Q) before anything else: it hurts far more on an already-Slimed target, and the Pufferfish (W) quest only counts those."
+        "fr": "Bourbe avant tout le reste : elle fait bien plus mal sur une cible déjà embourbée, et la quête de Poisson-globe ne monte que là.",
+        "en": "Slime before anything else: it hurts far more on an already-Slimed target, and the Pufferfish quest only counts those."
       },
       {
-        "fr": "Bulle de sûreté (E) sert à dodge : garde-la pour avaler un burst ou un skillshot, pas pour partir une fois à moitié mort.",
-        "en": "Safety Bubble (E) is for dodging: save it to eat a burst or a skillshot, not to leave once you're already half dead."
+        "fr": "Bulle de sûreté sert à dodge : garde-la pour avaler un burst ou un skillshot, pas pour partir une fois à moitié mort.",
+        "en": "Safety Bubble is for dodging: save it to eat a burst or a skillshot, not to leave once you're already half dead."
       }
     ],
     "builds": [
@@ -33719,16 +33719,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Tu n'es pas obligé d'avoir tous tes cumuls de Rituel vaudou (D) pour le talent 20 à la fin de la game !",
-        "en": "You don't need all your Voodoo Ritual (D) stacks for the level 20 talent by the end of the game!"
+        "fr": "Tu n'es pas obligé d'avoir tous tes cumuls de Rituel vaudou pour le talent 20 à la fin de la game !",
+        "en": "You don't need all your Voodoo Ritual stacks for the level 20 talent by the end of the game!"
       },
       {
-        "fr": "Mur de zombies (Z) bloque les gens à l'intérieur, pense à le désactiver si c'est un allié.",
-        "en": "Zombies wall (W) is trapping people inside; remember to deactivate it if it's an ally."
+        "fr": "Mur de zombies bloque les gens à l'intérieur, pense à le désactiver si c'est un allié.",
+        "en": "Zombie Wall is trapping people inside; remember to deactivate it if it's an ally."
       },
       {
-        "fr": "Vise un seul serviteur avec Araignées nécrophages (A) pour optimiser ton waveclear.",
-        "en": "Target a single Minion with Corpse Spiders (Q) to optimise your waveclear."
+        "fr": "Vise un seul serviteur avec Araignées nécrophages pour optimiser ton waveclear.",
+        "en": "Target a single Minion with Corpse Spiders to optimise your waveclear."
       }
     ],
     "builds": [
@@ -34278,16 +34278,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Tu n'as aucune mobilité : garde toujours une escape ouverte derrière toi, Camouflage permanent (D) n'en est pas une.",
-        "en": "You have no mobility at all: always keep an escape open behind you, Permanent Cloak (D) is not one."
+        "fr": "Tu n'as aucune mobilité : garde toujours une escape ouverte derrière toi, Camouflage permanent n'en est pas une.",
+        "en": "You have no mobility at all: always keep an escape open behind you, Permanent Cloak is not one."
       },
       {
-        "fr": "Tir anesthésiant (Z) d'abord, Tir de précision (A) ensuite : sur une cible mobile, tu ne toucheras pas sans le ralentissement.",
-        "en": "Pinning Shot (W) first, Snipe (Q) after: on a mobile target you will not land it without the Slow."
+        "fr": "Tir anesthésiant d'abord, Tir de précision ensuite : sur une cible mobile, tu ne toucheras pas sans le ralentissement.",
+        "en": "Pinning Shot first, Snipe after: on a mobile target you will not land it without the Slow."
       },
       {
-        "fr": "Hologramme (E) sert d'abord à manger un skillshot : pose-le entre toi et celui qui vise, pas sur la vague.",
-        "en": "Holo Decoy (E) is there to eat a skillshot first: drop it between you and whoever is aiming, not on the wave."
+        "fr": "Hologramme sert d'abord à manger un skillshot : pose-le entre toi et celui qui vise, pas sur la vague.",
+        "en": "Holo Decoy is there to eat a skillshot first: drop it between you and whoever is aiming, not on the wave."
       }
     ],
     "builds": [
@@ -34752,16 +34752,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Valse d'ombre (A) n'est pas à lâcher dès qu'elle est up : sa ruée est ton seul dodge, garde-la pour esquiver le skillshot qui te tue.",
-        "en": "Shadow Waltz (Q) is not to be thrown out on cooldown: its dash is your only dodge, save it for the skillshot that kills you."
+        "fr": "Valse d'ombre n'est pas à lâcher dès qu'elle est up : sa ruée est ton seul dodge, garde-la pour esquiver le skillshot qui te tue.",
+        "en": "Shadow Waltz is not to be thrown out on cooldown: its dash is your only dodge, save it for the skillshot that kills you."
       },
       {
-        "fr": "Vise Effroi (E) un peu derrière une cible ralentie ou bloquée : la vague et l'éruption la touchent alors toutes les deux.",
-        "en": "Aim Dread (E) slightly behind a Slowed or locked-down target: the wave and the eruption then both connect."
+        "fr": "Vise Effroi un peu derrière une cible ralentie ou bloquée : la vague et l'éruption la touchent alors toutes les deux.",
+        "en": "Aim Dread slightly behind a Slowed or locked-down target: the wave and the eruption then both connect."
       },
       {
-        "fr": "Avant Magie de mort, ne crame pas une attaque chargée par Chaos débordant (D) sur une cible qui a de l'armure : elle rogne tes soins.",
-        "en": "Before Dead Magic, don't burn an attack charged by Overflowing Chaos (D) on a target with Armor: it cuts your healing."
+        "fr": "Avant Magie de mort, ne crame pas une attaque chargée par Chaos débordant sur une cible qui a de l'armure : elle rogne tes soins.",
+        "en": "Before Dead Magic, don't burn an attack charged by Overflowing Chaos on a target with Armor: it cuts your healing."
       }
     ],
     "builds": [
@@ -35239,16 +35239,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Planque Transfert de pylône (D) dans un buisson ou derrière un mur : c'est ta seule source de mana, et sans eux tu ne fais plus rien.",
-        "en": "Tuck Warp In Pylon (D) into a bush or behind terrain: it's your only Mana source, and without them you do nothing."
+        "fr": "Planque Transfert de pylône dans un buisson ou derrière un mur : c'est ta seule source de mana, et sans eux tu ne fais plus rien.",
+        "en": "Tuck Warp In Pylon into a bush or behind terrain: it's your only Mana source, and without them you do nothing."
       },
       {
-        "fr": "Faille instable (Z) ne fait rien toute seule : pose-la dans un couloir où l'adversaire doit passer, et fais-la détoner à l'Impulsion disruptive (A).",
-        "en": "Warp Rift (W) does nothing on its own: drop it in a corridor the enemy has to walk through, then set it off with Disruption Pulse (Q)."
+        "fr": "Faille instable ne fait rien toute seule : pose-la dans un couloir où l'adversaire doit passer, et fais-la détoner à l'Impulsion disruptive.",
+        "en": "Warp Rift does nothing on its own: drop it in a corridor the enemy has to walk through, then set it off with Disruption Pulse."
       },
       {
-        "fr": "Canon à photons (E) zone et encaisse à ta place : pose-le pour tenir un couloir ou manger les tirs des serviteurs, pas au milieu du fight.",
-        "en": "Photon Cannon (E) zones and takes hits for you: place it to hold a corridor or absorb Minion fire, not in the middle of the fight."
+        "fr": "Canon à photons zone et encaisse à ta place : pose-le pour tenir un couloir ou manger les tirs des serviteurs, pas au milieu du fight.",
+        "en": "Photon Cannon zones and takes hits for you: place it to hold a corridor or absorb Minion fire, not in the middle of the fight."
       }
     ],
     "builds": [
@@ -35713,16 +35713,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Soif de sang (Z) ne vaut que si plusieurs héros saignent déjà : répands les cumuls d'abord, active ensuite.",
-        "en": "Blood Rage (W) is only worth it once several Heroes are already bleeding: spread the stacks first, activate after."
+        "fr": "Soif de sang ne vaut que si plusieurs héros saignent déjà : répands les cumuls d'abord, active ensuite.",
+        "en": "Blood Rage is only worth it once several Heroes are already bleeding: spread the stacks first, activate after."
       },
       {
-        "fr": "Le Grappin (D) sur le décor est aussi défensif : il traverse serviteurs et mercenaires, sers-t'en pour sortir d'un gank.",
-        "en": "Grappling Hook (D) on terrain is defensive too: it pierces Minions and Mercenaries, use it to get out of a gank."
+        "fr": "Le Grappin sur le décor est aussi défensif : il traverse serviteurs et mercenaires, sers-t'en pour sortir d'un gank.",
+        "en": "Grappling Hook on terrain is defensive too: it pierces Minions and Mercenaries, use it to get out of a gank."
       },
       {
-        "fr": "N'engage jamais de face : contourne et rentre par un angle qu'ils n'attendent pas, Orbite meurtrière (E) fait le reste.",
-        "en": "Never engage head on: go around and come in from an angle they don't expect, Revolving Sweep (E) does the rest."
+        "fr": "N'engage jamais de face : contourne et rentre par un angle qu'ils n'attendent pas, Orbite meurtrière fait le reste.",
+        "en": "Never engage head on: go around and come in from an angle they don't expect, Revolving Sweep does the rest."
       }
     ],
     "builds": [
@@ -36232,16 +36232,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Utilise Cœur du Magma (D) pour empêcher un fort de mourir, ou pour jouer et défendre un objectif à distance.",
-        "en": "Use Molten Core (D) to prevent a fort from being destroyed, or to play and defend a target from a distance."
+        "fr": "Utilise Cœur du Magma pour empêcher un fort de mourir, ou pour jouer et défendre un objectif à distance.",
+        "en": "Use Molten Core to prevent a fort from being destroyed, or to play and defend a target from a distance."
       },
       {
-        "fr": "Vague explosive (E) est utilisable sur un allié pour qu'il court plus vite.",
-        "en": "Explosive Wave (E) can be used on an ally to make them run faster."
+        "fr": "Vague explosive est utilisable sur un allié pour qu'il court plus vite.",
+        "en": "Blast Wave can be used on an ally to make them run faster."
       },
       {
-        "fr": "Utilise Renforcement de Sulfuras (A) entre deux attaques de base pour optimiser ton waveclear.",
-        "en": "Use Empower Sulfuras (Q) between two basic attacks to optimize your wave clear."
+        "fr": "Utilise Renforcement de Sulfuras entre deux attaques de base pour optimiser ton waveclear.",
+        "en": "Use Empower Sulfuras between two basic attacks to optimize your wave clear."
       }
     ],
     "builds": [
@@ -36846,16 +36846,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Balle perforante (A) peut t'aider pour te protéger.",
-        "en": "Penetrating Round (Q) can help you keep yourself safe."
+        "fr": "Balle perforante peut t'aider pour te protéger.",
+        "en": "Penetrating Round can help you keep yourself safe."
       },
       {
-        "fr": "Lance Inspiration (Z) juste après une attaque de base : elle relance ton attaque, tu en places donc une de plus.",
-        "en": "Cast Inspire (W) right after a Basic Attack: it resets your attack, so you land one more."
+        "fr": "Lance Inspiration juste après une attaque de base : elle relance ton attaque, tu en places donc une de plus.",
+        "en": "Cast Inspire right after a Basic Attack: it resets your attack, so you land one more."
       },
       {
-        "fr": "Poussée d'adrénaline (E) se recharge plus vite à chaque attaque de base, doublé contre les héros.",
-        "en": "Adrenaline Rush (E) recharges faster with every Basic Attack, doubled against Heroes."
+        "fr": "Poussée d'adrénaline se recharge plus vite à chaque attaque de base, doublé contre les héros.",
+        "en": "Adrenaline Rush recharges faster with every Basic Attack, doubled against Heroes."
       }
     ],
     "builds": [
@@ -37350,16 +37350,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Misha (D) est ton tank : envoie-la bloquer un couloir ou intercepter un dive, et rappelle-la sur toi avant qu'elle ne meure pour rien.",
-        "en": "Misha (D) is your tank: send her to hold a corridor or intercept a dive, and call her back before she dies for nothing."
+        "fr": "Misha est ton tank : envoie-la bloquer un couloir ou intercepter un dive, et rappelle-la sur toi avant qu'elle ne meure pour rien.",
+        "en": "Misha is your tank: send her to hold a corridor or intercept a dive, and call her back before she dies for nothing."
       },
       {
-        "fr": "Misha, charge ! (Z) sert surtout à peel : lance-la vers toi pour étourdir celui qui te dive, pas seulement droit devant.",
-        "en": "Misha, Charge! (W) is above all a peel: aim it back at yourself to Stun whoever dives you, not just straight ahead."
+        "fr": "Misha, charge ! sert surtout à peel : lance-la vers toi pour étourdir celui qui te dive, pas seulement droit devant.",
+        "en": "Misha, Charge! is above all a peel: aim it back at yourself to Stun whoever dives you, not just straight ahead."
       },
       {
-        "fr": "Guérison du familier (E) coûte très cher en mana : laisse un globe de régénération soigner Misha quand elle n'est qu'égratignée.",
-        "en": "Mend Pet (E) costs a lot of Mana: let a Regeneration Globe top Misha up when she's only scratched."
+        "fr": "Guérison du familier coûte très cher en mana : laisse un globe de régénération soigner Misha quand elle n'est qu'égratignée.",
+        "en": "Mend Pet costs a lot of Mana: let a Regeneration Globe top Misha up when she's only scratched."
       }
     ],
     "builds": [
@@ -37838,16 +37838,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Frappe critique (Z) reset ton attaque de base : réactive-la juste après un critique, jamais avant.",
-        "en": "Critical Strike (W) resets your Basic Attack: reactivate it right after a crit, never before."
+        "fr": "Frappe critique reset ton attaque de base : réactive-la juste après un critique, jamais avant.",
+        "en": "Critical Strike resets your Basic Attack: reactivate it right after a crit, never before."
       },
       {
-        "fr": "Image miroir (A) encaisse les tirs de tour et pousse les bâtiments sans vague : elles ne servent pas qu'à brouiller le ciblage.",
-        "en": "Mirror Image (Q) soaks tower shots and pushes Structures without a wave: they're not just there to confuse targeting."
+        "fr": "Image miroir encaisse les tirs de tour et pousse les bâtiments sans vague : elles ne servent pas qu'à brouiller le ciblage.",
+        "en": "Mirror Image soaks tower shots and pushes Structures without a wave: they're not just there to confuse targeting."
       },
       {
-        "fr": "Marche du vent (E) marche dans les deux sens : c'est autant ton approche que ton escape.",
-        "en": "Wind Walk (E) works both ways: it's your approach as much as your escape."
+        "fr": "Marche du vent marche dans les deux sens : c'est autant ton approche que ton escape.",
+        "en": "Wind Walk works both ways: it's your approach as much as your escape."
       }
     ],
     "builds": [
@@ -38325,16 +38325,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Tu peux activer Propulseurs (W) en Mode Siège (D) pour fuir.",
-        "en": "You can activate Thrusters (Z) in Siege Mode (D) to escape."
+        "fr": "Tu peux activer Propulseurs en Mode Siège pour fuir.",
+        "en": "You can activate Thrusters in Siege Mode to escape."
       },
       {
-        "fr": "Décharge percutante (Z) peut cancel des sorts, mais surtout te sauver !",
-        "en": "Concussive Blast (W) can cancel spells—but more importantly, it can save your life!"
+        "fr": "Décharge percutante peut cancel des sorts, mais surtout te sauver !",
+        "en": "Concussive Blast can cancel spells—but more importantly, it can save your life!"
       },
       {
-        "fr": "Mines araignées (A) donnent de la vision et peuvent ralentir un gank.",
-        "en": "Spider Mines (Q) give vision and can slow down a gank."
+        "fr": "Mines araignées donnent de la vision et peuvent ralentir un gank.",
+        "en": "Spider Mines give vision and can slow down a gank."
       }
     ],
     "builds": [
@@ -38806,16 +38806,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Alterne Secousse sismique (Z) et attaques de base plutôt que de tout enchaîner : c'est ce rythme qui entretient tes dégâts et ta fureur.",
-        "en": "Alternate Seismic Slam (W) and Basic Attacks instead of dumping everything: that rhythm keeps both your damage and your Fury flowing."
+        "fr": "Alterne Secousse sismique et attaques de base plutôt que de tout enchaîner : c'est ce rythme qui entretient tes dégâts et ta fureur.",
+        "en": "Alternate Seismic Slam and Basic Attacks instead of dumping everything: that rhythm keeps both your damage and your Fury flowing."
       },
       {
         "fr": "Tu n'as aucune fuite : n'entre pas sur une cible que ton équipe ne peut pas suivre, tu n'en ressortiras pas.",
         "en": "You have no escape: don't dive a target your team can't follow up on, because you won't get back out."
       },
       {
-        "fr": "Courroux du berserker (R) se prolonge tant que tu gagnes de la fureur : c'est en restant au contact qu'il te transforme en tank.",
-        "en": "Wrath of the Berserker (R) keeps extending as long as you gain Fury: staying in the fight is what turns you into a tank."
+        "fr": "Courroux du berserker se prolonge tant que tu gagnes de la fureur : c'est en restant au contact qu'il te transforme en tank.",
+        "en": "Wrath of the Berserker keeps extending as long as you gain Fury: staying in the fight is what turns you into a tank."
       }
     ],
     "builds": [
@@ -39302,12 +39302,12 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Tant que les ennemis ne te voient pas, ils ont peur de se faire attraper au Crochet (A).",
-        "en": "As long as enemies can't see you, they're afraid of getting caught by Hook (Q)."
+        "fr": "Tant que les ennemis ne te voient pas, ils ont peur de se faire attraper au Crochet.",
+        "en": "As long as enemies can't see you, they're afraid of getting caught by Hook."
       },
       {
-        "fr": "Main secourable (&) peut sauver un allié et le rend Insensible pendant la trajectoire.",
-        "en": "Helping Hand (1) can save an ally and make them Unstoppable while in flight."
+        "fr": "Main secourable peut sauver un allié et le rend Insensible pendant la trajectoire.",
+        "en": "Helping Hand can save an ally and make them Unstoppable while in flight."
       },
       {
         "fr": "Balafré est un tank : pas besoin de rester derrière à ne rien faire.",
@@ -39798,16 +39798,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Monte tes trois cumuls de Flèches noires (D) avant Tir d'affliction (A) et Dague de l'ombre (Z) : tout frappe plus fort sur une cible saturée.",
-        "en": "Build your three Black Arrows (D) stacks before Withering Fire (Q) and Shadow Dagger (W): everything hits harder on a fully stacked target."
+        "fr": "Monte tes trois cumuls de Flèches noires avant Tir d'affliction et Dague de l'ombre : tout frappe plus fort sur une cible saturée.",
+        "en": "Build your three Black Arrows stacks before Withering Fire and Shadow Dagger: everything hits harder on a fully stacked target."
       },
       {
-        "fr": "Possession (&) sert à pousser : prends une catapulte une fois la vague nettoyée, ou vole le serviteur mage pour récupérer son globe.",
-        "en": "Possession (1) is a pushing tool: take a Catapult once the wave is cleared, or steal the Mage Minion to grab its Globe."
+        "fr": "Possession sert à pousser : prends une catapulte une fois la vague nettoyée, ou vole le serviteur mage pour récupérer son globe.",
+        "en": "Possession is a pushing tool: take a Catapult once the wave is cleared, or steal the Mage Minion to grab its Globe."
       },
       {
-        "fr": "Vague de hantise (E) sert surtout à te replacer : lance-la avant d'engage, pas pour fuir quand il est déjà trop tard.",
-        "en": "Haunting Wave (E) is mostly for repositioning: use it before you engage, not to run once it's already too late."
+        "fr": "Vague de hantise sert surtout à te replacer : lance-la avant d'engage, pas pour fuir quand il est déjà trop tard.",
+        "en": "Haunting Wave is mostly for repositioning: use it before you engage, not to run once it's already too late."
       }
     ],
     "builds": [
@@ -40272,16 +40272,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Garde Rayon de résonance (D) actif : c'est lui qui paie ton mana, enchaîner Rayon de choc et Tempête psionique te met à sec.",
-        "en": "Keep Resonance Beam (D) up: it's what pays your Mana, and chaining Shock Ray into Psionic Storm drains you in no time."
+        "fr": "Garde Rayon de résonance actif : c'est lui qui paie ton mana, enchaîner Rayon de choc et Tempête psionique te met à sec.",
+        "en": "Keep Resonance Beam up: it's what pays your Mana, and chaining Shock Ray into Psionic Storm drains you in no time."
       },
       {
-        "fr": "Tempête psionique (Z) et Mur de force (E) se placent, ils ne se lancent pas : attends le CC d'un allié plutôt que de viser une cible mobile.",
-        "en": "Psionic Storm (W) and Force Wall (E) are placed, not thrown: wait for an ally's crowd control instead of hoping to land on a mobile target."
+        "fr": "Tempête psionique et Mur de force se placent, ils ne se lancent pas : attends le CC d'un allié plutôt que de viser une cible mobile.",
+        "en": "Psionic Storm and Force Wall are placed, not thrown: wait for an ally's crowd control instead of hoping to land on a mobile target."
       },
       {
-        "fr": "Mur de force (E) coupe aussi les tiens : mal posé, il enferme ton équipe au lieu de sauver quelqu'un.",
-        "en": "Force Wall (E) blocks your own side too: badly placed, it traps your team instead of saving anyone."
+        "fr": "Mur de force coupe aussi les tiens : mal posé, il enferme ton équipe au lieu de sauver quelqu'un.",
+        "en": "Force Wall blocks your own side too: badly placed, it traps your team instead of saving anyone."
       }
     ],
     "builds": [
@@ -40806,16 +40806,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Marque du Boucher (Z) est ta seule survie : garde-la pour te soigner sur un héros, ne la crame jamais pour des dégâts.",
-        "en": "Butcher's Brand (W) is your only survivability: save it to heal off a Hero, never burn it for damage."
+        "fr": "Marque du Boucher est ta seule survie : garde-la pour te soigner sur un héros, ne la crame jamais pour des dégâts.",
+        "en": "Butcher's Brand is your only survivability: save it to heal off a Hero, never burn it for damage."
       },
       {
-        "fr": "Charge impitoyable (E) est un outil d'entrée, pas de dégâts : elle te rend insensible aux contrôles, et viser un serviteur te sort du fight.",
-        "en": "Ruthless Onslaught (E) is a gap-closer, not damage: it makes you Unstoppable, and targeting a Minion is also a way out."
+        "fr": "Charge impitoyable est un outil d'entrée, pas de dégâts : elle te rend insensible aux contrôles, et viser un serviteur te sort du fight.",
+        "en": "Ruthless Onslaught is a gap-closer, not damage: it makes you Unstoppable, and targeting a Minion is also a way out."
       },
       {
-        "fr": "Roame tôt pour farmer Viande fraîche (D), mais jamais au prix d'un objectif : ta courbe de puissance ne vaut rien sans la carte.",
-        "en": "Roam early to farm Fresh Meat (D), but never at the cost of an objective: your power curve is worthless without the map."
+        "fr": "Roame tôt pour farmer Viande fraîche, mais jamais au prix d'un objectif : ta courbe de puissance ne vaut rien sans la carte.",
+        "en": "Roam early to farm Fresh Meat, but never at the cost of an objective: your power curve is worthless without the map."
       }
     ],
     "builds": [
@@ -41280,16 +41280,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Esprit farouche (Z) sur une vague de serviteurs suffit à déclencher le soin de Résilience loup-de-givre (D) : pas besoin d'un héros.",
-        "en": "Feral Spirit (W) on a Minion wave is enough to trigger the heal from Frostwolf Resilience (D): you don't need a Hero."
+        "fr": "Esprit farouche sur une vague de serviteurs suffit à déclencher le soin de Résilience loup-de-givre : pas besoin d'un héros.",
+        "en": "Feral Spirit on a Minion wave is enough to trigger the heal from Frostwolf Resilience: you don't need a Hero."
       },
       {
-        "fr": "Furie-des-vents (E) n'est pas qu'un pic de dégâts : c'est ton engage et ton disengage. Ne la crame pas pour taper si tu risques de te faire aveugler.",
-        "en": "Windfury (E) isn't only a damage spike: it's your engage and your disengage. Don't burn it for damage if you risk getting Blinded."
+        "fr": "Furie-des-vents n'est pas qu'un pic de dégâts : c'est ton engage et ton disengage. Ne la crame pas pour taper si tu risques de te faire aveugler.",
+        "en": "Windfury isn't only a damage spike: it's your engage and your disengage. Don't burn it for damage if you risk getting Blinded."
       },
       {
-        "fr": "Fracture (R) est ton seul moyen de couper une héroïque canalisée : garde-la pour ça plutôt que de la lâcher en poke.",
-        "en": "Sundering (R) is your only way to cut a channeled Heroic: save it for that instead of throwing it out as poke."
+        "fr": "Fracture est ton seul moyen de couper une héroïque canalisée : garde-la pour ça plutôt que de la lâcher en poke.",
+        "en": "Sundering is your only way to cut a channeled Heroic: save it for that instead of throwing it out as poke."
       }
     ],
     "builds": [
@@ -41815,12 +41815,12 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Garde toujours une charge de Transfert (A) pour esquiver : entrer sans porte de sortie, c'est mourir.",
-        "en": "Always keep a Blink (Q) charge to dodge with: going in without a way out is dying."
+        "fr": "Garde toujours une charge de Transfert pour esquiver : entrer sans porte de sortie, c'est mourir.",
+        "en": "Always keep a Blink charge to dodge with: going in without a way out is dying."
       },
       {
-        "fr": "Rappel (E) te purge : garde-le pour le contrôle qui va te tuer, pas juste pour te replacer.",
-        "en": "Recall (E) cleanses you: save it for the crowd control that would kill you, not for a comfortable reposition."
+        "fr": "Rappel te purge : garde-le pour le contrôle qui va te tuer, pas juste pour te replacer.",
+        "en": "Recall cleanses you: save it for the crowd control that would kill you, not for a comfortable reposition."
       },
       {
         "fr": "Laisse les lanes à ton équipe : ta valeur est sur les cibles fragiles et immobiles, pas sur les vagues de serviteurs.",
@@ -42356,16 +42356,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Minigun (D) inflige des dégâts proportionnels à la vie : garde-le pour les tanks.",
-        "en": "Minigun (D) deals damage based on max Health: save it for tanks."
+        "fr": "Minigun inflige des dégâts proportionnels à la vie : garde-le pour les tanks.",
+        "en": "Minigun deals damage based on max Health: save it for tanks."
       },
       {
-        "fr": "Fonce et défonce (E) sert autant à fuir qu'à se replacer.",
-        "en": "Run and Gun (E) is as good for escaping as for repositioning."
+        "fr": "Fonce et défonce sert autant à fuir qu'à se replacer.",
+        "en": "Run and Gun is as good for escaping as for repositioning."
       },
       {
-        "fr": "Tes attaques de base font plus de dégâts que ton Exécution (A) sans talent, utilise-le pour poursuivre un ennemi.",
-        "en": "Your basic attacks deal more damage than your Overkill (Q) without a talent, so use it to chase an enemy."
+        "fr": "Tes attaques de base font plus de dégâts que ton Exécution sans talent, utilise-le pour poursuivre un ennemi.",
+        "en": "Your basic attacks deal more damage than your Overkill without a talent, so use it to chase an enemy."
       }
     ],
     "builds": [
@@ -42852,16 +42852,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Puissance d'El'druin (A) peut servir pour ralentir un ennemi tout comme fuir un combat.",
-        "en": "El'druin's Might (Q) can be used to slow down an enemy or to flee from combat."
+        "fr": "Puissance d'El'druin peut servir pour ralentir un ennemi tout comme fuir un combat.",
+        "en": "El'druin's Might can be used to slow down an enemy or to flee from combat."
       },
       {
-        "fr": "Vertu (Z) protège aussi tes alliés proches : place-toi entre eux et l'ennemi.",
-        "en": "Righteousness (W) also Shields nearby allies: stand between them and the enemy."
+        "fr": "Vertu protège aussi tes alliés proches : place-toi entre eux et l'ennemi.",
+        "en": "Righteousness also Shields nearby allies: stand between them and the enemy."
       },
       {
-        "fr": "Courroux de l'archange (D) explose à ta mort : il inflige des dégâts, réduit ceux des ennemis et te fait réapparaître plus vite.",
-        "en": "Archangel's Wrath (D) explodes on your death: it deals damage, reduces enemy damage and makes you respawn faster."
+        "fr": "Courroux de l'archange explose à ta mort : il inflige des dégâts, réduit ceux des ennemis et te fait réapparaître plus vite.",
+        "en": "Archangel's Wrath explodes on your death: it deals damage, reduces enemy damage and makes you respawn faster."
       }
     ],
     "builds": [
@@ -43388,16 +43388,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Éviscération (E) ne pique vraiment qu'à trois points de combo : monte-les avant de finish plutôt que de la lâcher dès qu'elle est up.",
-        "en": "Eviscerate (E) only really hurts at three Combo Points: build them up before you finish instead of dumping it the moment it's up."
+        "fr": "Éviscération ne pique vraiment qu'à trois points de combo : monte-les avant de finish plutôt que de la lâcher dès qu'elle est up.",
+        "en": "Eviscerate only really hurts at three Combo Points: build them up before you finish instead of dumping it the moment it's up."
       },
       {
-        "fr": "Évite Éruption de lames (Z) en combat, sauf si tu as loupé ton A : elle consomme plus d'énergie qu'elle ne fait de dégâts.",
-        "en": "Skip Blade Flurry (W) in a fight unless you've missed your Q: it burns more Energy than it deals damage."
+        "fr": "Évite Éruption de lames en combat, sauf si tu as loupé ta Frappe subite : elle consomme plus d'énergie qu'elle ne fait de dégâts.",
+        "en": "Skip Blade Flurry in a fight unless you've missed your Sinister Strike: it burns more Energy than it deals damage."
       },
       {
-        "fr": "Tu n'es pas l'engage : laisse ton équipe rentrer avant de dive, et reste loin des AoE, qui cassent Disparition (D) avant ton ouverture.",
-        "en": "You're not the engage: let your team go in before you dive, and stay clear of AoE, which breaks Vanish (D) before you open."
+        "fr": "Tu n'es pas l'engage : laisse ton équipe rentrer avant de dive, et reste loin des AoE, qui cassent Disparition avant ton ouverture.",
+        "en": "You're not the engage: let your team go in before you dive, and stay clear of AoE, which breaks Vanish before you open."
       }
     ],
     "builds": [
@@ -43905,16 +43905,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Tes cumuls de Haine (D) tombent si tu ne frappes rien quelques secondes : remonte-les sur les serviteurs avant un fight, pas à vide.",
-        "en": "Your Hatred (D) stacks drop if you hit nothing for a few seconds: build them back on Minions before a fight, not on an empty engage."
+        "fr": "Tes cumuls de Haine tombent si tu ne frappes rien quelques secondes : remonte-les sur les serviteurs avant un fight, pas à vide.",
+        "en": "Your Hatred stacks drop if you hit nothing for a few seconds: build them back on Minions before a fight, not on an empty engage."
       },
       {
-        "fr": "Acrobatie (E) est ton seul disengage : la cramer pour dive une cible te laisse sans issue quand l'équipe d'en face se retourne sur toi.",
-        "en": "Vault (E) is your only disengage: burning it to dive a target leaves you with no way out when the enemy team turns on you."
+        "fr": "Acrobatie est ton seul disengage : la cramer pour dive une cible te laisse sans issue quand l'équipe d'en face se retourne sur toi.",
+        "en": "Vault is your only disengage: burning it to dive a target leaves you with no way out when the enemy team turns on you."
       },
       {
-        "fr": "Rafale (R) saute au moindre CC : lance-la quand les contrôles adverses sont down, et kite pendant toute la canalisation.",
-        "en": "Strafe (R) breaks on any CC: pop it once their crowd control is down, and kite for the whole channel."
+        "fr": "Rafale saute au moindre CC : lance-la quand les contrôles adverses sont down, et kite pendant toute la canalisation.",
+        "en": "Strafe breaks on any CC: pop it once their crowd control is down, and kite for the whole channel."
       }
     ],
     "builds": [
@@ -44452,16 +44452,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Ton héroïque se choisit au palier 4, et il décide de ton rôle : si l'équipe n'a pas de tank, prends Provocation (R) même si tu voulais taper.",
-        "en": "Your Heroic is picked at tier 4, and it decides your role: if the team has no tank, take Taunt (R) even if you wanted to deal damage."
+        "fr": "Ton héroïque se choisit au palier 4, et il décide de ton rôle : si l'équipe n'a pas de tank, prends Provocation même si tu voulais taper.",
+        "en": "Your Heroic is picked at tier 4, and it decides your role: if the team has no tank, take Taunt even if you wanted to deal damage."
       },
       {
-        "fr": "Avec Frappe du colosse (R), ouvre toujours dessus : la réduction d'armure fait passer tout le reste, le tien comme celui de ton équipe.",
-        "en": "With Colossus Smash (R), always open with it: the Armor shred boosts everything that follows, yours and your team's."
+        "fr": "Avec Frappe du colosse, ouvre toujours dessus : la réduction d'armure fait passer tout le reste, le tien comme celui de ton équipe.",
+        "en": "With Colossus Smash, always open with it: the Armor shred boosts everything that follows, yours and your team's."
       },
       {
-        "fr": "Provocation (R) est un super engage : attrape la cible clé pour lancer le fight, ou punis un dive sur ta backline en le forçant sur toi.",
-        "en": "Taunt (R) is a great engage: grab the key target to start the fight, or punish a dive on your backline by forcing them onto you."
+        "fr": "Provocation est un super engage : attrape la cible clé pour lancer le fight, ou punis un dive sur ta backline en le forçant sur toi.",
+        "en": "Taunt is a great engage: grab the key target to start the fight, or punish a dive on your backline by forcing them onto you."
       }
     ],
     "builds": [
@@ -45017,12 +45017,12 @@ const HEROES = [
         "en": "Your place is split-pushing: clear the wave, mount up, and go push the opposite lane while your team plays safe."
       },
       {
-        "fr": "Frappes maudites (Z) est l'un des meilleurs waveclears du jeu, et il détruit les héros qui vivent de leurs attaques de base.",
-        "en": "Cursed Strikes (W) is one of the best waveclears in the game, and it wrecks Heroes who live off their Basic Attacks."
+        "fr": "Frappes maudites est l'un des meilleurs waveclears du jeu, et il détruit les héros qui vivent de leurs attaques de base.",
+        "en": "Cursed Strikes is one of the best waveclears in the game, and it wrecks Heroes who live off their Basic Attacks."
       },
       {
-        "fr": "Prison d'os (E) se pose sur un tank qui vient de cramer ses défensives, ou sur une cible qui n'a plus d'escape : tes squelettes se ruent dessus.",
-        "en": "Bone Prison (E) goes on a tank who just burned their defensives, or on a target with no escape: your skeletons pile onto them."
+        "fr": "Prison d'os se pose sur un tank qui vient de cramer ses défensives, ou sur une cible qui n'a plus d'escape : tes squelettes se ruent dessus.",
+        "en": "Bone Prison goes on a tank who just burned their defensives, or on a target with no escape: your skeletons pile onto them."
       }
     ],
     "builds": [
@@ -45552,16 +45552,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Rémission (A) se relance dès qu'elle est up, même dans le vide : c'est ton seul sustain en lane, et Dessein divin (D) économise le mana.",
-        "en": "Cast Vindication (Q) whenever it's up, even hitting nothing: it's your only sustain in lane, and Divine Purpose (D) saves the Mana."
+        "fr": "Rémission se relance dès qu'elle est up, même dans le vide : c'est ton seul sustain en lane, et Dessein divin économise le mana.",
+        "en": "Cast Vindication whenever it's up, even hitting nothing: it's your only sustain in lane, and Divine Purpose saves the Mana."
       },
       {
-        "fr": "Courroux vengeur (E) se charge derrière un mur : l'équipe d'en face ne te voit pas venir et tu tombes dessus à pleine portée.",
-        "en": "Charge Avenging Wrath (E) behind terrain: the enemy team doesn't see you coming and you land on them at full range."
+        "fr": "Courroux vengeur se charge derrière un mur : l'équipe d'en face ne te voit pas venir et tu tombes dessus à pleine portée.",
+        "en": "Charge Avenging Wrath behind terrain: the enemy team doesn't see you coming and you land on them at full range."
       },
       {
-        "fr": "Ardent défenseur (R) se lance vers la moitié de ta vie, pas au dernier moment : tu continues le fight au lieu de devoir reculer quand même.",
-        "en": "Use Ardent Defender (R) around half Health, not at the last second: you keep fighting instead of having to back off anyway."
+        "fr": "Ardent défenseur se lance vers la moitié de ta vie, pas au dernier moment : tu continues le fight au lieu de devoir reculer quand même.",
+        "en": "Use Ardent Defender around half Health, not at the last second: you keep fighting instead of having to back off anyway."
       }
     ],
     "builds": [
@@ -46038,16 +46038,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Tumeur muqueuse (D) donne de la vision : couvre les objectifs et les buissons.",
-        "en": "Creep Tumor (D) grants vision: cover the objectives and the bushes."
+        "fr": "Tumeur muqueuse donne de la vision : couvre les objectifs et les buissons.",
+        "en": "Creep Tumor grants vision: cover the objectives and the bushes."
       },
       {
-        "fr": "Chasseur-tueur (Z) est une excellente source de dégâts à distance.",
-        "en": "Hunter Killer (W) is an excellent ranged damage source."
+        "fr": "Chasseur-tueur est une excellente source de dégâts à distance.",
+        "en": "Hunter Killer is an excellent ranged damage source."
       },
       {
-        "fr": "Tes invocations (Z et E) peuvent tanker les sorts ennemis.",
-        "en": "Your summons (W and E) can tank enemy spells."
+        "fr": "Tes invocations, Chasseur-tueur et Largage contaminé, peuvent tanker les sorts ennemis.",
+        "en": "Your summons, Hunter Killer and Infested Drop, can tank enemy spells."
       }
     ],
     "builds": [
@@ -46512,16 +46512,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Pose Écran personnel (Z) et Écran généré (E) avant que les dégâts tombent : un écran en retard, c'est de l'Énergie (D) jamais gagnée.",
-        "en": "Drop Personal Barrier (W) and Shield Ally (E) before the damage lands: a late Shield is Energy (D) you never gain."
+        "fr": "Pose Écran personnel et Écran généré avant que les dégâts tombent : un écran en retard, c'est de l'Énergie jamais gagnée.",
+        "en": "Drop Personal Barrier and Shield Ally before the damage lands: a late Shield is Energy you never gain."
       },
       {
-        "fr": "Écran personnel (Z) encaisse aussi les tirs des bâtiments : va te faire taper par un fort pour remonter ton Énergie (D) avant un fight.",
-        "en": "Personal Barrier (W) absorbs Structure fire too: go take a few tower shots to top up your Energy (D) before a fight."
+        "fr": "Écran personnel encaisse aussi les tirs des bâtiments : va te faire taper par un fort pour remonter ton Énergie avant un fight.",
+        "en": "Personal Barrier absorbs Structure fire too: go take a few tower shots to top up your Energy before a fight."
       },
       {
-        "fr": "Orbe à gravitons (R) n'attrape que si tu anticipes : vise là où l'équipe d'en face va aller, pas là où elle est.",
-        "en": "Graviton Surge (R) only lands if you predict: aim where the enemy team is going, not where it stands."
+        "fr": "Orbe à gravitons n'attrape que si tu anticipes : vise là où l'équipe d'en face va aller, pas là où elle est.",
+        "en": "Graviton Surge only lands if you predict: aim where the enemy team is going, not where it stands."
       }
     ],
     "builds": [
@@ -47041,16 +47041,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Transfert (E) est ta survie, pas ton engage : ne rentre avec que si tu as encore de quoi ressortir.",
-        "en": "Blink (E) is your survival, not your engage: only go in with it if you still have a way back out."
+        "fr": "Transfert est ta survie, pas ton engage : ne rentre avec que si tu as encore de quoi ressortir.",
+        "en": "Blink is your survival, not your engage: only go in with it if you still have a way back out."
       },
       {
-        "fr": "Pointe de singularité (Z) d'abord pour le ralentissement, attaques de base ensuite : c'est là que tombent tes vrais dégâts.",
-        "en": "Singularity Spike (W) first for the Slow, Basic Attacks after: that's where your real damage comes from."
+        "fr": "Pointe de singularité d'abord pour le ralentissement, attaques de base ensuite : c'est là que tombent tes vrais dégâts.",
+        "en": "Singularity Spike first for the Slow, Basic Attacks after: that's where your real damage comes from."
       },
       {
-        "fr": "Camouflage permanent (D) ne te rend pas invisible, juste translucide : il faut rester immobile un instant pour disparaître vraiment.",
-        "en": "Permanent Cloak (D) does not make you Invisible, only translucent: you have to stand still a moment to truly vanish."
+        "fr": "Camouflage permanent ne te rend pas invisible, juste translucide : il faut rester immobile un instant pour disparaître vraiment.",
+        "en": "Permanent Cloak does not make you Invisible, only translucent: you have to stand still a moment to truly vanish."
       }
     ],
     "builds": [
@@ -47575,16 +47575,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "N'abuse pas de Berserker (D) : chaque coup te coûte de la vie, et tu ne veux pas être bas quand l'équipe d'en face engage.",
-        "en": "Don't lean on Berserker (D) too hard: every swing costs you Health, and you don't want to be low when the enemy team engages."
+        "fr": "N'abuse pas de Berserker : chaque coup te coûte de la vie, et tu ne veux pas être bas quand l'équipe d'en face engage.",
+        "en": "Don't lean on Berserker too hard: every swing costs you Health, and you don't want to be low when the enemy team engages."
       },
       {
-        "fr": "Lancer pernicieux (A) ne marque que les deux premiers ennemis touchés : ne le balance pas dans une vague de serviteurs si tu vises le héros derrière.",
-        "en": "Grievous Throw (Q) only marks the first two enemies hit: don't throw it into a Minion wave if you want the Hero behind."
+        "fr": "Lancer pernicieux ne marque que les deux premiers ennemis touchés : ne le balance pas dans une vague de serviteurs si tu vises le héros derrière.",
+        "en": "Grievous Throw only marks the first two enemies hit: don't throw it into a Minion wave if you want the Hero behind."
       },
       {
-        "fr": "Régénération (E) saute au moindre dégât : mets-toi à couvert avant de la lancer, un serviteur suffit à te la couper.",
-        "en": "Regeneration (E) breaks on any damage: get behind cover before you start it, a single Minion is enough to cut it."
+        "fr": "Régénération saute au moindre dégât : mets-toi à couvert avant de la lancer, un serviteur suffit à te la couper.",
+        "en": "Regeneration breaks on any damage: get behind cover before you start it, a single Minion is enough to cut it."
       }
     ],
     "builds": [
@@ -48109,16 +48109,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Pense à te replacer après ta Salve du Vide (D) : ta cible doit être entre toi et le point d'impact pour se manger les orbes.",
-        "en": "Reposition after your Void Volley (D): your target has to sit between you and the impact point to eat the orbs."
+        "fr": "Pense à te replacer après ta Salve du Vide : ta cible doit être entre toi et le point d'impact pour se manger les orbes.",
+        "en": "Reposition after your Void Volley: your target has to sit between you and the impact point to eat the orbs."
       },
       {
-        "fr": "Tu peux enchaîner tes sorts (A) et (Z) pendant Pas du Vide (E), mais pas ta Salve du Vide (D).",
-        "en": "You can still chain (Q) and (W) during Void Step (E), but not your Void Volley (D)."
+        "fr": "Tu peux enchaîner Marque de l'ombre et Rituel du cœur obscur pendant Pas du Vide, mais pas ta Salve du Vide.",
+        "en": "You can still chain Shadow Mark and Dark Heart Ritual during Void Step, but not your Void Volley."
       },
       {
-        "fr": "Réappuie sur Pas du Vide (E) pour l'arrêter où tu veux : c'est comme ça que tu fuis un fight ou que tu chase une cible.",
-        "en": "Re-press Void Step (E) to end it where you want: that's how you escape a fight or chase a target down."
+        "fr": "Réappuie sur Pas du Vide pour l'arrêter où tu veux : c'est comme ça que tu fuis un fight ou que tu chase une cible.",
+        "en": "Re-press Void Step to end it where you want: that's how you escape a fight or chase a target down."
       }
     ],
     "builds": [
