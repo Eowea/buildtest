@@ -19,7 +19,7 @@ const SITE = `https://eowea.github.io/${DEPOT}/`;
 const MARQUE = '<!-- Page écrite par .github/scripts/pages.mjs : ne pas modifier. -->';
 
 const lire = f => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
-const { HEROES, BANNIERES } = vm.runInNewContext(lire('data.js') + '\n' + lire('bannieres.js') + '\n;({ HEROES, BANNIERES })');
+const { HEROES, BANNIERES, artDeFiche } = vm.runInNewContext(lire('data.js') + '\n' + lire('bannieres.js') + '\n;({ HEROES, BANNIERES, artDeFiche })');
 
 // Les titres sont ceux qu'app.js pose ensuite (pageTitle et homeTitle).
 const LANGUES = {
@@ -69,8 +69,7 @@ function talentsDe(h, b, l) {
 // app.js prend la suite. Le reste n'apparaît que si la page tarde vraiment (site.css).
 function contenu(h, l) {
   const teinte = BANNIERES[h.id];
-  const image = teinte == null ? { src: h.portrait, classe: 'art art-portrait' } : { src: `assets/heroes/banners/${h.id}.webp`, classe: 'art' };
-  return `<div class="fiche-heros est-statique" style="--teinte:${teinte ?? 250}"><div class="bloc"><section class="banniere"><img class="${image.classe}" src="${esc(image.src)}" alt="" />`
+  return `<div class="fiche-heros est-statique" style="--teinte:${teinte ?? 250}"><div class="bloc"><section class="banniere">${artDeFiche(h)}`
     + `<div class="banniere-texte"><div class="role-badge">${esc(LANGUES[l].roles[h.role] || h.role)}</div><h2 class="detail-title">${esc(dans(h.name, l))}</h2><p class="detail-headline">${esc(dans(h.headline, l))}</p></div></section>`
     + `<div class="carte attente">`
     + buildsDe(h).map(b => `<h3>${esc(dans(b.label, l))}</h3><p>${esc(dans(b.summary, l))}</p><ul>${talentsDe(h, b, l)}</ul>${b.buildCode ? `<p><code>${esc(b.buildCode)}</code></p>` : ''}`).join('')

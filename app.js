@@ -755,10 +755,9 @@ function renderTalentBoard(hero, ts=[]) {
           + `</div>`;
       }).join('');
 
-      // Au-dessus du plateau : il ne bouge pas quand les colonnes s'allongent sous lui.
       const lien = pool.length > ts.length
-        ? `<button class="talent-table-link" type="button" id="talentTableToggle" aria-expanded="false" aria-controls="talentBoard">${t('showAllTalents')}</button>` : '';
-      return `${lien}<section class="plateau" id="talentBoard"><div class="plateau-rangee">${colonnes}</div></section>`;
+        ? `<button class="btn talent-table-link" type="button" id="talentTableToggle" aria-expanded="false" aria-controls="talentBoard">${t('showAllTalents')}</button>` : '';
+      return `<section class="plateau" id="talentBoard"><div class="plateau-rangee">${colonnes}</div></section>${lien}`;
     }
 
 /* Le même plateau, pour un héros qui n'a pas encore de build : faute de talent retenu,
@@ -1479,7 +1478,7 @@ function videoTitreStable(video, id) {
 // l'application YouTube : cet appel-là n'arrête pas la propagation.
 function initVideoTracking() {
   document.addEventListener('click', e => {
-    const a = e.target.closest && e.target.closest('.guide-stage-link');
+    const a = e.target.closest && e.target.closest('a[data-video-track]');
     if (!a) return;
     const chemin = a.dataset.videoTrack || a.dataset.ytId || 'inconnue';
     track('video/' + chemin, a.dataset.videoTitle || chemin);
@@ -1501,6 +1500,8 @@ function initTalentTable() {
     b.setAttribute('aria-expanded', String(ouvert));
     b.textContent = t(ouvert ? 'hideAllTalents' : 'showAllTalents');
     if (ouvert) queueLayoutSync();
+    // Replié, le bouton remonte avec le plateau : on le garde à l'écran.
+    else b.scrollIntoView({ block: 'center' });
   });
 }
 
@@ -1884,7 +1885,7 @@ function renderDetail() {
   clampBuildIndex(h);
   const ban = banniereDe(h);
   els.detailView.innerHTML = `<div class="fiche-heros" style="--teinte:${ban.teinte}">`
-    + `<div class="bloc"><section class="banniere"><img class="${ban.classe}" src="${esc(ban.src)}" alt="" onerror="this.remove()" />`
+    + `<div class="bloc"><section class="banniere">${artDeFiche(h)}`
       + `<div class="banniere-texte"><div class="role-badge">${esc(locRole(h.role))}</div><h2 class="detail-title">${esc(loc(h.name))}</h2><p class="detail-headline">${lierSorts(h, loc(h.headline))}</p></div></section>`
       + `<div class="carte" id="buildSection"></div>`
       + `<div class="deux"><article class="carte" id="carteSorts"></article>`

@@ -1444,7 +1444,7 @@ const HEROES = [
       "en": "A well-rounded Healer that pairs well with Melee allies."
     },
     "gameplay": {
-      "fr": "Rehgar est un soigneur aggressif qui possede beaucoup de dégâts et plein d'utilitaire.",
+      "fr": "Rehgar est un soigneur agressif qui possède beaucoup de dégâts et plein d'utilitaire.",
       "en": "Rehgar is an aggressive healer boasting great damage and utility."
     },
     "spells": [
@@ -1567,7 +1567,7 @@ const HEROES = [
           "en": "May 6, 2026"
         },
         "summary": {
-          "fr": "Build le plus simple à jouer: le totem devient le point central du gameplay",
+          "fr": "Build le plus simple à jouer : le totem devient le point central du gameplay.",
           "en": "Easiest build: the totem becomes the central point of your gameplay."
         },
         "buildCodeTitle": {
@@ -1627,7 +1627,7 @@ const HEROES = [
           "en": "May 6, 2026"
         },
         "summary": {
-          "fr": "Build plus aggressif: demande une connaissance de jeu impéccable",
+          "fr": "Build plus agressif : demande une connaissance de jeu impeccable.",
           "en": "More aggressive build: requires flawless game knowledge."
         },
         "buildCodeTitle": {
@@ -2010,7 +2010,7 @@ const HEROES = [
       "en": "A Healer who can teleport to allies, excelling on large battlegrounds."
     },
     "gameplay": {
-      "fr": "Luisaile est une soigneuse avec un global et beaucoup de sorts utilitaires",
+      "fr": "Luisaile est une soigneuse avec un global et beaucoup de sorts utilitaires.",
       "en": "Brightwing is a global healer armed with fantastic utility spells."
     },
     "spells": [
@@ -2116,7 +2116,7 @@ const HEROES = [
         "en": "Keep an eye on the minimap: Phase Shift teleports you to any ally, wherever they are."
       },
       {
-        "fr": "Essaye d'utiliser Poudre de perlimpinpin sur allié quand il va se faire burst.",
+        "fr": "Essaye d'utiliser Poudre de perlimpinpin sur un allié quand il va se faire burst.",
         "en": "Try to use Pixie Dust on an ally when they're about to get bursted."
       }
     ],
@@ -2692,7 +2692,7 @@ const HEROES = [
           "en": "September 2, 2026"
         },
         "summary": {
-          "fr": "Ça fait ding ding et des dégats.",
+          "fr": "Ça fait ding ding et des dégâts.",
           "en": "It goes ding-ding and deals damage."
         },
         "buildCodeTitle": {
@@ -3858,8 +3858,8 @@ const HEROES = [
           "en": "Sleep Build"
         },
         "summary": {
-          "fr": "Build apportant un peu de suivi même si la cible endormie est réveillé ",
-          "en": "A build that provides some followup even if the sleeping target is awakened"
+          "fr": "Build apportant un peu de suivi même si la cible endormie est réveillée.",
+          "en": "A build that provides some followup even if the sleeping target is awakened."
         },
         "buildCodeTitle": {
           "fr": "CLIQUER POUR COPIER LE BUILD",
@@ -4406,7 +4406,7 @@ const HEROES = [
           "en": "May 6, 2026"
         },
         "summary": {
-          "fr": "Ça fait ding ding et des dégats.",
+          "fr": "Ça fait ding ding et des dégâts.",
           "en": "Ideal if you have a very strong hyper-carry."
         },
         "buildCodeTitle": {
@@ -4884,7 +4884,7 @@ const HEROES = [
         "en": "Keep a Radiant Dash charge to escape."
       },
       {
-        "fr": "Les Sept frappes inflige plus de dégâts sur une seule cible que réparti sur plusieurs.",
+        "fr": "Les Sept frappes infligent plus de dégâts sur une seule cible que réparties sur plusieurs.",
         "en": "Seven-Sided Strike deals more damage on a single target than spread across several."
       }
     ],
@@ -5283,7 +5283,7 @@ const HEROES = [
         },
         "icon": "assets/heroes/base_spells/kharazim/images/spells/storm_ui_icon_monk_sevensidedstrike.png",
         "description": {
-          "fr": "Les Sept frappes touche plusieurs cibles supplémentaires.",
+          "fr": "Les Sept frappes touchent plusieurs cibles supplémentaires.",
           "en": "Seven-Sided Strike hits several additional targets."
         },
         "demoYoutubeId": null
@@ -5455,8 +5455,8 @@ const HEROES = [
           "en": "Recommended build"
         },
         "summary": {
-          "fr": "Build qui passe partout, peu importe le mode de jeu.\n",
-          "en": "A build that works in any situation, no matter the game mode.\n"
+          "fr": "Build qui passe partout, peu importe le mode de jeu.",
+          "en": "A build that works in any situation, no matter the game mode."
         },
         "buildCodeTitle": {
           "fr": "CLIQUER POUR COPIER LE BUILD",
@@ -9420,8 +9420,8 @@ const HEROES = [
       "en": "A sustained Healer who gives his team mobility and peels enemies off allies."
     },
     "gameplay": {
-      "fr": "Lúcio peut soigner sur la durée ainsi qu'apporter de la vitesse de déplacement à son équipe. Il possède une énorme mobilité. ",
-      "en": "Lúcio can provide sustained healing and grant his team movement speed. He has tremendous mobility. "
+      "fr": "Lúcio peut soigner sur la durée ainsi qu'apporter de la vitesse de déplacement à son équipe. Il possède une énorme mobilité.",
+      "en": "Lúcio can provide sustained healing and grant his team movement speed. He has tremendous mobility."
     },
     "spells": [
       {
@@ -9445,7 +9445,7 @@ const HEROES = [
         },
         "icon": "assets/heroes/base_spells/lucio/images/spells/storm_ui_icon_lucio_soundwave.png",
         "description": {
-          "fr": "Repousse les ennemis et leur inflige des dégats.",
+          "fr": "Repousse les ennemis et leur inflige des dégâts.",
           "en": "Pushes enemies back and deals damage to them."
         },
         "demoYoutubeId": ""
@@ -10661,7 +10661,7 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Le sadisme que tes talents t'accumulent disparaît à ta mort : sors d'un fight perdu, tes cumuls valent plus cher qu'un kill.",
+        "fr": "Le sadisme que tes talents accumulent disparaît à ta mort : sors d'un fight perdu, tes cumuls valent plus cher qu'un kill.",
         "en": "The Sadism your Talents build up vanishes when you die: back out of a lost fight, your stacks are worth more than a kill."
       },
       {
@@ -11645,7 +11645,7 @@ const HEROES = [
     "role": "Bruiser",
     "portrait": "assets/heroes/portraits/storm_ui_glues_draft_portrait_artanis.png",
     "headline": {
-      "fr": "Un puissant guerrier offensif qui  fait des ravages si l'équipe adverse est incapable de le neutraliser.",
+      "fr": "Un puissant guerrier offensif qui fait des ravages si l'équipe adverse est incapable de le neutraliser.",
       "en": "A tough Bruiser that deals high damage if the enemy team is unable to shut him down."
     },
     "gameplay": {
@@ -18093,7 +18093,7 @@ const HEROES = [
       "en": "A Tank who supplies his team with a good bit of utility."
     },
     "gameplay": {
-      "fr": "E.T.C. glisse dans la mêlée pour étourdir plusieurs cibles, peut aussi protéger ses alliés en repoussant les ennemis.",
+      "fr": "E.T.C. glisse dans la mêlée pour étourdir plusieurs cibles, et peut aussi protéger ses alliés en repoussant les ennemis.",
       "en": "E.T.C. dives into the fray to stun multiple targets and can also protect allies by pushing enemies back."
     },
     "spells": [
@@ -21151,7 +21151,7 @@ const HEROES = [
     "role": "AssassinDistance",
     "portrait": "assets/heroes/portraits/storm_ui_glues_draft_portrait_genji.png",
     "headline": {
-      "fr": "Un assassin mobile et opportuniste capable de causer des ravages dans lignes arrière fragiles.",
+      "fr": "Un assassin mobile et opportuniste capable de causer des ravages dans les lignes arrière fragiles.",
       "en": "An opportunistic, mobile Assassin who can tear apart a weak backline."
     },
     "gameplay": {
@@ -23333,8 +23333,8 @@ const HEROES = [
     "role": "Bruiser",
     "portrait": "assets/heroes/portraits/storm_ui_glues_draft_portrait_hogger.png",
     "headline": {
-      "fr": "Un guerrier offensif capable d'infliger d'importants dégâts de zone et de créer des obstacles. ",
-      "en": "A chaotic Bruiser that deals heavy area damage and can create terrain. "
+      "fr": "Un guerrier offensif capable d'infliger d'importants dégâts de zone et de créer des obstacles.",
+      "en": "A chaotic Bruiser that deals heavy area damage and can create terrain."
     },
     "gameplay": {
       "fr": "Lardeur génère de la rage en frappant, se soigne en ramassant son butin et projette les ennemis contre le décor pour les étourdir.",
@@ -30242,7 +30242,7 @@ const HEROES = [
         "en": "Night Rush can both punish enemies and protect your allies."
       },
       {
-        "fr": "Sers-toi de Ailes de la nuit pour toucher un maximum d'ennemis avec Griffes gangrenées.",
+        "fr": "Sers-toi d'Ailes de la nuit pour toucher un maximum d'ennemis avec Griffes gangrenées.",
         "en": "Use Night Rush to reach as many people as possible with Fel Claws."
       },
       {
@@ -35137,7 +35137,7 @@ const HEROES = [
     "role": "AssassinDistance",
     "portrait": "assets/heroes/portraits/storm_ui_glues_draft_portrait_probius.png",
     "headline": {
-      "fr": "Un invocateur capable d'infliger de lourds dégâts mais doit rester à proximité de pylônes pour être efficace.",
+      "fr": "Un invocateur capable d'infliger de lourds dégâts, mais qui doit rester à proximité de pylônes pour être efficace.",
       "en": "A high damage Summoner that must stay near Pylons to be effective."
     },
     "gameplay": {
@@ -35239,7 +35239,7 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Planque Transfert de pylône dans un buisson ou derrière un mur : c'est ta seule source de mana, et sans eux tu ne fais plus rien.",
+        "fr": "Planque Transfert de pylône dans un buisson ou derrière un mur : c'est ta seule source de mana, et sans elle tu ne fais plus rien.",
         "en": "Tuck Warp In Pylon into a bush or behind terrain: it's your only Mana source, and without them you do nothing."
       },
       {
@@ -36846,7 +36846,7 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Balle perforante peut t'aider pour te protéger.",
+        "fr": "Balle perforante peut t'aider à te protéger.",
         "en": "Penetrating Round can help you keep yourself safe."
       },
       {
@@ -36854,7 +36854,7 @@ const HEROES = [
         "en": "Cast Inspire right after a Basic Attack: it resets your attack, so you land one more."
       },
       {
-        "fr": "Poussée d'adrénaline se recharge plus vite à chaque attaque de base, doublé contre les héros.",
+        "fr": "Poussée d'adrénaline se recharge plus vite à chaque attaque de base, et deux fois plus contre les héros.",
         "en": "Adrenaline Rush recharges faster with every Basic Attack, doubled against Heroes."
       }
     ],
@@ -38346,7 +38346,7 @@ const HEROES = [
           "en": "Recommended build"
         },
         "summary": {
-          "fr": "Build qui passe partout, peu importe le mode de jeu.\n",
+          "fr": "Build qui passe partout, peu importe le mode de jeu.",
           "en": "A build that works in any situation, no matter the game mode."
         },
         "buildCodeTitle": {
@@ -39204,7 +39204,7 @@ const HEROES = [
       "en": "A Tank who wants to isolate distant enemies away from their team."
     },
     "gameplay": {
-      "fr": "Balafré peut attraper une cible avec Crochet, puis à la garder au contact avec Choc.",
+      "fr": "Balafré peut attraper une cible avec Crochet, puis la garder au contact avec Choc.",
       "en": "Stitches can grab a target with Hook, then keep it in contact with Slam."
     },
     "spells": [
@@ -39306,7 +39306,7 @@ const HEROES = [
         "en": "As long as enemies can't see you, they're afraid of getting caught by Hook."
       },
       {
-        "fr": "Main secourable peut sauver un allié et le rend Insensible pendant la trajectoire.",
+        "fr": "Main secourable peut sauver un allié et le rend insensible pendant la trajectoire.",
         "en": "Helping Hand can save an ally and make them Unstoppable while in flight."
       },
       {
@@ -42364,7 +42364,7 @@ const HEROES = [
         "en": "Run and Gun is as good for escaping as for repositioning."
       },
       {
-        "fr": "Tes attaques de base font plus de dégâts que ton Exécution sans talent, utilise-le pour poursuivre un ennemi.",
+        "fr": "Tes attaques de base font plus de dégâts que ton Exécution sans talent, utilise-la pour poursuivre un ennemi.",
         "en": "Your basic attacks deal more damage than your Overkill without a talent, so use it to chase an enemy."
       }
     ],
@@ -45953,7 +45953,7 @@ const HEROES = [
       "en": "A Summoner who provides lots of vision of the battleground."
     },
     "gameplay": {
-      "fr": "Zagara couvre la carte de mucus pour la vision, invoque des zergs pour sièger en continu ",
+      "fr": "Zagara couvre la carte de mucus pour la vision et invoque des zergs pour assiéger en continu.",
       "en": "Zagara covers the map in creep for vision, summons zerg to push constantly."
     },
     "spells": [
@@ -46060,7 +46060,7 @@ const HEROES = [
         },
         "summary": {
           "fr": "Build qui passe partout, peu importe le mode de jeu.",
-          "en": "A build that works in any situation, no matter the game mode.\n"
+          "en": "A build that works in any situation, no matter the game mode."
         },
         "buildCodeTitle": {
           "fr": "CLIQUER POUR COPIER LE BUILD",
