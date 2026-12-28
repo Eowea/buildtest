@@ -222,14 +222,17 @@ body:has(.est-accueil) .retour { display: none; }
 /* ── Build ── */
 #buildSection { position: relative; }
 .build-tabs-rangee { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
-.build-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-.build-tab-wrapper { display: flex; align-items: center; background: var(--fond); border-radius: 6px; }
-.build-tab-wrapper:has(.active) { background: var(--trait); }
-.build-tab { padding: 9px 16px; font-weight: 700; color: var(--doux); border-radius: 6px; }
-.build-tab:hover { color: var(--texte); }
-.build-tab.active { color: var(--or-clair); }
+.build-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+/* Comme les boutons du jeu : contour lumineux, et le build ouvert s'allume. */
+.build-tab-wrapper { display: flex; align-items: center; background: #0d0a2b; border: 2px solid #5a4fc4; border-radius: 6px; transition: background .15s, border-color .15s, box-shadow .15s; }
+.build-tab-wrapper:hover { border-color: #a99dff; background: #241a63; }
+.build-tab-wrapper:has(.active) { background: linear-gradient(#8a5cff, #5a2fd6); border-color: #cfc4ff; box-shadow: 0 0 18px rgba(138, 92, 255, .75), inset 0 0 12px rgba(255, 255, 255, .18); }
+.build-tab { padding: 10px 22px; font-size: 18px; font-weight: 700; color: #d5cfff; border-radius: 4px; }
+.build-tab:hover { color: #fff; }
+.build-tab.active { color: #fff; text-shadow: 0 1px 3px rgba(20, 5, 70, .7); }
 .build-tab:disabled { cursor: default; }
 .build-tab-wrapper .new-badge { padding-right: 14px; }
+.build-tab-wrapper:has(.active) .new-badge { color: #d3ffe2; }
 .mon-build-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
 .build-resume { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 28px; margin: 14px 0 18px; }
 .build-summary { flex: 1 1 420px; }
