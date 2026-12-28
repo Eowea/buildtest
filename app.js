@@ -60,6 +60,9 @@
       copyHint: { fr: "Clique pour copier", en: "Click to copy" },
       optionalTalents: { fr: "Options", en: "Options" },
       newBadge: { fr: "Nouveau", en: "New" },
+      newHero: { fr: "Nouveau héros", en: "New hero" },
+      newBuild: { fr: "Nouveau build : {n}", en: "New build: {n}" },
+      newBuilds: { fr: "Nouveaux builds : {n}", en: "New builds: {n}" },
       siteUpdateLabel: { fr: "Mise à jour", en: "Update" },
       updatedBadge: { fr: "Mis à jour", en: "Updated" },
       heroRotationTitle: { fr: "Rotation gratuite", en: "Free Rotation" },
@@ -108,11 +111,16 @@
       sortRecentHint: { fr: "Les builds mis à jour récemment d'abord", en: "Recently updated builds first" },
       showAllHeroes: { fr: "Tout afficher", en: "Show all" },
       randomHero: { fr: "Héros au hasard", en: "Random hero" },
+      pageTitle: { fr: "{n} : builds et talents HotS - Eowea", en: "{n}: HotS builds and talents - Eowea" },
       seeBuild: { fr: "Voir le build", en: "See the build" },
       gpuOffTitle: { fr: "Accélération matérielle non utilisée", en: "Hardware acceleration is not in use" },
       gpuOffLight: { fr: "Les héros s'affichent en qualité réduite.", en: "Heroes are shown in low quality." },
       gpuOffNone: { fr: "Les héros s'affichent en image, sans 3D.", en: "Heroes are shown as pictures, without 3D." },
       gpuOffHelp: { fr: "Elle s'active dans les paramètres du navigateur.", en: "You can turn it on in the browser settings." },
+      disable3d: { fr: "Désactiver la 3D", en: "Turn 3D off" },
+      enable3d: { fr: "Activer la 3D", en: "Turn 3D on" },
+      disable3dHint: { fr: "Remplace les héros et le décor animés par des images, plus légères pour l'ordinateur", en: "Replaces the animated heroes and background with pictures, lighter for your computer" },
+      enable3dHint: { fr: "Affiche les héros et le décor en 3D animée", en: "Shows the heroes and the background in animated 3D" },
       closeMessage: { fr: "Fermer le message", en: "Close the message" },
       difficulty: { fr: "Difficulté", en: "Difficulty" },
       difficulty1: { fr: "basse", en: "Easy" },
@@ -126,8 +134,19 @@
        MOTEUR DE L'APPLICATION
        ========================================================================= */
 
+// La racine du site (« /builds/ »), où que l'on soit : chaque héros a son adresse, <racine>/<id>/,
+// et sa page (.github/scripts/pages.mjs). La <base> est figée en absolu : elle porte tous les
+// chemins relatifs du site, qui ne doivent pas suivre l'adresse quand on la réécrit.
+const RACINE = (() => {
+  const b = document.querySelector('base');
+  if (b) b.href = b.href;
+  return new URL('.', document.baseURI).pathname;
+})();
+
 //Détection automatique de la langue
 const getInitialLang = () => {
+      // Les robots des moteurs de recherche se disent anglais : ils liraient le site en anglais sous un titre français.
+      if (/bot\b|crawler|spider/i.test(navigator.userAgent)) return 'fr';
       const saved = localStorage.getItem('eowea_lang');
       if (saved) return saved;
       const browserLang = navigator.language || navigator.userLanguage;
@@ -200,6 +219,13 @@ function markBuildSeen(heroId, build) {
         seen.push(key);
         localStorage.setItem('seenBuilds', JSON.stringify(seen));
     }
+}
+
+// Ce qu'annonce la pastille verte d'un portrait, en toutes lettres ; vide s'il n'y a rien de neuf.
+function nouveauteDe(hero) {
+    const neufs = indicesBuildsVisibles(hero).map(i => hero.builds[i]).filter(b => b.isNew);
+    if (neufs.length && !hasSeenBuildUpdate(hero)) return t(neufs.length > 1 ? 'newBuilds' : 'newBuild', { n: neufs.map(b => loc(b.label)).join(', ') });
+    return hero.isNew && !hasSeenHeroEntity(hero.id) ? t('newHero') : '';
 }
 
 // Marque tout comme "vu" d'un coup
@@ -374,13 +400,13 @@ function markEverythingAsSeen(hero) {
     // Pied de page : une phrase et un lien vers la page de contact. Il arrive masqué
     // depuis le HTML pour qu'une bande de panneau vide ne clignote pas au chargement,
     // et on ne l'affiche qu'une fois rempli.
-    // Le lien emporte le fragment courant : la page de contact s'en sert pour offrir
+    // Le lien emporte le héros ouvert et le fragment courant : la page de contact s'en sert pour offrir
     // un retour sur le héros qu'on était en train de lire. D'où l'appel en toute fin
     // de renderAll(), après updateHash() — avant, le fragment serait encore le précédent.
     function renderFooter() {
       const pied = $('siteFooter');
       if (!pied) return;
-      const retour = (location.hash || '').replace(/^#/, '');
+      const retour = (state.heroId ? looseHashEncode(state.heroId) + '/' : '') + (location.hash || '').replace(/^#/, '');
       const cible = 'contact.html' + (retour ? '?retour=' + encodeURIComponent(retour) : '');
       pied.innerHTML = `<span class="footer-note">${escapeHtml(t('footerNote'))}</span>`
         + `<a class="footer-link" href="${escapeHtml(cible)}">`
@@ -559,9 +585,9 @@ function markEverythingAsSeen(hero) {
         const fin = badgeHtml || (state.role === 'all' ? `<span class="hero-role" title="${esc(locRole(h.role))}">${iconeRole(h.role)}</span>`
           : (bCount > 1 ? `<span class="hero-role">${bCount} builds</span>` : ''));
         const ban = banniereDe(h);
-        return `<button class="hero-link${ban.classe.includes('art-portrait')?' sans-art':''}${h.id===state.heroId?' active':''}" style="--teinte:${ban.teinte};--art:url(${esc(ban.src)})" type="button" data-hero-id="${h.id}"${h.id===state.heroId?' aria-current="true"':''}>`
+        return `<a class="hero-link${ban.classe.includes('art-portrait')?' sans-art':''}${h.id===state.heroId?' active':''}" style="--teinte:${ban.teinte};--art:url(${esc(ban.src)})" href="${esc(h.id)}/" data-hero-id="${h.id}"${h.id===state.heroId?' aria-current="true"':''}>`
             + `<span class="portrait" data-fallback="${esc(initials(loc(h.name)))}"><img src="${h.portrait}" alt="" loading="lazy" onerror="this.parentNode.classList.add('fallback');this.remove();" /></span>`
-            + `<span class="hero-name">${esc(loc(h.name))}</span>${fin}</button>`;
+            + `<span class="hero-name">${esc(loc(h.name))}</span>${fin}</a>`;
     }).join('');
 }
 
@@ -1060,8 +1086,7 @@ function texteVersOptions(hero, texte) {
 
 function lienDuBuild(hero, code, opts) {
   const suffixe = optionsVersTexte(hero, opts || {});
-  return location.origin + location.pathname + '#' + looseHashEncode(hero.id)
-    + '/' + looseHashEncode(code) + (suffixe ? '/' + suffixe : '') + '/';
+  return location.origin + RACINE + looseHashEncode(hero.id) + '/#' + looseHashEncode(code) + (suffixe ? '/' + suffixe : '') + '/';
 }
 
 /* Les choix du visiteur remis dans la forme que renderTalentBoard attend : un talent
@@ -1509,8 +1534,8 @@ function currentRotationWindow(today = new Date()) {
    Les portraits forment deux ailes de six colonnes autour du héros montré au
    centre. Cliquer un portrait montre le héros, le bouton du bas ouvre sa fiche.
    Le survol ouvre la fiche courte du héros (presentations.js), comme dans le jeu ; un
-   modèle 3D pèse environ 1 Mo, on ne le charge qu'au clic. Les filtres et la recherche de l'en-tête éteignent les autres
-   portraits sans déplacer personne ; le tri, lui, change l'ordre.
+   modèle 3D pèse environ 1 Mo, on ne le charge qu'au clic. Les filtres et la recherche
+   de l'en-tête font remonter les héros retenus en haut ; les autres, éteints, suivent.
 
    Images tirées du jeu : assets/heroes/ronds/<id>.webp, et les modèles 3D de
    modele3d.js. Un héros qui n'en a pas encore montre son portrait habituel.
@@ -1523,7 +1548,14 @@ const dernierBuild = h => (h.builds || []).map(b => ({ b, r: rangDate((b.updated
 
 let herosMontre = null;
 
-// Tous les héros dans l'ordre du tri, filtrés ou non : les filtres ne déplacent personne.
+// Héros dont l'art est une scène entière aux bords fondus (1900 × 1000), et non un héros sans décor (1200 × 1000).
+const ARTS_SCENE = new Set(['anduin', 'deathwing', 'hogger', 'imperius', 'malganis', 'mei', 'mephisto', 'orphea', 'qhira', 'whitemane', 'xalatath']);
+
+// « Désactiver la 3D » : ni modèle ni décor, le portrait du héros à la place. Le choix est gardé d'une visite à l'autre.
+let sans3D = false;
+try { sans3D = localStorage.getItem('eowea_sans3D') === '1'; } catch (e) { /* navigation privée */ }
+
+// Tous les héros dans l'ordre du tri, filtrés ou non.
 function herosTries() {
   const liste = visibleHeroes().slice().sort((a, b) => loc(a.name).localeCompare(loc(b.name), state.lang, { sensitivity: 'base' }));
   if (state.tri !== 'recent') return liste;
@@ -1537,6 +1569,12 @@ function herosAllumes() {
   return herosTries().filter(h => ok.has(h.id) && (!state.univers || universDe(h) === state.univers) && (!gratuits || gratuits.includes(h.id)));
 }
 
+// L'ordre de la grille : les héros allumés d'abord, puis les autres, chaque groupe dans l'ordre du tri.
+function ordreSelection(allumes = herosAllumes()) {
+  const ids = new Set(allumes.map(h => h.id));
+  return allumes.concat(herosTries().filter(h => !ids.has(h.id)));
+}
+
 // La place d'une case, en largeurs de portrait depuis le centre : six à gauche, six à
 // droite, chaque rangée décalée d'un demi-portrait pour dessiner les deux ailes.
 function placeCase(i) {
@@ -1545,13 +1583,13 @@ function placeCase(i) {
 }
 
 function renderSelection() {
-  const rotation = rotationDuJour(), gratuits = rotation?.heroIds || [], heros = herosTries();
+  const rotation = rotationDuJour(), gratuits = rotation?.heroIds || [], heros = ordreSelection();
   const total = Math.max(96, Math.ceil((heros.length + 1) / 12) * 12);
   const jour = new Intl.DateTimeFormat(state.lang === 'en' ? 'en-US' : 'fr-FR', { day: 'numeric', month: 'short' });
   const puce = (attribut, nom, contenu, classe = '') => `<button class="sel-puce${classe}" type="button" ${attribut} title="${esc(nom)}" aria-label="${esc(nom)}">${contenu}</button>`;
   const cases = heros.map((h, i) => {
     const nom = loc(h.name), nb = indicesBuildsVisibles(h).length, gratuit = gratuits.includes(h.id);
-    const nouveau = ((h.builds || []).some(b => b.isNew) && !hasSeenBuildUpdate(h)) ? t('updatedBadge') : (h.isNew && !hasSeenHeroEntity(h.id)) ? t('newBadge') : '';
+    const nouveau = nouveauteDe(h);
     const aide = [nom, locRole(h.role), nb > 1 ? `${nb} builds` : '', gratuit ? t('heroRotationTitle') : '', nouveau].filter(Boolean).join(', ');
     return `<button class="sel-heros" type="button" style="${placeCase(i + 1)}" data-sel="${esc(h.id)}" aria-describedby="selPanneau" aria-label="${esc(aide)}">`
       + `<img src="assets/heroes/ronds/${esc(h.id)}.webp" alt="" onerror="this.onerror=null;this.src='${esc(h.portrait)}'" />`
@@ -1565,15 +1603,23 @@ function renderSelection() {
     + `<div class="sel-outils sel-outils-d"><div><span class="sel-legende">${t('sortBy')}</span><div class="sel-puces">${puce('data-sel-tri="nom"', t('sortNameHint'), t('sortName'), ' sel-mot')}${puce('data-sel-tri="recent"', t('sortRecentHint'), t('sortRecent'), ' sel-mot')}</div></div>`
       + (rotation ? `<div><span class="sel-legende">${t('heroRotationTitle')}</span><div class="sel-puces"><button class="sel-puce sel-mot" type="button" data-sel-gratuits><i class="sel-gratuit"></i>${esc(jour.formatRange(rotation.start, rotation.end))}</button></div></div>` : '')
       + `<div class="sel-bilan"><span id="selCompte" aria-live="polite"></span><button type="button" id="selTout">${t('showAllHeroes')}</button></div></div>`
-    + `<div class="sel-socle" aria-hidden="true"></div><img class="sel-modele" id="selModele" alt="" />`
+    + `<div class="sel-socle" aria-hidden="true"></div><div class="sel-art" aria-hidden="true"><img class="sel-modele" id="selModele" alt="" /></div>`
     + `<div class="sel-titre"><h2 id="selNom"></h2><p id="selRole"></p><p id="selInfo"></p></div>`
     + `<div class="sel-cases"><button class="sel-heros sel-hasard" type="button" style="${placeCase(0)}" id="selHasard" title="${esc(t('randomHero'))}" aria-label="${esc(t('randomHero'))}">?</button>${cases}${vides}</div>`
-    + `<button class="sel-pret" type="button" id="selPret"></button><div class="sel-panneau" id="selPanneau" role="tooltip" hidden></div>${renderAlerteGpu()}</div></section>`;
+    + `<button class="sel-pret" type="button" id="selPret"></button><div class="sel-panneau" id="selPanneau" role="tooltip" hidden></div><div class="sel-coin">${renderBouton3D()}${renderAlerteGpu()}</div></div></section>`;
+}
+
+// Sans WebGL, il n'y a pas de 3D à couper : pas de bouton.
+function renderBouton3D() {
+  if (typeof Scene3D === 'undefined' || (!sans3D && moteur3D() === 'rien')) return '';
+  const quoi = sans3D ? 'enable3d' : 'disable3d';
+  return `<button class="sel-puce sel-mot" type="button" id="sel3D" title="${esc(t(quoi + 'Hint'))}">${t(quoi)}</button>`;
 }
 
 // Prévient que la 3D est allégée (ou absente) faute d'accélération matérielle ; voir moteur3D (modele3d.js).
 // Fermé, le message ne revient que si l'accélération a été rétablie puis coupée de nouveau.
 function renderAlerteGpu() {
+  if (sans3D) return '';
   const m = typeof moteur3D === 'undefined' ? 'carte' : moteur3D();
   try {
     if (m === 'carte') localStorage.removeItem('eowea_alerteGpu');
@@ -1589,31 +1635,57 @@ function renderAlerteGpu() {
 function montrerHeros(h) {
   if (!h || !$('selection')) return;
   herosMontre = h.id;
-  if (typeof Fond3D !== 'undefined') Fond3D.poser($('selection'));
+  if (!sans3D && typeof Fond3D !== 'undefined') Fond3D.poser($('selection'));
   document.querySelectorAll('.sel-heros').forEach(b => b.classList.toggle('est-montre', b.dataset.sel === h.id));
   const nb = indicesBuildsVisibles(h).length, date = dernierBuild(h)?.b.updatedAt;
   $('selNom').textContent = loc(h.name);
   $('selRole').textContent = locRole(h.role);
   $('selInfo').textContent = date && loc(date) ? `${t('updatedOn')} ${loc(date)}` : '';
   $('selPret').textContent = !nb ? t('buildSoon') : nb > 1 ? t('seeBuilds', { n: nb }) : t('seeBuild');
-  // Le portrait ne sert que sans modèle, ou si la 3D ne se charge pas.
+  // L'art du héros (assets/heroes/arts/<id>.webp) ne sert que sans modèle, ou si la 3D ne se charge pas ; sans art, son portrait.
   const scene = document.querySelector('.sel-scene'), image = $('selModele');
-  const portrait = () => { image.src = h.portrait; };
-  if (typeof Scene3D === 'undefined' || !(h.id in MODELES_3D)) { if (typeof Scene3D !== 'undefined') Scene3D.montrer(h.id, scene); scene.classList.remove('est-charge'); return portrait(); }
+  const art = () => {
+    const src = `assets/heroes/arts/${h.id}.webp`, essai = new Image();
+    const poser = (s, cadre) => {
+      if (herosMontre !== h.id || !image.isConnected) return;
+      image.parentNode.className = `sel-art${cadre ? ' est-portrait' : ARTS_SCENE.has(h.id) ? ' est-scene' : ''}`;
+      image.src = s;
+    };
+    essai.onload = () => poser(src, false);
+    essai.onerror = () => poser(h.portrait, true);
+    essai.src = src;
+  };
+  if (sans3D) return art();
+  if (typeof Scene3D === 'undefined' || !(h.id in MODELES_3D)) { if (typeof Scene3D !== 'undefined') Scene3D.montrer(h.id, scene); scene.classList.remove('est-charge'); return art(); }
   // Le socle bat le temps du chargement ; le héros d'avant s'efface.
   const attente = setTimeout(() => { if (herosMontre === h.id) scene.classList.add('est-charge'); }, 150);
   Scene3D.montrer(h.id, scene).then(ok => {
     clearTimeout(attente);
     if (herosMontre !== h.id) return;
     scene.classList.remove('est-charge');
-    if (ok) image.removeAttribute('src'); else portrait();
+    if (ok) image.removeAttribute('src'); else art();
   });
+}
+
+// Range les portraits dans l'ordre donné, en les faisant glisser jusqu'à leur nouvelle place.
+// Ils changent aussi d'ordre dans la page, pour que la touche Tab suive ce qu'on voit.
+function rangerPortraits(heros) {
+  const cases = [...document.querySelectorAll('.sel-heros[data-sel]')], parId = new Map(cases.map(b => [b.dataset.sel, b]));
+  const ordre = heros.map(h => parId.get(h.id)).filter(Boolean);
+  if (ordre.every((b, i) => b === cases[i])) return;
+  const avant = new Map(cases.map(b => [b, [b.offsetLeft, b.offsetTop]]));
+  ordre.forEach((b, i) => { b.style.cssText = placeCase(i + 1); });
+  $('selHasard').after(...ordre);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const trajets = ordre.map(b => [b, avant.get(b)[0] - b.offsetLeft, avant.get(b)[1] - b.offsetTop]);
+  trajets.forEach(([b, x, y]) => { if (x || y) b.animate({ translate: [`${x}px ${y}px`, '0 0'] }, { duration: 260, easing: 'ease-out' }); });
 }
 
 // Remet les portraits et les boutons en accord avec les filtres, sans redessiner la grille.
 function majSelection() {
   if (!$('selection')) return;
   const allumes = herosAllumes(), ids = new Set(allumes.map(h => h.id));
+  rangerPortraits(ordreSelection(allumes));
   const filtre = !!(state.search.trim() || state.role !== 'all' || state.univers || state.gratuits || state.auteur);
   document.querySelectorAll('.sel-heros[data-sel]').forEach(b => b.classList.toggle('est-eteint', !ids.has(b.dataset.sel)));
   const presse = (sel, actif) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', String(actif(b.dataset))));
@@ -1637,11 +1709,13 @@ function montrerPanneau(bouton) {
   p.hidden = !h;
   if (!h) return;
   const [difficulte, fr, en] = (typeof PRESENTATIONS !== 'undefined' && PRESENTATIONS[h.id]) || [];
+  const nouveau = nouveauteDe(h);
   const nb = indicesBuildsVisibles(h).length, maj = dernierBuild(h)?.b.updatedAt, univers = ORDRE_UNIVERS.indexOf(universDe(h));
   const sous = [locRole(h.role), difficulte ? `${t('difficulty')}${state.lang === 'en' ? ':' : '\u00a0:'} ${t('difficulty' + difficulte)}` : ''].filter(Boolean).join(' | ');
   p.innerHTML = `<header>${univers < 0 ? '' : `<span class="icone-univers" style="--i:${univers}"></span>`}<div><strong>${esc(loc(h.name))}</strong><span>${esc(sous)}</span></div></header>`
     + (fr ? `<p>${esc(state.lang === 'en' ? en : fr)}</p>` : '')
     + (rotationDuJour()?.heroIds.includes(h.id) ? `<p class="sel-libre"><i class="sel-gratuit"></i>${t('heroRotationTitle')}</p>` : '')
+    + (nouveau ? `<p class="sel-neuf"><i class="sel-nouveau"></i>${esc(nouveau)}</p>` : '')
     + `<p class="sel-suivi">${nb ? `${nb} build${nb > 1 ? 's' : ''}` : t('buildSoon')}${nb && maj && loc(maj) ? `<br>${t('updatedOn')} ${esc(loc(maj))}` : ''}</p>`;
   // Il reste dans l'écran de sélection, et dans la partie visible de la page.
   const s = p.parentNode.getBoundingClientRect(), b = bouton.getBoundingClientRect(), ecart = 10;
@@ -1662,11 +1736,30 @@ els.detailView.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   const d = b.dataset;
-  if (d.sel) { if (d.sel !== herosMontre) montrerHeros(HEROES.find(h => h.id === d.sel)); return; }
+  if (d.sel) {
+    const h = HEROES.find(x => x.id === d.sel);
+    // Choisi, même s'il était déjà au centre : sa pastille a joué son rôle.
+    const nouveau = nouveauteDe(h);
+    if (nouveau) {
+      markEverythingAsSeen(h);
+      b.querySelector('.sel-nouveau')?.remove();
+      b.setAttribute('aria-label', b.getAttribute('aria-label').replace(`, ${nouveau}`, ''));
+    }
+    if (d.sel !== herosMontre) montrerHeros(h);
+    return;
+  }
   if (b.id === 'selPret') return goToHero(herosMontre);
   if (b.id === 'selAlerteFermer') {
     try { localStorage.setItem('eowea_alerteGpu', '1'); } catch (e) { /* navigation privée */ }
     return $('selAlerte').remove();
+  }
+  if (b.id === 'sel3D') {
+    sans3D = !sans3D;
+    try { sans3D ? localStorage.setItem('eowea_sans3D', '1') : localStorage.removeItem('eowea_sans3D'); } catch (e) { /* navigation privée */ }
+    // Redessiné : les canevas quittent la page, la 3D s'arrête d'elle-même.
+    $('selection').outerHTML = renderSelection();
+    majSelection();
+    return $('sel3D')?.focus({ preventScroll: true });
   }
   if (b.id === 'selHasard') {
     const choix = herosAllumes();
@@ -1794,7 +1887,8 @@ function renderDetail() {
   bindFloatingTriggers();
   bindIssuesCarousel(els.detailView);
 }
-    function renderAll() { document.documentElement.lang = state.lang; updateStaticLang(); ensureSelection(); renderHeader(); renderFilters(); renderHeroList(); renderDetail(); updateHash(); montrerHerosActif(); }
+    // Ouvrir une fiche, par n'importe quel chemin (portrait, lien, recherche), retire la pastille du héros.
+    function renderAll() { document.documentElement.lang = state.lang; updateStaticLang(); ensureSelection(); const ouvert = currentHero(); if (ouvert) markEverythingAsSeen(ouvert); renderHeader(); renderFilters(); renderHeroList(); renderDetail(); updateHash(); montrerHerosActif(); document.title = ouvert ? t('pageTitle', { n: loc(ouvert.name) }) : 'Eowea - Builds HotS'; }
     // Encodage minimal : on n'échappe que ce qui casserait vraiment le fragment d'URL
     // (espace, %, & et #). Le "/" du format compact heroId/code reste tel quel :
     // encodeURIComponent triplerait inutilement la taille des caractères courants
@@ -1824,8 +1918,8 @@ function renderDetail() {
     function updateHash() {
       const h = currentHero();
       clampBuildIndex(h);
-      if (!h) { ecrireAdresse(location.pathname + (state.auteur ? '#' + morceauAuteur() : '')); renderFooter(); return; }
-      const heroPart = looseHashEncode(state.heroId);
+      if (!h) { ecrireAdresse(RACINE + (state.auteur ? '#' + morceauAuteur() : '')); renderFooter(); return; }
+      const page = RACINE + looseHashEncode(state.heroId) + '/';
       // En mode « Partager mon build », c'est le code du visiteur qui part dans l'adresse :
       // la barre d'adresse reste donc partageable telle quelle, à tout moment. Tant
       // qu'il manque un palier, on ne met que le héros — un code incomplet ne vaut rien.
@@ -1835,18 +1929,16 @@ function renderDetail() {
         // ne désignent rien de partageable.
         const suffixe = codePerso ? optionsVersTexte(h, state.custom.opts) : '';
         ecrireAdresse(codePerso
-          ? `#${heroPart}/${looseHashEncode(codePerso)}${suffixe ? '/' + suffixe : ''}/`
-          : `#${heroPart}/`);
+          ? `${page}#${looseHashEncode(codePerso)}${suffixe ? '/' + suffixe : ''}/`
+          : page);
         renderFooter();
         return;
       }
       const b = h.builds[state.buildIndex];
       // Le fragment se termine toujours par un « / », comme l’adresse du site.
-      if (b?.buildCode) {
-        ecrireAdresse(`#${heroPart}/${looseHashEncode(b.buildCode)}/${morceauAuteur()}`);
-      } else {
-        ecrireAdresse(`#${heroPart}/${morceauAuteur()}`);
-      }
+      // Le build affiché d'office n'y figure pas : l'adresse d'un héros reste courte.
+      const fragment = (b?.buildCode && state.buildIndex !== firstBuildIndex(h) ? looseHashEncode(b.buildCode) + '/' : '') + morceauAuteur();
+      ecrireAdresse(page + (fragment ? '#' + fragment : ''));
       // Le lien du pied de page emporte le fragment : il faut le réécrire chaque fois
       // que celui-ci change. Un simple changement d'onglet de build ne repasse pas par
       // renderAll(), mais il passe forcément ici — c'est le seul endroit qui écrit le
@@ -1859,7 +1951,11 @@ function renderDetail() {
       // l’onglet retomberait sur le premier. Les liens partagés avant, sans ce
       // « / », continuent de marcher : on n’en retire un que s’il y en a un.
       const raw = (location.hash || '').replace(/^#/, '').replace(/\/+$/, '');
-      if (!raw) return;
+      // Le héros vient de l'adresse de la page (« /builds/jaina/ »), ou du fragment pour les
+      // liens partagés avant que chaque héros ait la sienne (« /builds/#jaina/… »).
+      const deLaPage = location.pathname.startsWith(RACINE) ? location.pathname.slice(RACINE.length).split('/')[0] : '';
+      const existe = id => HEROES.some(h => h.id === id && h.enabled !== false);
+      if (!raw && !existe(deLaPage)) return;
       // Trois morceaux au plus : héros / code / optionnels. Le code [T…] ne contient
       // jamais de « / », la découpe est donc sûre. Les liens plus anciens n'ont que
       // les deux premiers morceaux, ou le seul héros : ils restent valables.
@@ -1867,9 +1963,10 @@ function renderDetail() {
       // Le morceau « @Pseudo » est retiré avant tout : il peut suivre le héros, le code,
       // ou rester seul (« #@Pseudo/ », la liste d'un auteur sans héros ouvert). Un pseudo
       // absent du site est ignoré.
-      const tous = raw.split('/');
+      const tous = raw.split('/').filter(Boolean);
       const brutAuteur = tous.find(m => m.startsWith('@'));
       const morceaux = tous.filter(m => !m.startsWith('@'));
+      if (existe(deLaPage) && !existe(decode(morceaux[0] || ''))) morceaux.unshift(deLaPage);
       if (brutAuteur) {
         const connu = listeAuteurs().find(a => memeAuteur(a.nom, decode(brutAuteur.slice(1))));
         state.auteur = connu ? connu.nom : null;
@@ -1878,7 +1975,7 @@ function renderDetail() {
       const heroId = decode(morceaux[0] || '');
       const code = morceaux[1] ? decode(morceaux[1]) : '';
       const optTexte = morceaux[2] || '';
-      if (heroId && HEROES.some(h => h.id === heroId && h.enabled !== false)) {
+      if (existe(heroId)) {
         const hero = HEROES.find(h => h.id === heroId);
         // Un auteur qui n'a rien fait sur ce héros ne le filtre pas : le héros s'affiche normalement.
         if (state.auteur && !heroAUnBuildDe(hero, state.auteur)) state.auteur = null;
@@ -2252,8 +2349,6 @@ function goToHero(heroId) {
     const heroObj = HEROES.find(h => h.id === heroId);
     if (!heroObj) return;
 
-    markEverythingAsSeen(heroObj); // On valide tout d'un coup au clic
-
     // Un filtre de rôle ou une recherche en cours écarterait aussitôt la sélection :
     // on les lève pour que le clic aboutisse toujours.
     if (state.role !== 'all' && heroObj.role !== state.role) state.role = 'all';
@@ -2275,7 +2370,8 @@ function goToHero(heroId) {
 
 els.heroList.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-hero-id]');
-    if (!btn) return;
+    if (!btn || e.ctrlKey || e.metaKey || e.shiftKey) return;   // un vrai lien : il s'ouvre aussi dans un nouvel onglet
+    e.preventDefault();
     goToHero(btn.dataset.heroId);
 });
 

@@ -1,0 +1,52 @@
+# Réécrit la page de chaque héros et sitemap.xml quand un build, un conseil ou la page
+# d'accueil change. Ne commite que si quelque chose a bougé. Voir .github/scripts/pages.mjs.
+name: Pages des héros
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - data.js
+      - bannieres.js
+      - index.html
+      - assets/partage/**
+      - .github/scripts/pages.mjs
+      - .github/workflows/pages.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Écrire les pages
+        run: node .github/scripts/pages.mjs
+
+      - name: Commiter les pages si elles ont changé
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Rien à commiter."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Pages des héros mises à jour"
+          # Le robot des vidéos peut pousser au même moment : on réessaie.
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

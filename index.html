@@ -2,6 +2,10 @@
 <html lang="fr">
     <head>
   <meta charset="UTF-8" />
+  <!-- Tous les chemins partent de la racine du site, même quand l'adresse devient celle d'un
+       héros (« jaina/ »). Avant toute autre balise qui charge un fichier. La page de chaque
+       héros est écrite à partir de celle-ci : .github/scripts/pages.mjs. -->
+  <base href="./" />
   <meta name="viewport" content="width=1280" />
   <title>Eowea - Builds HotS</title>
   <!-- Sans cette balise, Google compose lui-même l'extrait en recopiant le texte visible
@@ -19,10 +23,11 @@
   <meta property="og:title" content="Eowea - Builds HotS" />
   <meta property="og:description" content="Les builds Heroes of the Storm d'Eowea : pour chaque héros, les talents à prendre, le code à copier en jeu et des conseils pour bien le jouer." />
 
-  <!-- Carte « summary » et non « summary_large_image » : faute de bannière, la grande
-       carte s'afficherait avec un cadre vide. Ajouter une image de 1200×630 et une
-       balise og:image permettra de passer à summary_large_image. -->
-  <meta name="twitter:card" content="summary" />
+  <!-- L'image exige une adresse complète : PROPRE À CHAQUE DÉPÔT (buildtest ou builds). -->
+  <meta property="og:image" content="https://eowea.github.io/buildtest/assets/partage/accueil.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Eowea - Builds HotS" />
   <meta name="twitter:description" content="Les builds Heroes of the Storm d'Eowea : pour chaque héros, les talents à prendre, le code à copier en jeu et des conseils pour bien le jouer." />
   <link rel="icon" type="image/png" href="https://static.wikia.nocookie.net/allstars_gamepedia/images/e/e5/Emoji_Elements_Pack_Flower.png/">

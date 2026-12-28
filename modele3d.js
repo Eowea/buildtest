@@ -327,7 +327,7 @@ async function montrer(id, boite) {
     [...modeles.keys()].slice(0, -GARDES).forEach(rendre);
     const c = renderer.domElement;
     if (c.parentNode !== boite) {
-      boite.querySelector('.sel-modele').after(c);
+      boite.querySelector('.sel-art').after(c);
       if (oeil) oeil.disconnect();
       oeil = new IntersectionObserver(e => marche(e[e.length - 1].isIntersecting && !c.hidden)); oeil.observe(c);
     }

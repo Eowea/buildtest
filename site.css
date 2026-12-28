@@ -154,6 +154,11 @@ body:has(.est-accueil) .retour { display: none; }
 .banniere .art { position: absolute; right: 0; bottom: 0; height: 100%; width: auto; max-width: none; }
 .banniere .art-portrait { right: 48px; bottom: 20px; height: 168px; width: 152px; object-fit: cover; clip-path: var(--hexa); }
 .role-badge { font-size: 17px; font-weight: 700; color: hsl(var(--teinte) 90% 84%); }
+/* Page d'un héros avant app.js : la bannière est déjà la bonne, le texte ne sort que si le
+   chargement traîne (.github/scripts/pages.mjs). */
+.attente { margin-top: 20px; display: grid; gap: 12px; animation: attente 0s 4s both; }
+:root[lang=en] .est-statique { visibility: hidden; }
+@keyframes attente { from { visibility: hidden; } to { visibility: visible; } }
 .detail-title { font-size: 50px; line-height: 1.1; text-shadow: 0 2px 12px hsl(var(--teinte) 60% 8% / .7); }
 .detail-headline { max-width: min(480px, 48%); margin-top: 8px; line-height: 1.4; text-shadow: 0 1px 8px hsl(var(--teinte) 60% 8%); }
 
@@ -289,7 +294,9 @@ body:has(.est-accueil) .retour { display: none; }
 /* Héros de la rotation gratuite : la pastille du jeu. */
 .sel-gratuit { display: block; flex: none; width: 22px; height: 22px; background: url(assets/heroes/rotation.webp) center / contain no-repeat; }
 .sel-heros .sel-gratuit { position: absolute; left: -8%; top: -8%; width: max(18px, calc(var(--p) * .36)); height: max(18px, calc(var(--p) * .36)); }
-.sel-nouveau { position: absolute; right: 0; top: 0; width: calc(var(--p) * .22); height: calc(var(--p) * .22); border-radius: 50%; border: 2px solid #0a0722; background: var(--vert); }
+/* Un build ou un héros nouveau, jusqu'à ce qu'on l'ait choisi ; l'étiquette dit lequel. */
+.sel-nouveau { display: block; flex: none; width: 12px; height: 12px; margin: 0 5px; border-radius: 50%; background: var(--vert); }
+.sel-heros .sel-nouveau { position: absolute; right: 0; top: 0; width: calc(var(--p) * .22); height: calc(var(--p) * .22); margin: 0; border: 2px solid #0a0722; }
 
 .sel-outils { position: absolute; z-index: 1; top: 18px; display: flex; gap: calc(var(--p) * .3); }
 .sel-outils-g { left: calc(50% - var(--p) * 10.9); }
@@ -308,13 +315,22 @@ body:has(.est-accueil) .retour { display: none; }
 .sel-titre h2 { font-size: clamp(22px, calc(var(--p) * .5), 40px); color: var(--texte); }
 #selRole { font-weight: 700; color: #a9c5ff; }
 /* Le héros en 3D (modele3d.js). Sans modèle, son portrait. */
-.sel-modele { position: absolute; left: 50%; bottom: calc(var(--p) * 2.9); translate: -50%; height: calc(var(--p) * 4.6); width: calc(var(--p) * 3.9); object-fit: cover; clip-path: var(--hexa); pointer-events: none; animation: apparait .28s ease-out; }
+/* Sans 3D : l'art du héros, les pieds sur le socle (1200 × 1000, héros centré). 
+   Les héros qui n'existent qu'en grande illustration (est-scene) : la scène entière, bords fondus. Sans art, le portrait dans un hexagone. */
+.sel-art { position: absolute; left: 50%; bottom: calc(var(--p) * 1.75); translate: -50%; height: calc(var(--p) * 6.6); aspect-ratio: 6 / 5; pointer-events: none; animation: apparait .28s ease-out; }
+.sel-modele { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 calc(var(--p) * .16) #4f7fe688); }
+.est-scene { bottom: 0; height: 100%; aspect-ratio: 19 / 10; }
+.est-scene .sel-modele { filter: none; }
+.sel-scene:has(.est-scene [src]) .sel-socle { opacity: 0; }
+.est-portrait { bottom: calc(var(--p) * 2.35); width: calc(var(--p) * 4.6); height: auto; aspect-ratio: 180 / 212; filter: drop-shadow(0 0 calc(var(--p) * .22) #4f7fe6aa); }
+.est-portrait::before { content: ''; position: absolute; inset: 0; background: linear-gradient(#8fb4ff, #4f7fe6 45%, #6b3fe0); clip-path: var(--hexa); }
+.est-portrait .sel-modele { --b: max(3px, calc(var(--p) * .05)); inset: var(--b); width: calc(100% - var(--b) * 2); height: calc(100% - var(--b) * 2); object-fit: cover; clip-path: var(--hexa); filter: none; background: radial-gradient(circle at 50% 40%, #3a3fb8, #1a1257 70%); }
 .sel-3d { position: absolute; left: 50%; top: 0; translate: -50%; width: min(100%, calc(var(--p) * 15)); height: 100%; cursor: grab; touch-action: pan-y; animation: apparait .28s ease-out; /* une aile ou une fumée qui dépasse s'estompe au lieu d'être coupée net */ mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
 .sel-3d:active { cursor: grabbing; }
-.est-charge .sel-3d, .est-charge .sel-modele { opacity: .25; }
+.est-charge .sel-3d, .est-charge .sel-art { opacity: .25; }
 .est-charge .sel-socle { animation: charge .7s ease-in-out infinite alternate; }
 @keyframes charge { to { box-shadow: 0 0 60px #8fb4ff, inset 0 0 50px #8fb4ff; } }
-.sel-modele:not([src]) { visibility: hidden; }
+.sel-art:not(:has([src])) { visibility: hidden; }
 @keyframes apparait { from { opacity: 0; scale: 1.03; } }
 /* Le cercle clair du sol : décor et héros se calent sur sa largeur et son centre (fond3d.js, modele3d.js). */
 .sel-socle { position: absolute; left: 50%; bottom: calc(var(--p) * 1.25); translate: -50%; width: calc(var(--p) * 5.7); height: calc(var(--p) * 1.31); border-radius: 50%; border: 2px solid #8fb4ff; background: radial-gradient(closest-side, #6f8dff99, #4a34e066 60%, #2a1c7c33); box-shadow: 0 0 26px #5b7cff, inset 0 0 26px #5b7cff; }
@@ -323,8 +339,10 @@ body:has(.est-accueil) .retour { display: none; }
 .sel-pret { --h: max(44px, calc(var(--p) * .8)); position: absolute; left: 50%; bottom: calc(var(--p) * .13); translate: -50%; min-width: max(calc(var(--p) * 3.7), 200px); height: var(--h); padding: 0 12px; text-align: center; font-size: calc(var(--h) * .33); font-weight: 800; white-space: nowrap; color: #d6d0ff; text-shadow: 0 0 6px #090113, 0 1px 2px #090113; background: none; border: 0 solid transparent; border-width: 0 calc(var(--h) * .48); border-image: url(assets/heroes/pret-normal.webp) 0 50 fill / 0 calc(var(--h) * .48) stretch; }
 .sel-pret:is(:hover, :focus-visible) { color: #fff; text-shadow: 0 0 10px #6b0bed, 0 0 4px #6b0bed; border-image-source: url(assets/heroes/pret-hover.webp); }
 .sel-pret:active { border-image-source: url(assets/heroes/pret-down.webp); }
-/* Sans accélération matérielle : message à fermer, dans le coin libre sous les portraits de gauche. */
-.sel-alerte { position: absolute; z-index: 4; left: calc(50% - var(--p) * 10.9); bottom: calc(var(--p) * .13); width: calc(var(--p) * 7.7); display: flex; align-items: flex-start; gap: 10px; padding: 9px 8px 9px 14px; border: 1px solid var(--or); border-radius: 7px; background: #110b38f5; font-size: 14px; line-height: 1.4; color: var(--doux); }
+/* Le coin libre sous les portraits de gauche : le bouton qui coupe la 3D et, sans accélération matérielle, un message à fermer. */
+.sel-coin { position: absolute; z-index: 4; left: calc(50% - var(--p) * 10.9); bottom: calc(var(--p) * .13); max-width: calc(var(--p) * 8.8); display: flex; align-items: flex-end; gap: 8px; }
+.sel-coin .sel-puce { flex: none; }
+.sel-alerte { display: flex; align-items: flex-start; gap: 10px; padding: 9px 8px 9px 14px; border: 1px solid var(--or); border-radius: 7px; background: #110b38f5; font-size: 14px; line-height: 1.4; color: var(--doux); }
 .sel-alerte p { flex: 1; }
 .sel-alerte strong { display: block; color: var(--or-clair); }
 .sel-alerte button { flex: none; width: 32px; height: 32px; text-align: center; font-size: 24px; line-height: 1; border-radius: 6px; }
@@ -336,7 +354,8 @@ body:has(.est-accueil) .retour { display: none; }
 .sel-panneau strong { display: block; font-size: 20px; line-height: 1.2; color: #e4f3ff; text-shadow: 0 0 10px #0063c8, 0 0 3px #0063c8; }
 .sel-panneau header div span { color: #a9c5ff; }
 .sel-panneau p + p { margin-top: 8px; }
-.sel-libre { display: flex; align-items: center; gap: 7px; color: #7db4ff; font-weight: 700; }
+.sel-libre, .sel-neuf { display: flex; align-items: center; gap: 7px; color: #7db4ff; font-weight: 700; }
+.sel-neuf { color: var(--vert); }
 .sel-suivi { color: var(--texte); font-weight: 700; }
 
 /* ── Accueil ── */

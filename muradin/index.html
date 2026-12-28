@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- Page écrite par .github/scripts/pages.mjs : ne pas modifier. -->
+<html lang="fr">
+    <head>
+  <meta charset="UTF-8" />
+  <base href="../" />
+  <title>Muradin : builds et talents HotS - Eowea</title>
+  <meta name="description" content="Muradin dans Heroes of the Storm : le build, les talents à prendre, le code à copier en jeu et des conseils. Un robuste guerrier défensif capable de tirer son épingle du jeu dans une foule de situations." />
+  <meta name="robots" content="noindex" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Eowea Builds" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:url" content="https://eowea.github.io/buildtest/muradin/" />
+  <meta property="og:title" content="Muradin : builds et talents" />
+  <meta property="og:description" content="Un robuste guerrier défensif capable de tirer son épingle du jeu dans une foule de situations." />
+  <meta property="og:image" content="https://eowea.github.io/buildtest/assets/partage/muradin.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Muradin" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>try { if (!(localStorage.getItem('eowea_lang') || navigator.language).toLowerCase().startsWith('fr')) document.documentElement.lang = 'en'; } catch (e) { /* navigation privée */ }</script>
+  <meta name="viewport" content="width=1280" />
+  <link rel="icon" type="image/png" href="https://static.wikia.nocookie.net/allstars_gamepedia/images/e/e5/Emoji_Elements_Pack_Flower.png/">
+  <link rel="preload" href="assets/fonts/metronic-for-blizzard.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/metronic-for-blizzard-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="entete">
+    <button class="retour" id="retourBtn" type="button"></button>
+    <a class="logo" id="homeBtn" href="#" aria-label="Accueil" title="Accueil"><h1 class="site-title" id="siteTitle">Eowea builds</h1></a>
+    <nav class="header-nav" id="headerNav" aria-label="Navigation"></nav>
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="search" id="searchInput" type="search" placeholder="Rechercher un héros..." autocomplete="off" />
+      <kbd title="Touche / pour chercher">/</kbd>
+    </div>
+    <div class="site-update" id="siteUpdate"></div>
+    <nav class="socials" id="socials" aria-label="Réseaux sociaux"></nav>
+    <div class="lang-switcher" id="langSwitcher">
+      <button class="lang-btn" data-lang="fr" type="button" aria-label="Français" title="Français"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#fff" d="M0 0h60v40H0z"/><path fill="#0055a4" d="M0 0h20v40H0z"/><path fill="#ef4135" d="M40 0h20v40H40z"/></svg></button>
+      <button class="lang-btn" data-lang="en" type="button" aria-label="English" title="English"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#c8102e" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg></button>
+    </div>
+  </header>
+  <main class="layout">
+    <aside class="sidebar" id="listeHeros">
+      <div class="liste-titre"><h2 class="carte-titre" id="heroesTitle">Héros</h2><span id="resultsCount" aria-live="polite"></span></div>
+      <div class="filters" id="roleFilters" aria-label="Filtrer par rôle"></div>
+      <div class="hero-list" id="heroList" aria-label="Liste des héros"></div>
+    </aside>
+    <div class="layout-main">
+      <section id="detailViewWrap">
+        <div id="detailView"><div class="fiche-heros est-statique" style="--teinte:215"><div class="bloc"><section class="banniere"><img class="art" src="assets/heroes/banners/muradin.webp" alt="" /><div class="banniere-texte"><div class="role-badge">Tank</div><h2 class="detail-title">Muradin</h2><p class="detail-headline">Un robuste guerrier défensif capable de tirer son épingle du jeu dans une foule de situations.</p></div></section><div class="carte attente"><h3>Build recommandé</h3><p>Build qui passe partout, peu importe le mode de jeu.</p><ul><li>Niveau 1 : Troisième souffle</li><li>Niveau 4 : Électrisation</li><li>Niveau 7 : Casse-crâne</li><li>Niveau 10 : Avatar</li><li>Niveau 13 : Cure de tonnerre</li><li>Niveau 16 : Forme de pierre</li><li>Niveau 20 : Roi de la montagne</li></ul><p><code>[T2331223,Muradin]</code></p><h3>Conseils</h3><ul><li>Recule quelques instants hors des dégâts pour relancer Second souffle.</li><li>Lancer de nain sert aussi à fuir un engagement raté.</li><li>Sers-toi du ralentissement de Coup de tonnerre pour sécuriser ton Éclair de tempête.</li></ul></div></div></div></div>
+      </section>
+      <footer class="site-footer" id="siteFooter" hidden></footer>
+    </div>
+  </main>
+  <div id="tooltipPortal" class="spell-portal" aria-hidden="true"></div>
+  <div id="videoOverlay" class="video-overlay" role="dialog" aria-hidden="true" aria-label="Lecteur video">
+    <button class="close-overlay" id="closeOverlayBtn" type="button" aria-label="Fermer">&times;</button>
+    <div class="overlay-status">
+      <div class="overlay-status-box">
+        <span class="overlay-spinner"></span>
+        <span id="overlayStatusText">Chargement...</span>
+      </div>
+    </div>
+    <div class="video-modal">
+      <div class="video-frame">
+        <iframe id="expandedYoutube" title="Lecteur YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <video id="expandedMedia" style="display:none;width:100%;height:100%;object-fit:contain;background:#000;" controls autoplay muted loop playsinline></video>
+      </div>
+    </div>
+  </div>
+  <div id="changelogOverlay" class="video-overlay changelog-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="changelogTitle">
+    <button class="close-overlay" id="closeChangelogBtn" type="button" aria-label="Fermer">&times;</button>
+    <div class="changelog-modal">
+      <h2 class="changelog-title" id="changelogTitle"></h2>
+      <div class="changelog-body" id="changelogBody"></div>
+    </div>
+  </div>
+  <button id="backToTop" aria-label="Remonter" title="Remonter en haut">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+          <path d="M13 7.828V20h-2V7.828l-5.364 5.364-1.414-1.414L12 4l7.778 7.778-1.414 1.414L13 7.828z"/>
+      </svg>
+  </button>
+  <script src="data.js"></script>
+  <script src="rotations.js"></script>
+  <script src="bannieres.js"></script>
+  <script src="presentations.js"></script>
+  <script src="modele3d.js"></script>
+  <script src="fond3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
