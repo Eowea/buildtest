@@ -43,6 +43,7 @@
       gameplay: { fr: "Gameplay", en: "Gameplay" },
       tips: { fr: "Conseils", en: "Tips" },
       matchups: { fr: "Face aux autres héros", en: "Against other heroes" },
+      matchupsWip: { fr: "En cours de modification : ces listes peuvent encore changer.", en: "Work in progress: these lists may still change." },
       strongAgainst: { fr: "Fort contre", en: "Strong against" },
       weakAgainst: { fr: "Faible contre", en: "Weak against" },
       descUnavailable: { fr: "Description indisponible.", en: "Description unavailable." },
@@ -1922,7 +1923,7 @@ function carteContres(h) {
       + (heros.length ? `<div class="contre-heros">${heros.map(x => `<a href="${racineLangue()}${esc(x.id)}/" data-hero-id="${esc(x.id)}" aria-describedby="selPanneau"><span class="portrait"><img src="assets/heroes/ronds/${esc(x.id)}.webp" alt="" loading="lazy" /></span>${esc(loc(x.name))}</a>`).join('')}</div>` : '')
       + `<p>${esc(loc(pourquoi))}</p></div>`;
   };
-  return `<article class="carte carte-contres"><h3 class="carte-titre">${t('matchups')}</h3><div class="contres">`
+  return `<article class="carte carte-contres"><h3 class="carte-titre">${t('matchups')}<span class="en-cours">${t('matchupsWip')}</span></h3><div class="contres">`
     + cote('fort', t('strongAgainst'), c.pourquoiFort) + cote('faible', t('weakAgainst'), c.pourquoiFaible) + `</div><div class="sel-panneau" id="selPanneau" role="tooltip" hidden></div></article>`;
 }
 // Les flèches du jeu, sur les bords : héros précédent et suivant, par ordre alphabétique.

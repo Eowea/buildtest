@@ -286,6 +286,8 @@ body:has(.est-accueil) .retour { display: none; }
 .spell-touche.est-vide { background: none; }
 .spell-name { min-height: 2.4em; hyphens: auto; }
 .carte-contres { --p: 0px; position: relative; margin: 0 0 20px; }
+/* Avertissement provisoire, à retirer (avec matchupsWip, app.js) une fois les listes relues. */
+.carte-titre .en-cours { margin-left: auto; padding: 3px 12px; border: 1px dashed #8c80dc; border-radius: 6px; font-size: 14px; color: var(--texte); }
 .contres { display: grid; grid-template-columns: 1fr 1fr; }
 .contre { padding-right: 24px; }
 .contre + .contre { padding: 0 0 0 24px; border-left: 1px solid var(--cadre); }

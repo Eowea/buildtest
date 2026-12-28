@@ -96,10 +96,42 @@ const STREAMER_CONFIG = {
     "enabled": true,
     "autoDate": true,
     "date": {
-      "fr": "1 Décembre 2026",
-      "en": "December 1, 2026"
+      "fr": "28 Décembre 2026",
+      "en": "December 28, 2026"
     },
     "changelog": [
+      {
+        "date": {
+          "fr": "28 Décembre 2026",
+          "en": "December 28, 2026"
+        },
+        "items": [
+          {
+            "fr": "Le site change de look : l'accueil devient l'écran de sélection du jeu, avec les héros en 3D et des filtres par rôle, par univers et par rotation gratuite.",
+            "en": "The site has a new look: the home page is now the game's selection screen, with 3D Heroes and filters by role, universe and free rotation."
+          },
+          {
+            "fr": "Sur chaque héros, une nouvelle carte « Face aux autres héros » montre contre qui il est fort et contre qui il est faible. Les listes sont encore en cours de modification.",
+            "en": "On every Hero, a new “Against other heroes” card shows who they are strong and weak against. The lists are still a work in progress."
+          },
+          {
+            "fr": "Les conseils ont été revus sur presque tous les héros, et chaque sort ou talent cité affiche sa description au survol.",
+            "en": "Tips have been reworked on almost every Hero, and hovering any Ability or Talent they mention shows its description."
+          },
+          {
+            "fr": "Chaque héros a maintenant sa propre page, en français et en anglais : le lien partagé sur Discord affiche son image et son build.",
+            "en": "Every Hero now has their own page, in French and in English: a link shared on Discord shows their picture and build."
+          },
+          {
+            "fr": "Deux nouveaux builds : « Build cocktail » sur Grisetête et « Build mage » sur Medivh.",
+            "en": "Two new builds: “Cocktail build” on Greymane and “Mage build” on Medivh."
+          },
+          {
+            "fr": "Le build recommandé d'Yrel prend maintenant Garde-paix de l'Aldor au niveau 13.",
+            "en": "Yrel's recommended build now takes Aldor Peacekeeper at level 13."
+          }
+        ]
+      },
       {
         "date": {
           "fr": "25 Novembre 2026",
