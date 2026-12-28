@@ -546,6 +546,13 @@ const HEROES = [
           "en": "Malganyr's Guide"
         },
         "youtubeId": "https://www.youtube.com/watch?v=VTFz5fFd77A"
+      },
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "x2aaM9WyN5A"
       }
     ],
     "talentPool": [
@@ -861,8 +868,8 @@ const HEROES = [
       "en": "A ranged Healer with the ability to pluck an ally from danger."
     },
     "gameplay": {
-      "fr": "Anduin offre des soins simples et efficaces et une puissante capacité de sauvetage.",
-      "en": "Anduin provides straightforward healing and a massive rescue button."
+      "fr": "Anduin a des soins simples et efficaces, et ramène à lui un allié en danger avec Saut de foi.",
+      "en": "Anduin has simple, effective healing, and pulls an ally in danger back to him with Leap of Faith."
     },
     "spells": [
       {
@@ -950,8 +957,8 @@ const HEROES = [
         "en": "Don't wait until your ally is about to die, use Leap of Faith sooner!"
       },
       {
-        "fr": "Utilise Châtier en suivi, ou pour protéger tes alliés.",
-        "en": "Use your Chastise as a follow-up or to protect your allies."
+        "fr": "Châtier immobilise le premier héros touché : lance-le sur une cible déjà CC, ou sur l'assassin qui dive ton allié.",
+        "en": "Chastise Roots the first Hero hit: cast it on a target that is already locked down, or on the assassin diving your ally."
       },
       {
         "fr": "Bombe de lumière est à utiliser quand l'un de tes alliés engage, pas à la fin du fight !",
@@ -1027,7 +1034,22 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "COmnDe53ATc"
+      },
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "IYX-gzNIqOc"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmk7j3and01qx8",
@@ -1356,8 +1378,8 @@ const HEROES = [
       "en": "A well-rounded Healer that pairs well with Melee allies."
     },
     "gameplay": {
-      "fr": "Rehgar est un soigneur agressif qui possède beaucoup de dégâts et plein d'utilitaire.",
-      "en": "Rehgar is an aggressive healer boasting great damage and utility."
+      "fr": "Rehgar est un soigneur agressif : il bondit sur les ennemis en Loup fantôme et les ralentit avec son totem.",
+      "en": "Rehgar is an aggressive healer: he leaps at enemies in Ghost Wolf and slows them with his totem."
     },
     "spells": [
       {
@@ -1454,16 +1476,16 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Utilise Totem de lien terrestre pour protéger un allié ou attraper un ennemi.",
-        "en": "Use Earthbind Totem to protect an ally or catch an enemy."
+        "fr": "Pose Totem de lien terrestre sur la route d'un ennemi qui fuit, ou entre un assassin et ta backline : il ralentit tout autour.",
+        "en": "Drop Earthbind Totem in the path of a fleeing enemy, or between an assassin and your backline: it Slows everything around it."
       },
       {
-        "fr": "Place ton Bouclier de foudre sur ton tank.",
-        "en": "Place Lightning Shield on your frontline tank."
+        "fr": "Bouclier de foudre blesse les ennemis autour du porteur : mets-le sur un allié collé à eux, souvent ton tank.",
+        "en": "Lightning Shield damages enemies around whoever wears it: put it on an ally who is right on them, usually your tank."
       },
       {
-        "fr": "N'aie pas peur d'aller placer des attaques de base.",
-        "en": "Don't be afraid to go in and auto-attack."
+        "fr": "En Loup fantôme, ton attaque de base te fait bondir et tape plus fort : profites-en pour sauter sur une cible.",
+        "en": "In Ghost Wolf, your Basic Attack makes you leap and hits harder: use it to jump on a target."
       }
     ],
     "builds": [
@@ -1606,6 +1628,13 @@ const HEROES = [
           "en": "Malganyr's Guide"
         },
         "youtubeId": "https://www.youtube.com/watch?v=5nT8hJGclic"
+      },
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "D4_2cnhC3-g"
       }
     ],
     "talentPool": [
@@ -1922,8 +1951,8 @@ const HEROES = [
       "en": "A Healer who can teleport to allies, excelling on large battlegrounds."
     },
     "gameplay": {
-      "fr": "Luisaile est une soigneuse avec un global et beaucoup de sorts utilitaires.",
-      "en": "Brightwing is a global healer armed with fantastic utility spells."
+      "fr": "Luisaile rejoint n'importe quel allié avec Déphasage, neutralise un ennemi avec Métamorphe et protège son équipe du burst magique.",
+      "en": "Brightwing joins any ally with Phase Shift, neutralizes an enemy with Polymorph and protects her team from magic burst."
     },
     "spells": [
       {
@@ -2028,8 +2057,8 @@ const HEROES = [
         "en": "Keep an eye on the minimap: Phase Shift teleports you to any ally, wherever they are."
       },
       {
-        "fr": "Essaye d'utiliser Poudre de perlimpinpin sur un allié quand il va se faire burst.",
-        "en": "Try to use Pixie Dust on an ally when they're about to get bursted."
+        "fr": "Poudre de perlimpinpin donne de l'armure anti-sort : lance-la juste avant un burst de mage, pas après.",
+        "en": "Pixie Dust grants Spell Armor: cast it right before a mage's burst, not after."
       }
     ],
     "builds": [
@@ -2351,7 +2380,7 @@ const HEROES = [
         "icon": "assets/heroes/base_spells/brightwing/images/talents/storm_ui_icon_brightwing_stasis.png",
         "description": {
           "fr": "À l'activation, plonge Luisaile en stase un court instant.",
-          "en": "Activate to put Luisaile in Stasis for a brief moment."
+          "en": "Activate to put Brightwing in Stasis for a brief moment."
         },
         "demoYoutubeId": null
       },
@@ -2365,7 +2394,7 @@ const HEROES = [
         "icon": "assets/heroes/base_spells/brightwing/images/spells/storm_ui_icon_brightwing_blinkheal.png",
         "description": {
           "fr": "Papillonnage camoufle Luisaile et sa cible héroïque, indécelables un court instant. Tant qu'ils restent camouflés ainsi, ils récupèrent des points de vie. Rester immobile un moment rend invisible.",
-          "en": "Blink Heal Stealths Luisaile and her Heroic target, unrevealable for a brief moment. While they stay Stealthed this way, they regenerate Health. Standing still a moment grants Invisible."
+          "en": "Blink Heal Stealths Brightwing and her Heroic target, unrevealable for a brief moment. While they stay Stealthed this way, they regenerate Health. Standing still a moment grants Invisible."
         },
         "demoYoutubeId": null
       },
@@ -3222,7 +3251,15 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "NNxEW8CN__A"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmw3k2alx01fg7",
@@ -3623,8 +3660,8 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Garde Grenade biotique pour empêcher un sauvetage ennemi.",
-        "en": "Save Biotic Grenade to prevent an enemy rescue."
+        "fr": "Garde Grenade biotique pour le moment où l'équipe d'en face veut sauver quelqu'un : elle réduit les soins que la cible reçoit.",
+        "en": "Save Biotic Grenade for when the enemy team tries to save someone: it reduces the healing the target receives."
       },
       {
         "fr": "Place-toi très en arrière : Fléchette soignante porte assez loin pour soigner de là.",
@@ -3773,7 +3810,29 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Grand Maître (sans commentaire)",
+          "en": "Grand Master ranked game (no commentary)"
+        },
+        "youtubeId": "Fl23LG4v-U0"
+      },
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "1sg0SzDEdww"
+      },
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "YPCinjxiHRk"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmrryr6jotiqpq",
@@ -4327,6 +4386,20 @@ const HEROES = [
           "en": "Malgany's Guide"
         },
         "youtubeId": "https://www.youtube.com/watch?v=rkF9kvUTNk4"
+      },
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "0iV7d-WcamM"
+      },
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "bW2CUzHXq7Q"
       }
     ],
     "talentPool": [
@@ -5428,7 +5501,15 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "d0RavDqavTw"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmp5w2lil015y9",
@@ -5910,7 +5991,15 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "43o_wet4QTk"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmn4x9mor01f9k",
@@ -6318,8 +6407,8 @@ const HEROES = [
         "en": "Spam Moonfire on enemies to heal."
       },
       {
-        "fr": "Utilise Sarments pour suivre des contrôles ou protéger tes alliés.",
-        "en": "Use Entangling Roots to follow up on crowd control or protect your allies."
+        "fr": "Sarments s'étend peu à peu : pose-le sur une cible déjà CC, ou sous un allié qui se fait dive.",
+        "en": "Entangling Roots spreads gradually: place it on a target that is already locked down, or under an ally getting dived."
       }
     ],
     "builds": [
@@ -6402,6 +6491,13 @@ const HEROES = [
           "en": "Malganyr's Guide"
         },
         "youtubeId": "https://www.youtube.com/watch?v=7VnV7bh9GeY"
+      },
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "78MEmvTTPrA"
       }
     ],
     "talentPool": [
@@ -7577,6 +7673,13 @@ const HEROES = [
           "en": "Malganyr's Guide"
         },
         "youtubeId": "https://www.youtube.com/watch?v=D_qs3gSMgNY"
+      },
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "RKHyhKi-mfU"
       }
     ],
     "talentPool": [
@@ -8662,6 +8765,13 @@ const HEROES = [
           "en": "Malganyr's Guide"
         },
         "youtubeId": "https://www.youtube.com/watch?v=wxn44r6DQRw"
+      },
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "OkSYFaPa4_c"
       }
     ],
     "talentPool": [
@@ -8978,8 +9088,8 @@ const HEROES = [
       "en": "A sustained Healer who gives his team mobility and peels enemies off allies."
     },
     "gameplay": {
-      "fr": "Lúcio peut soigner sur la durée ainsi qu'apporter de la vitesse de déplacement à son équipe. Il possède une énorme mobilité.",
-      "en": "Lúcio can provide sustained healing and grant his team movement speed. He has tremendous mobility."
+      "fr": "Lúcio soigne ou accélère toute son équipe en continu, et file le long des murs plus vite que tout le monde.",
+      "en": "Lúcio constantly heals or speeds up his whole team, and rides along walls faster than anyone."
     },
     "spells": [
       {
@@ -9076,8 +9186,8 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Pense à toujours être en Wall Ride : c'est ce qui porte ta mobilité et ouvre Saute-muraille.",
-        "en": "Remember to always stay on Wall Ride: it carries your mobility and unlocks Push Off."
+        "fr": "Reste en Wall Ride dès que tu peux : c'est ce qui te rend rapide, et ça débloque Saute-muraille.",
+        "en": "Stay on Wall Ride whenever you can: it is what makes you fast, and it unlocks Push Off."
       },
       {
         "fr": "Onde sonore sert dans la majorité des cas à protéger tes alliés, pas seulement à faire des dégâts.",
@@ -9623,8 +9733,8 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Reste sur ta backline : Tunnel te déplace, ta présence physique ne sert à rien.",
-        "en": "Stay in your back line: Deep Tunnel moves you around, your physical presence is worthless."
+        "fr": "Reste caché loin des fights : tu aides ton équipe avec Symbiote, et Tunnel te déplace quand une lane a besoin de toi.",
+        "en": "Stay hidden far from the fights: you help your team through Symbiote, and Deep Tunnel moves you when a lane needs you."
       },
       {
         "fr": "Symbiote sur un serviteur pousse une lane vide et te donne de la vision gratuite.",
@@ -9697,7 +9807,15 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Maître (sans commentaire)",
+          "en": "Master ranked game (no commentary)"
+        },
+        "youtubeId": "sNeMU-aHYQY"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmatgxdrn01uxs",
@@ -10353,7 +10471,15 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "dx1M2g3QlI0"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmxq76prv01kqu",
@@ -10827,7 +10953,15 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "lUwsWHljWuU"
+      }
+    ],
     "talentPool": [
       {
         "id": "tm2aikcka011n3",
@@ -11236,12 +11370,12 @@ const HEROES = [
         "en": "Phase Prism can be used while Blade Dash is active."
       },
       {
-        "fr": "Évite de vouloir Prisme de phase à tout prix, parfois ça peut sauver des ennemis.",
+        "fr": "Ne lance pas Prisme de phase à tout prix : mal utilisé, il peut sortir un ennemi d'une mauvaise position.",
         "en": "Avoid trying to get Phase Prism at all costs; sometimes it can save enemies."
       },
       {
-        "fr": "Chaque ennemi touché par Célérité tranchante ou attaques de base réduit le temps de recharge du Trait.",
-        "en": "Each enemy hit by Blade Dash or basic attacks reduces the cooldown of the Trait."
+        "fr": "Touche un max d'ennemis avec Célérité tranchante et tape sans arrêt : Surcharge de bouclier revient plus vite.",
+        "en": "Hit as many enemies as you can with Blade Dash and keep attacking: Shield Overload comes back faster."
       }
     ],
     "builds": [
@@ -11809,7 +11943,15 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "K2NjkE_cn38"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmmuhvqmf01ap8",
@@ -12891,7 +13033,15 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "hqCstHlF9Rc"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmv97jimq01gjo",
@@ -13211,7 +13361,7 @@ const HEROES = [
       "en": "An Assassin who specializes against Physical Attackers."
     },
     "gameplay": {
-      "fr": "Cassia gagne de l'armure tant qu'elle bouge et la perd dès qu'elle s'arrête. Elle aveugle les héros qui vivent de leurs attaques de base, puis les punit.",
+      "fr": "Cassia gagne de l'armure tant qu'elle bouge et la perd dès qu'elle s'arrête. Elle aveugle les héros qui comptent sur leurs attaques de base, puis les punit.",
       "en": "Cassia gains Armor while moving and loses it the moment she stops. She Blinds the Heroes who live off their Basic Attacks, then punishes them."
     },
     "spells": [
@@ -13844,11 +13994,11 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Report ne fait que décaler la facture : Boisson fortifiante pendant qu'elle tombe, le bouclier absorbe les dégâts différés.",
+        "fr": "Report ne fait que décaler les dégâts : lance Boisson fortifiante quand ils tombent, son bouclier les absorbe.",
         "en": "Stagger only delays the bill: Fortifying Brew while it comes due, the Shield eats the deferred damage."
       },
       {
-        "fr": "Place une attaque de base entre Fracasse-tonneau et Souffle de feu : c'est ce qui fait tout ton dégât, pas l'enchaînement direct.",
+        "fr": "Place une attaque de base entre Fracasse-tonneau et Souffle de feu : c'est de là que viennent tes dégâts, pas de l'enchaînement direct.",
         "en": "Land a Basic Attack between Keg Smash and Breath of Fire: that's where your damage comes from, not the raw chain."
       },
       {
@@ -15558,8 +15708,8 @@ const HEROES = [
         "en": "Destroyer form for close quarters, World Breaker for zone control."
       },
       {
-        "fr": "Personne ne peut te soigner : chaque combat pris est un aller simple.",
-        "en": "Nobody can heal you: every fight you take is a one-way trip."
+        "fr": "Aucun allié ne peut te soigner : sors du fight assez tôt pour lancer Vol draconique, c'est lui qui te rend ta vie.",
+        "en": "No ally can heal you: leave the fight early enough to cast Dragonflight, that is what restores your Health."
       }
     ],
     "builds": [
@@ -16186,7 +16336,15 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie Grand Maître : analyse et explications",
+          "en": "Grand Master game: analysis and explanations"
+        },
+        "youtubeId": "Nfp1w2JU-DQ"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmpz9nmdo01klt",
@@ -17040,7 +17198,7 @@ const HEROES = [
       "en": "A hard-to-kill Bruiser that can peel enemies away from her allies with high disruption."
     },
     "gameplay": {
-      "fr": "D.Va plonge avec son méca pour perturber la backline. Quand il explose, elle continue le combat à pied et rappelle un nouveau méca en quelques secondes.",
+      "fr": "D.Va dive la backline avec son méca pour la perturber. Quand il explose, elle continue le combat à pied et rappelle un nouveau méca en quelques secondes.",
       "en": "D.Va dives with her mech to disrupt the back line. When it blows up she keeps fighting on foot and calls down a new mech within seconds."
     },
     "spells": [
@@ -17680,8 +17838,8 @@ const HEROES = [
         "en": "Powerslide is used both to engage enemies and to protect your allies."
       },
       {
-        "fr": "Ton Fondu ne sert qu'à protéger tes alliés, et peut aussi annuler des sorts.",
-        "en": "Your Face Melt is used solely to protect your allies, and can also dispel spells."
+        "fr": "Fondu repousse tous les ennemis proches : garde-le pour un allié qui se fait dive, ou pour couper une canalisation.",
+        "en": "Face Melt pushes back all nearby enemies: save it for an ally getting dived, or to interrupt a channel."
       },
       {
         "fr": "Solo te soigne beaucoup : lance-le très souvent, il active aussi ton Trait.",
@@ -18631,7 +18789,7 @@ const HEROES = [
       "en": "A sustained damage Assassin with a regenerating Shield that enables him to efficiently duel his opponents."
     },
     "gameplay": {
-      "fr": "Fénix alterne entre canon automatique pour les dégâts soutenus et bombe phasique pour toucher un groupe, tout en se repositionnant avec Transfert.",
+      "fr": "Fénix alterne entre canon automatique pour les dégâts continus et bombe phasique pour toucher un groupe, tout en se repositionnant avec Transfert.",
       "en": "Fenix alternates between Repeater Cannon for sustained damage and Phase Bomb to hit a group, repositioning with Warp."
     },
     "spells": [
@@ -19230,7 +19388,7 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Ombreflamme est ton gros dégât et il part instantanément : balance-la dès qu'elle est up plutôt que de la garder pour un combo.",
+        "fr": "Ombreflamme fait très mal et part instantanément : balance-la dès qu'elle est up plutôt que de la garder pour un combo.",
         "en": "Shadowflame is your big damage and it lands instantly: throw it the moment it's up instead of saving it for a combo."
       },
       {
@@ -22585,7 +22743,29 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "YjByZ3YxXzM"
+      },
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "8xOxeo3X49Y"
+      },
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "ODEmcOV-Eso"
+      }
+    ],
     "talentPool": [
       {
         "id": "tm4bf9uol01vnw",
@@ -22989,7 +23169,7 @@ const HEROES = [
         "en": "Staggering Blow only really pays against terrain: position so the target slams into it, and you get the Stun and the Rage."
       },
       {
-        "fr": "Chope butin n'est pas qu'un dégât : c'est un obstacle que tu poses toi-même, donc un mur à renvoyer les ennemis dedans.",
+        "fr": "Chope butin ne fait pas que des dégâts : c'est un obstacle que tu poses toi-même, donc un mur où renvoyer les ennemis.",
         "en": "Loot Hoard isn't just damage: it's terrain you place yourself, so it's a wall to slam enemies into."
       },
       {
@@ -24013,7 +24193,22 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "VJYZUXudnAk"
+      },
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "L781gD8Ocjo"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmfp1zq8g01qf3",
@@ -24935,7 +25130,7 @@ const HEROES = [
         "en": "Iron Skin absorbs burst and controls: anticipate rather than casting it too late."
       },
       {
-        "fr": "Éblouissement aveugle : parfait contre les héros qui vivent de leurs attaques de base.",
+        "fr": "Éblouissement aveugle : parfait contre les héros qui comptent sur leurs attaques de base.",
         "en": "Shield Glare Blinds: perfect against Heroes who live off their Basic Attacks."
       },
       {
@@ -26035,11 +26230,11 @@ const HEROES = [
         "en": "Your combo: Chains of Kel'Thuzad, Frost Nova between the targets, then the Chains again. Apart, your spells do almost nothing."
       },
       {
-        "fr": "Remplis la quête de chancre de Maître des ténèbres glaciales au plus tôt : tout ton pic de dégâts en dépend.",
+        "fr": "Remplis la quête de chancre de Maître des ténèbres glaciales au plus tôt : tes gros dégâts en dépendent.",
         "en": "Finish the Blight quest on Master of the Cold Dark as early as you can: your whole damage spike depends on it."
       },
       {
-        "fr": "Tu n'as aucune escape : un héros mobile te tue avant même que tes sorts ne touchent, reste derrière ton équipe.",
+        "fr": "Tu n'as aucun escape : un héros mobile te tue avant même que tes sorts ne touchent, reste derrière ton équipe.",
         "en": "You have no escape: a mobile Hero kills you before your spells even land, so stay behind your team."
       }
     ],
@@ -26540,7 +26735,7 @@ const HEROES = [
       "en": "A combo Assassin who goes all in, diving into the enemy team."
     },
     "gameplay": {
-      "fr": "Kerrigan enchaîne Poigne primordiale, Lames perforantes et Ravage pour supprimer une cible seule, en accumulant des boucliers à chaque dégât infligé.",
+      "fr": "Kerrigan enchaîne Poigne primordiale, Lames perforantes et Ravage pour tuer une cible isolée, en accumulant des boucliers à chaque dégât infligé.",
       "en": "Kerrigan chains Primal Grasp, Impaling Blades and Ravage to delete a lone target, stacking Shields from every point of damage she deals."
     },
     "spells": [
@@ -26699,7 +26894,15 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "lo6XTIApG4s"
+      }
+    ],
     "talentPool": [
       {
         "id": "tm3wj1pr801jtu",
@@ -27293,7 +27496,15 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "1GNW0lhcvgo"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmeai9b6f01qxm",
@@ -27773,7 +27984,15 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "14mAxGM4qhQ"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmr7gscbm01fv3",
@@ -29801,8 +30020,8 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Ailes de la nuit peut punir les ennemis tout comme protéger tes alliés.",
-        "en": "Night Rush can both punish enemies and protect your allies."
+        "fr": "Ailes de la nuit endort les héros que tu traverses : passe sur leur backline pour engage, ou sur ceux qui dive la tienne.",
+        "en": "Night Rush puts the Heroes you pass through to Sleep: run over their backline to engage, or over whoever is diving yours."
       },
       {
         "fr": "Sers-toi d'Ailes de la nuit pour toucher un maximum d'ennemis avec Griffes gangrenées.",
@@ -29875,7 +30094,15 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "AuWBzK4-Erg"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmfz40dna01quv",
@@ -30902,7 +31129,22 @@ const HEROES = [
         "isNew": true
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Nova tente de perdre, mais...",
+          "en": "Nova tente de perdre, mais..."
+        },
+        "youtubeId": "1e7ZNbY_2t4"
+      },
+      {
+        "title": {
+          "fr": "Partie classée Maître (sans commentaire)",
+          "en": "Master ranked game (no commentary)"
+        },
+        "youtubeId": "leijncYz4l8"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmxb709kx01le6",
@@ -32333,7 +32575,7 @@ const HEROES = [
         "en": "Step out of damage for a moment to let Second Wind kick in."
       },
       {
-        "fr": "Lancer de nain sert aussi à fuir un engagement raté.",
+        "fr": "Lancer de nain sert aussi à fuir un engage raté.",
         "en": "Dwarf Toss is also a great escape from a failed engage."
       },
       {
@@ -32403,7 +32645,22 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Le Roi de la Montagne... C'est moi !",
+          "en": "Le Roi de la Montagne... C'est moi !"
+        },
+        "youtubeId": "gKTvD2bI8os"
+      },
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "179yQFRlZKU"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmx3fbf1k01c8g",
@@ -33428,7 +33685,15 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "iCQILB3h47M"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmh3n8naz01xd0",
@@ -33841,7 +34106,7 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Tu n'as aucune mobilité : garde toujours une escape ouverte derrière toi, Camouflage permanent n'en est pas une.",
+        "fr": "Tu n'as aucune mobilité : garde toujours une sortie derrière toi, Camouflage permanent n'en est pas une.",
         "en": "You have no mobility at all: always keep an escape open behind you, Permanent Cloak is not one."
       },
       {
@@ -35989,7 +36254,22 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "DOUBLE BONK",
+          "en": "DOUBLE BONK"
+        },
+        "youtubeId": "i4hbJrGLFlo"
+      },
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "MSizOpduAdc"
+      }
+    ],
     "talentPool": [
       {
         "id": "tm2l3mj2c01uz6",
@@ -36324,7 +36604,7 @@ const HEROES = [
       "en": "A Physical Damage Assassin that can keep enemies away."
     },
     "gameplay": {
-      "fr": "Raynor tire de loin, repousse les plongeurs avec Balle perforante et se soigne seul. Le plus fiable des tireurs, sans aucune fioriture.",
+      "fr": "Raynor tire de très loin, repousse ceux qui le dive avec Balle perforante et se soigne tout seul avec Poussée d'adrénaline. Simple et fiable.",
       "en": "Raynor shoots from range, pushes divers away with Penetrating Round, and heals himself. The most reliable marksman, with no frills."
     },
     "spells": [
@@ -36409,8 +36689,8 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Balle perforante peut t'aider à te protéger.",
-        "en": "Penetrating Round can help you keep yourself safe."
+        "fr": "Balle perforante projette plus loin une cible proche : attends que l'assassin soit collé à toi avant de la lancer.",
+        "en": "Penetrating Round knocks close targets back further: wait until the assassin is right on top of you before casting it."
       },
       {
         "fr": "Lance Inspiration juste après une attaque de base : elle relance ton attaque, tu en places donc une de plus.",
@@ -36828,7 +37108,7 @@ const HEROES = [
       "en": "A Bruiser that with his bear, Misha, expertly controls areas of the battleground."
     },
     "gameplay": {
-      "fr": "Rexxar dirige Misha, qui charge et encaisse à sa place. Il peut la soigner en permanence, ce qui les rend très difficiles à évincer d'une lane.",
+      "fr": "Rexxar dirige Misha, qui charge et encaisse à sa place. Il peut la soigner en permanence : le duo est très dur à faire partir d'une lane.",
       "en": "Rexxar commands Misha, who charges and soaks in his place. He can heal her constantly, making the pair very hard to push off a lane."
     },
     "spells": [
@@ -37790,8 +38070,8 @@ const HEROES = [
       "en": "A long-range, Physical Damage dealer that needs protection from allies."
     },
     "gameplay": {
-      "fr": "Sgt. Marteau se déploie en mode siège pour bombarder les forts et les ennemis depuis une distance quasi impossible à contester.",
-      "en": "Sgt. Marteau deploys into Siege Mode to bombard forts and enemy groups from an untouchable distance."
+      "fr": "Sgt. Marteau se déploie en mode siège pour bombarder les forts et les ennemis de si loin que presque personne ne peut répondre.",
+      "en": "Sgt. Hammer deploys into Siege Mode to bombard forts and enemy groups from a distance almost nobody can answer."
     },
     "spells": [
       {
@@ -39361,7 +39641,7 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Monte tes trois cumuls de Flèches noires avant Tir d'affliction et Dague de l'ombre : tout frappe plus fort sur une cible saturée.",
+        "fr": "Monte tes trois cumuls de Flèches noires avant Tir d'affliction et Dague de l'ombre : tout frappe plus fort une fois les trois posés.",
         "en": "Build your three Black Arrows stacks before Withering Fire and Shadow Dagger: everything hits harder on a fully stacked target."
       },
       {
@@ -39435,7 +39715,22 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "bvDCRJG72eA"
+      },
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "PNKXRgxY8Aw"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmw5gdvgs017ua",
@@ -39835,7 +40130,7 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Garde Rayon de résonance actif : c'est lui qui paie ton mana, enchaîner Rayon de choc et Tempête psionique te met à sec.",
+        "fr": "Garde Rayon de résonance actif : c'est lui qui te rend du mana, enchaîner Rayon de choc et Tempête psionique te met à sec.",
         "en": "Keep Resonance Beam up: it's what pays your Mana, and chaining Shock Ray into Psionic Storm drains you in no time."
       },
       {
@@ -40373,11 +40668,11 @@ const HEROES = [
         "en": "Butcher's Brand is your only survivability: save it to heal off a Hero, never burn it for damage."
       },
       {
-        "fr": "Charge impitoyable est un outil d'entrée, pas de dégâts : elle te rend insensible aux contrôles, et viser un serviteur te sort du fight.",
+        "fr": "Charge impitoyable sert à engage, pas à faire des dégâts : elle te rend insensible aux contrôles, et viser un serviteur te sort du fight.",
         "en": "Ruthless Onslaught is a gap-closer, not damage: it makes you Unstoppable, and targeting a Minion is also a way out."
       },
       {
-        "fr": "Roame tôt pour farmer Viande fraîche, mais jamais au prix d'un objectif : ta courbe de puissance ne vaut rien sans la carte.",
+        "fr": "Roame tôt pour farmer Viande fraîche, mais jamais au prix d'un objectif : tes cumuls ne servent à rien si tu perds la carte.",
         "en": "Roam early to farm Fresh Meat, but never at the cost of an objective: your power curve is worthless without the map."
       }
     ],
@@ -40443,7 +40738,15 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "evzxAqKdBUo"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmfm4t2ae01lyy",
@@ -40977,7 +41280,22 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "Omstpx7br9M"
+      },
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "ZZv7sPA9UD4"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmw21n1bn01urg",
@@ -41386,7 +41704,7 @@ const HEROES = [
         "en": "Recall cleanses you: save it for the crowd control that would kill you, not for a comfortable reposition."
       },
       {
-        "fr": "Laisse les lanes à ton équipe : ta valeur est sur les cibles fragiles et immobiles, pas sur les vagues de serviteurs.",
+        "fr": "Laisse les lanes à ton équipe : tu es bien plus utile sur les cibles fragiles et peu mobiles que sur les vagues de serviteurs.",
         "en": "Leave the lanes to your team: your value is on squishy, immobile targets, not on Minion waves."
       }
     ],
@@ -41786,8 +42104,8 @@ const HEROES = [
       "en": "An Assassin who shreds High Health enemies."
     },
     "gameplay": {
-      "fr": "Tychus détruit les cibles les plus résistantes grâce à ses dégâts en pourcentage.",
-      "en": "Tychus melts the toughest targets thanks to %-Health damage."
+      "fr": "Tychus fait fondre les tanks avec Minigun, dont les dégâts dépendent des points de vie de la cible.",
+      "en": "Tychus melts tanks with Minigun, whose damage scales with the target's Health."
     },
     "spells": [
       {
@@ -41923,12 +42241,12 @@ const HEROES = [
         "en": "Minigun deals damage based on max Health: save it for tanks."
       },
       {
-        "fr": "Fonce et défonce sert autant à fuir qu'à se replacer.",
-        "en": "Run and Gun is as good for escaping as for repositioning."
+        "fr": "Fonce et défonce est ton seul dash : garde-le pour esquiver un CC. Tu peux aussi l'utiliser pendant Exécution.",
+        "en": "Run and Gun is your only dash: save it to dodge crowd control. You can also use it during Overkill."
       },
       {
-        "fr": "Tes attaques de base font plus de dégâts que ton Exécution sans talent, utilise-la pour poursuivre un ennemi.",
-        "en": "Your basic attacks deal more damage than your Overkill without a talent, so use it to chase an enemy."
+        "fr": "Sans talent dessus, Exécution tape moins fort que tes attaques de base : sers-t'en surtout pour finir un ennemi qui fuit.",
+        "en": "Without a talent for it, Overkill deals less damage than your Basic Attacks: use it mostly to finish a fleeing enemy."
       }
     ],
     "builds": [
@@ -42000,7 +42318,15 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "IKEcV-folDI"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmd9vhtv001o7p",
@@ -42415,8 +42741,8 @@ const HEROES = [
     ],
     "tips": [
       {
-        "fr": "Puissance d'El'druin peut servir pour ralentir un ennemi tout comme fuir un combat.",
-        "en": "El'druin's Might can be used to slow down an enemy or to flee from combat."
+        "fr": "Puissance d'El'druin a deux temps : l'épée ralentit, puis tu peux t'y téléporter. Regarde qui elle touche avant d'y aller.",
+        "en": "El'druin's Might has two steps: the sword Slows, then you can teleport to it. Check who it hits before you go in."
       },
       {
         "fr": "Vertu protège aussi tes alliés proches : place-toi entre eux et l'ennemi.",
@@ -43602,7 +43928,15 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "8e6_rmJy29Q"
+      }
+    ],
     "talentPool": [
       {
         "id": "tm1n5fg7d01ics",
@@ -43917,7 +44251,7 @@ const HEROES = [
       "en": "A Bruiser that can flex into dealing damage or protecting his team."
     },
     "gameplay": {
-      "fr": "Varian choisit son rôle dès le palier 4 : Provocation pour tanker, Lames jumelles de fureur pour les dégâts soutenus, ou Frappe du colosse pour le burst.",
+      "fr": "Varian choisit son rôle dès le palier 4 : Provocation pour tanker, Lames jumelles de fureur pour les dégâts continus, ou Frappe du colosse pour le burst.",
       "en": "Varian picks his role as early as tier 4: Taunt to tank, Twin Blades of Fury for sustained damage, or Colossus Smash for burst."
     },
     "spells": [
@@ -44478,7 +44812,7 @@ const HEROES = [
       "en": "A Summoner who can push multiple lanes with ease."
     },
     "gameplay": {
-      "fr": "Xul relève les serviteurs tombés en guerriers squelettes, ce qui lui donne une pression de lane permanente et un mur de corps en combat.",
+      "fr": "Xul relève les serviteurs morts en guerriers squelettes : il push en permanence, et ses squelettes gênent le passage en fight.",
       "en": "Xul raises fallen Minions as Skeletal Warriors, giving him permanent lane pressure and a wall of bodies in a fight."
     },
     "spells": [
@@ -44580,7 +44914,7 @@ const HEROES = [
         "en": "Your place is split-pushing: clear the wave, mount up, and go push the opposite lane while your team plays safe."
       },
       {
-        "fr": "Frappes maudites est l'un des meilleurs waveclears du jeu, et il détruit les héros qui vivent de leurs attaques de base.",
+        "fr": "Frappes maudites est l'un des meilleurs waveclears du jeu, et il détruit les héros qui comptent sur leurs attaques de base.",
         "en": "Cursed Strikes is one of the best waveclears in the game, and it wrecks Heroes who live off their Basic Attacks."
       },
       {
@@ -45605,8 +45939,8 @@ const HEROES = [
         "en": "Creep Tumor grants vision: cover the objectives and the bushes."
       },
       {
-        "fr": "Chasseur-tueur est une excellente source de dégâts à distance.",
-        "en": "Hunter Killer is an excellent ranged damage source."
+        "fr": "Chasseur-tueur poursuit une seule cible : lance-le sur un héros isolé, il continue de le taper pendant qu'il fuit.",
+        "en": "Hunter Killer chases a single target: cast it on an isolated Hero, it keeps hitting them as they run."
       },
       {
         "fr": "Tes invocations, Chasseur-tueur et Largage contaminé, peuvent tanker les sorts ennemis.",
@@ -45675,7 +46009,15 @@ const HEROES = [
         "isNew": false
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie Grand Maître : analyse et explications",
+          "en": "Grand Master game: analysis and explanations"
+        },
+        "youtubeId": "iPxEnYt_2Y0"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmy5r2zag01egs",
@@ -45990,8 +46332,8 @@ const HEROES = [
       "en": "A Support that can enable deadly allies and is good at preventing burst damage."
     },
     "gameplay": {
-      "fr": "Chaque bouclier de Zarya absorbé se convertit en Énergie, qui gonfle durablement ses dégâts. Elle protège un allié plongé et le fait payer très cher.",
-      "en": "Every Shield Zarya has absorbed converts into Energy, which lastingly inflates her damage. She protects a dived ally and makes it very costly."
+      "fr": "Les boucliers de Zarya transforment les dégâts absorbés en Énergie, qui augmente ses propres dégâts. Elle protège un allié qui se fait dive et fait payer l'agresseur.",
+      "en": "Zarya's Shields turn absorbed damage into Energy, which boosts her own damage. She protects a dived ally and makes the attacker pay for it."
     },
     "spells": [
       {
@@ -47806,7 +48148,22 @@ const HEROES = [
         "isNew": true
       }
     ],
-    "guideVideos": [],
+    "guideVideos": [
+      {
+        "title": {
+          "fr": "Partie classée Maître",
+          "en": "Master ranked game"
+        },
+        "youtubeId": "Hnv1BXCmZno"
+      },
+      {
+        "title": {
+          "fr": "Présentation de Xal'atath",
+          "en": "Introducing Xal'atath"
+        },
+        "youtubeId": "n6pxfcxrXEA"
+      }
+    ],
     "talentPool": [
       {
         "id": "tmtzw8rkp78f1m",
