@@ -157,7 +157,7 @@ body:has(.est-accueil) .retour { display: none; }
 /* Page d'un héros avant app.js : la bannière est déjà la bonne, le texte ne sort que si le
    chargement traîne (.github/scripts/pages.mjs). */
 .attente { margin-top: 20px; display: grid; gap: 12px; animation: attente 0s 4s both; }
-:root[lang=en] .est-statique { visibility: hidden; }
+:root.autre-langue .est-statique { visibility: hidden; }
 @keyframes attente { from { visibility: hidden; } to { visibility: visible; } }
 .detail-title { font-size: 50px; line-height: 1.1; text-shadow: 0 2px 12px hsl(var(--teinte) 60% 8% / .7); }
 .detail-headline { max-width: min(480px, 48%); margin-top: 8px; line-height: 1.4; text-shadow: 0 1px 8px hsl(var(--teinte) 60% 8%); }

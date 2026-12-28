@@ -8,7 +8,7 @@
   <!-- Un héros tout juste ajouté n'a sa page qu'une minute plus tard (.github/workflows/pages.yml).
        En attendant, son adresse mène ici : on ouvre sa fiche depuis l'accueil. -->
   <script>
-    var m = location.pathname.match(/^(\/[^\/]+\/)([A-Za-z0-9_-]+)\/?$/);
+    var m = location.pathname.match(/^(\/[^\/]+\/(?:en\/)?)([A-Za-z0-9_-]+)\/?$/);
     if (m) location.replace(m[1] + '#' + m[2].toLowerCase() + '/' + location.hash.slice(1));
   </script>
   <style>

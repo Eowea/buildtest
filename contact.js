@@ -43,6 +43,9 @@ const CT_DICT = {
 const getInitialLangCt = () => {
   const saved = localStorage.getItem('eowea_lang');
   if (saved) return saved;
+  // Le lien du site transmet la langue affichée (?lang=), qui peut venir de l'adresse et non d'un choix.
+  const transmise = /[?&]lang=(fr|en)\b/.exec(location.search);
+  if (transmise) return transmise[1];
   const browserLang = navigator.language || navigator.userLanguage;
   return (browserLang && browserLang.toLowerCase().startsWith('fr')) ? 'fr' : 'en';
 };
@@ -139,7 +142,7 @@ function renderRetour() {
   const r = ctRetour();
   if (!r) {
     // Venu de l'accueil, ou héros inconnu : on ne promet pas un retour qu'on ne sait pas tenir.
-    ctEls.retourZone.innerHTML = `<a class="retour-lien" href="index.html">${CT_FLECHE}`
+    ctEls.retourZone.innerHTML = `<a class="retour-lien" href="${ctState.lang === 'en' ? 'en/' : 'index.html'}">${CT_FLECHE}`
       + `<span>${ctEsc(ctT('backToBuilds'))}</span></a>`;
     return;
   }
@@ -147,7 +150,7 @@ function renderRetour() {
   const portrait = r.hero.portrait
     ? `<img class="retour-portrait" src="${ctEsc(r.hero.portrait)}" alt="" loading="lazy" onerror="this.remove();" />`
     : '';
-  ctEls.retourZone.innerHTML = `<a class="retour-lien" href="index.html#${ctEsc(r.fragment)}">`
+  ctEls.retourZone.innerHTML = `<a class="retour-lien" href="${ctState.lang === 'en' ? 'en/' : ''}${ctEsc(r.fragment.replace(/^([^/]+)\/?/, '$1/#').replace(/#$/, ''))}">`
     + CT_FLECHE + portrait
     + `<span>${ctEsc(ctT('backToHero', { n: nom }))}</span></a>`;
 }

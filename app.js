@@ -111,6 +111,7 @@
       sortRecentHint: { fr: "Les builds mis à jour récemment d'abord", en: "Recently updated builds first" },
       showAllHeroes: { fr: "Tout afficher", en: "Show all" },
       randomHero: { fr: "Héros au hasard", en: "Random hero" },
+      homeTitle: { fr: "Eowea - Builds HotS", en: "Eowea - HotS Builds" },
       pageTitle: { fr: "{n} : builds et talents HotS - Eowea", en: "{n}: HotS builds and talents - Eowea" },
       seeBuild: { fr: "Voir le build", en: "See the build" },
       gpuOffTitle: { fr: "Accélération matérielle non utilisée", en: "Hardware acceleration is not in use" },
@@ -142,13 +143,19 @@ const RACINE = (() => {
   if (b) b.href = b.href;
   return new URL('.', document.baseURI).pathname;
 })();
+// La page demandée, sous la racine : « jaina », « en/jaina » ou rien pour l'accueil.
+const pageDemandee = () => location.pathname.startsWith(RACINE) ? location.pathname.slice(RACINE.length).replace(/^index\.html$/, '') : '';
+// Les adresses anglaises sont sous « en/ » : un lien partagé garde sa langue, et son aperçu aussi.
+const racineLangue = () => RACINE + (state.lang === 'en' ? 'en/' : '');
 
-//Détection automatique de la langue
+// Détection de la langue : celle que le visiteur a choisie, sinon celle de l'adresse, sinon
+// celle du navigateur (accueil sans « en/ »). Un moteur de recherche se dit toujours anglais :
+// il s'en tient à l'adresse, sans quoi il lirait la page française en anglais.
 const getInitialLang = () => {
-      // Les robots des moteurs de recherche se disent anglais : ils liraient le site en anglais sous un titre français.
-      if (/bot\b|crawler|spider/i.test(navigator.userAgent)) return 'fr';
       const saved = localStorage.getItem('eowea_lang');
       if (saved) return saved;
+      if (/^en(\/|$)/.test(pageDemandee())) return 'en';
+      if (pageDemandee() || /bot\b|crawler|spider/i.test(navigator.userAgent)) return 'fr';
       const browserLang = navigator.language || navigator.userLanguage;
       return (browserLang && browserLang.toLowerCase().startsWith('fr')) ? 'fr' : 'en';
     };
@@ -387,6 +394,7 @@ function markEverythingAsSeen(hero) {
       els.searchInput.placeholder = t('searchPlaceholder');
       document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === state.lang));
       $('retourBtn').textContent = t('back');
+      els.homeBtn.href = racineLangue();
     }
 
     /* Sur la page d'un héros, la liste n'apparaît que le temps d'une recherche, par-dessus la
@@ -407,7 +415,7 @@ function markEverythingAsSeen(hero) {
       const pied = $('siteFooter');
       if (!pied) return;
       const retour = (state.heroId ? looseHashEncode(state.heroId) + '/' : '') + (location.hash || '').replace(/^#/, '');
-      const cible = 'contact.html' + (retour ? '?retour=' + encodeURIComponent(retour) : '');
+      const cible = 'contact.html?lang=' + state.lang + (retour ? '&retour=' + encodeURIComponent(retour) : '');
       pied.innerHTML = `<span class="footer-note">${escapeHtml(t('footerNote'))}</span>`
         + `<a class="footer-link" href="${escapeHtml(cible)}">`
         + `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 7 9 6 9-6"/></svg>`
@@ -585,7 +593,7 @@ function markEverythingAsSeen(hero) {
         const fin = badgeHtml || (state.role === 'all' ? `<span class="hero-role" title="${esc(locRole(h.role))}">${iconeRole(h.role)}</span>`
           : (bCount > 1 ? `<span class="hero-role">${bCount} builds</span>` : ''));
         const ban = banniereDe(h);
-        return `<a class="hero-link${ban.classe.includes('art-portrait')?' sans-art':''}${h.id===state.heroId?' active':''}" style="--teinte:${ban.teinte};--art:url(${esc(ban.src)})" href="${esc(h.id)}/" data-hero-id="${h.id}"${h.id===state.heroId?' aria-current="true"':''}>`
+        return `<a class="hero-link${ban.classe.includes('art-portrait')?' sans-art':''}${h.id===state.heroId?' active':''}" style="--teinte:${ban.teinte};--art:url(${esc(ban.src)})" href="${racineLangue()}${esc(h.id)}/" data-hero-id="${h.id}"${h.id===state.heroId?' aria-current="true"':''}>`
             + `<span class="portrait" data-fallback="${esc(initials(loc(h.name)))}"><img src="${h.portrait}" alt="" loading="lazy" onerror="this.parentNode.classList.add('fallback');this.remove();" /></span>`
             + `<span class="hero-name">${esc(loc(h.name))}</span>${fin}</a>`;
     }).join('');
@@ -1086,7 +1094,7 @@ function texteVersOptions(hero, texte) {
 
 function lienDuBuild(hero, code, opts) {
   const suffixe = optionsVersTexte(hero, opts || {});
-  return location.origin + RACINE + looseHashEncode(hero.id) + '/#' + looseHashEncode(code) + (suffixe ? '/' + suffixe : '') + '/';
+  return location.origin + racineLangue() + looseHashEncode(hero.id) + '/#' + looseHashEncode(code) + (suffixe ? '/' + suffixe : '') + '/';
 }
 
 /* Les choix du visiteur remis dans la forme que renderTalentBoard attend : un talent
@@ -1888,7 +1896,7 @@ function renderDetail() {
   bindIssuesCarousel(els.detailView);
 }
     // Ouvrir une fiche, par n'importe quel chemin (portrait, lien, recherche), retire la pastille du héros.
-    function renderAll() { document.documentElement.lang = state.lang; updateStaticLang(); ensureSelection(); const ouvert = currentHero(); if (ouvert) markEverythingAsSeen(ouvert); renderHeader(); renderFilters(); renderHeroList(); renderDetail(); updateHash(); montrerHerosActif(); document.title = ouvert ? t('pageTitle', { n: loc(ouvert.name) }) : 'Eowea - Builds HotS'; }
+    function renderAll() { document.documentElement.lang = state.lang; updateStaticLang(); ensureSelection(); const ouvert = currentHero(); if (ouvert) markEverythingAsSeen(ouvert); renderHeader(); renderFilters(); renderHeroList(); renderDetail(); updateHash(); montrerHerosActif(); document.title = ouvert ? t('pageTitle', { n: loc(ouvert.name) }) : t('homeTitle'); }
     // Encodage minimal : on n'échappe que ce qui casserait vraiment le fragment d'URL
     // (espace, %, & et #). Le "/" du format compact heroId/code reste tel quel :
     // encodeURIComponent triplerait inutilement la taille des caractères courants
@@ -1918,8 +1926,8 @@ function renderDetail() {
     function updateHash() {
       const h = currentHero();
       clampBuildIndex(h);
-      if (!h) { ecrireAdresse(RACINE + (state.auteur ? '#' + morceauAuteur() : '')); renderFooter(); return; }
-      const page = RACINE + looseHashEncode(state.heroId) + '/';
+      if (!h) { ecrireAdresse(racineLangue() + (state.auteur ? '#' + morceauAuteur() : '')); renderFooter(); return; }
+      const page = racineLangue() + looseHashEncode(state.heroId) + '/';
       // En mode « Partager mon build », c'est le code du visiteur qui part dans l'adresse :
       // la barre d'adresse reste donc partageable telle quelle, à tout moment. Tant
       // qu'il manque un palier, on ne met que le héros — un code incomplet ne vaut rien.
@@ -1953,7 +1961,7 @@ function renderDetail() {
       const raw = (location.hash || '').replace(/^#/, '').replace(/\/+$/, '');
       // Le héros vient de l'adresse de la page (« /builds/jaina/ »), ou du fragment pour les
       // liens partagés avant que chaque héros ait la sienne (« /builds/#jaina/… »).
-      const deLaPage = location.pathname.startsWith(RACINE) ? location.pathname.slice(RACINE.length).split('/')[0] : '';
+      const deLaPage = pageDemandee().replace(/^en\//, '').split('/')[0];
       const existe = id => HEROES.some(h => h.id === id && h.enabled !== false);
       if (!raw && !existe(deLaPage)) return;
       // Trois morceaux au plus : héros / code / optionnels. Le code [T…] ne contient
