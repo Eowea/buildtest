@@ -53,6 +53,7 @@ const PLACES_3D = {
 };
 // Force des lueurs (yeux, runes, armes) réglée par le jeu, par texture ; 2 quand elle n'est pas citée.
 const LUEUR_3D = {
+  0: ['xalatath_base'],   // sa texture de lueur est un gris uniforme : elle voilait tout le modèle
   1: ['anduin_base', 'anduincard', 'auriel_base', 'lostbaleog_base', 'dva_base', 'losterik_base', 'steak', 'greymane_base', 'jaina_base',
     'medivh_base', 'storm_pet_rexxarmisha_base', 'lostolaf_base', 'lostolafturkey', 'orphea_base', 'ragnaros_base', 'sgthammertreads_base',
     'stukov_base', 'd2necrom_base', 'zarya_base', 'storm_hero_ragnarosskirt_base_diff'],
@@ -64,8 +65,6 @@ const LUEUR_3D = {
 };
 // Textures que le jeu éclaircit un peu (× 1,15).
 const CLAIRS_3D = ['tychus_base_v13', 'stitches', 'tyrael'];
-// Angle de départ, quand le menu du jeu ne montre pas le héros de face.
-const ANGLE_3D = { sgthammer: -0.5 };
 // L'écran du jeu joue la pose au ralenti, à mi-vitesse, sauf pour ces héros.
 const PLEINE_VITESSE_3D = new Set(['anduin', 'blaze', 'deathwing', 'hogger', 'liming', 'mei', 'xalatath']);
 
@@ -320,7 +319,7 @@ async function montrer(id, boite) {
     modeles.set(id, (p => { modeles.delete(id); return p; })(modeles.get(id) || Promise.resolve(m)));
     if (model) pivot.remove(model);
     fxClear();
-    model = m.o; pivot.add(model); pivot.rotation.y = ANGLE_3D[id] ?? 0;
+    model = m.o; pivot.add(model); pivot.rotation.y = 0;
     mixers = m.joues.filter(j => j.clips.length).map(j => jouer(j, PLEINE_VITESSE_3D.has(id) ? 1 : 0.5));
     pivot.updateMatrixWorld(true);
     if (m.effets) fxBuild(model, m.effets, null);
@@ -342,13 +341,13 @@ function cacher() { if (renderer) { renderer.domElement.hidden = true; marche(fa
 // Repère M3 d'un émetteur -> axes locaux de son nœud dans le GLB.
 let FX_AXIS;
 const FX_WIDTH=0.5;   // largeur d'un ruban (unités du modèle) pour une échelle de 1, réglée à l'œil
-const FX_VS=`attribute float a;attribute float fr;varying vec2 vUv;varying float vA,vFr;
-void main(){vUv=uv;vA=a;vFr=fr;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.0);}`;
+const FX_VS=`attribute float a;attribute float fr;attribute vec3 teinte;varying vec2 vUv;varying float vA,vFr;varying vec3 vC;
+void main(){vUv=uv;vA=a;vFr=fr;vC=teinte;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.0);}`;
 // Nébuleuse du jeu, fixe à l'écran : on la voit à travers l'encre et la fumée de Gall.
 const FX_CIEL=`vec3 ciel(sampler2D t,float s){return texture2D(t,gl_FragCoord.xy*0.0022+vec2(s*0.01,s*0.07)).rgb*0.75;}`;
 const FX_FS=`uniform sampler2D tE,tA1,tA2,tD;uniform vec4 uE,uA1,uA2,uD,cA1,cA2;uniform vec3 uC;uniform vec2 uFlip;
-uniform float uT,uGain,uSeuil;uniform bool uRib,uNormal,uCiel;
-varying vec2 vUv;varying float vA,vFr;
+uniform float uT,uGain,uSeuil,uFeu;uniform bool uRib,uNormal,uCiel;
+varying vec2 vUv;varying float vA,vFr;varying vec3 vC;
 vec2 tc(vec4 L){
  vec2 t=uRib?vec2(vUv.x*L.y-uT*L.z,vUv.y*L.y):vec2(vUv.y*L.y,(1.0-vUv.x)*L.y-uT*L.z);
  if(uFlip.x>0.0){t=(fract(t)+vec2(mod(vFr,uFlip.x),floor(vFr/uFlip.x)))/uFlip;}
@@ -357,9 +356,11 @@ vec2 tc(vec4 L){
 ${FX_CIEL}
 void main(){
  vec3 col=uCiel?ciel(tE,uT):(uE.w>0.0?texture2D(tE,tc(uE)).rgb*uE.x:vec3(1.0))*uC;
+ if(uFeu>0.0){vec3 f=pow(texture2D(tE,tc(uE)).rgb,vec3(2.2));col=pow(min(pow(vC,vec3(2.2))*(f.r+f.g*uFeu),1.0),vec3(0.4545));} // flamme du jeu, calculée en lumière linéaire : sa teinte change avec l'âge
  float al=vA;
  if(uA1.w>0.0)al*=clamp((dot(texture2D(tA1,tc(uA1)),cA1)*uA1.x-uSeuil)/(1.0-uSeuil),0.0,1.0); // seuil : efface le grain autour des flammes
  if(uA2.w>0.0)al*=clamp(dot(texture2D(tA2,tc(uA2)),cA2)*uA2.x,0.0,1.0);
+ if(uFeu>0.0){vec2 b=min(vUv,1.0-vUv);al=min(pow(al,0.45)*1.25,1.0)*smoothstep(0.02,0.12,min(b.x,b.y));} // même raison : le mélange linéaire du jeu la montre plus dense ; bord du carré effacé
  if(uD.w>0.0)col*=0.55+0.9*texture2D(tD,tc(uD)).r*uD.x;
  gl_FragColor=vec4(col*al*uGain,uNormal?al:0.0);
 }`;
@@ -378,7 +379,7 @@ function fxClear(){if(LAMPE_FX.uLc.value)LAMPE_FX.uLc.value.set(0,0,0,0);fx.forE
 function fxTexUrl(skin,v,name){return (v&&v.fxTex&&v.fxTex[name])||(skin.fxTex||{})[name]}
 function fxIsDark(d){return d.normal||d.color&&Math.max(...d.color)<0.5}
 function fxMaterial(d){
- const u={uT:{value:0},uSeuil:{value:d.seuil||0},uGain:{value:d.gain||(d.kind==='ribbon'?1.1:1.0)},uRib:{value:d.kind==='ribbon'},uNormal:{value:fxIsDark(d)},uCiel:{value:!!d.ciel},
+ const u={uT:{value:0},uSeuil:{value:d.seuil||0},uFeu:{value:d.feu||0},uGain:{value:d.gain||(d.kind==='ribbon'?1.1:1.0)},uRib:{value:d.kind==='ribbon'},uNormal:{value:fxIsDark(d)},uCiel:{value:!!d.ciel},
   uC:{value:new THREE.Color(...(d.color||[1,1,1]))},uFlip:{value:new THREE.Vector2(...(d.flip&&d.flip[0]>1?d.flip:[0,0]))}};
  [['emis1','tE','uE',null],['alpha1','tA1','uA1','cA1'],['alpha2','tA2','uA2','cA2'],['diff','tD','uD',null]].forEach(([slot,t,l,c])=>{
   const L=d.layers[slot],ok=L&&(!L.uv||L.uv==='UV0');
@@ -453,6 +454,12 @@ vec3 stars=texture2D(tE,uv).rgb*1.6*ndv*ndv;
 vec3 col=vec3(0.006,0.004,0.016)+stars*uI+uC*(pow(fr,2.5)*0.9+pow(fr,7.0)*1.8);
 gl_FragColor=vec4(col,1.0);}`});
 }
+// Sphère de Kael'thas : couleur unie, plus claire là où elle fait face à la caméra.
+function fxBouleMaterial(d){
+ return new THREE.ShaderMaterial({uniforms:{uT:{value:0},uC:{value:new THREE.Color(...d.color)},uK:{value:new THREE.Vector3(...d.coeur)}},
+  vertexShader:`varying vec3 vN,vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.0);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`uniform vec3 uC,uK;varying vec3 vN,vV;void main(){gl_FragColor=vec4(min(uC+uK*clamp(dot(normalize(vN),normalize(vV)),0.0,1.0),1.0),1.0);}`});
+}
 // Boule d'encre de Gall (matériaux Ink et 07 - Default du jeu) : une peau sombre qui ondule, violette sur les bords,
 // et des taches vives là où les vagues qui la parcourent font face à la caméra.
 function fxEncreMaterial(d){
@@ -483,7 +490,7 @@ gl_FragColor=vec4(col,1.0);}`}),true);
 }
 function fxSetTextures(skin,v){
  fx.forEach(f=>{
-  if(f.d.kind==='defile'||f.d.kind==='lampe')return;
+  if(!f.d.layers||f.d.kind==='defile')return;
   if(f.d.kind==='mesh'){f.d.layers.slice(0,6).forEach((l,i)=>{const url=fxTexUrl(skin,v,l.tex);
    if(url)getTex(url,l.ch==='rgb'&&!l.brut).then(x=>{f.mats.forEach(m=>{if(m.uniforms['t'+i])m.uniforms['t'+i].value=x})}).catch(()=>{})});return}
   const u=f.mesh.material.uniforms;
@@ -523,12 +530,12 @@ function fxBuild(obj,skin,v){
   if(!node&&d.place){node=new THREE.Object3D();node.name=ici;node.position.set(...d.place);obj.add(node)} // fixe devant le héros, sans suivre un os
   if(!node)return;
   if(d.kind==='lampe'){LAMPE_FX.uLc.value.set(...d.color,d.pres);fx.push({d,node,mats:[]});return}
-  if(d.kind==='orb'){const m=fxOrbMaterial(d),mesh=new THREE.Mesh(new THREE.SphereGeometry(d.radius,48,32),m);
+  if(d.kind==='orb'||d.kind==='boule'){const m=d.kind==='orb'?fxOrbMaterial(d):fxBouleMaterial(d),mesh=new THREE.Mesh(new THREE.SphereGeometry(d.radius,48,32),m);
    mesh.renderOrder=9;node.add(mesh);fx.push({d,node,mesh,mats:[m]});return}
   const n=d.kind==='ribbon'?64:Math.max(4,Math.min(d.max||30,64));
   const g=new THREE.BufferGeometry();
   const attr=(k,size)=>g.setAttribute(k,new THREE.BufferAttribute(new Float32Array(n*4*size),size).setUsage(THREE.DynamicDrawUsage));
-  attr('position',3);attr('uv',2);attr('a',1);attr('fr',1);
+  attr('position',3);attr('uv',2);attr('a',1);attr('fr',1);attr('teinte',3);
   const idx=[];for(let i=0;i<n;i++){const b=i*4;idx.push(b,b+1,b+2,b+2,b+1,b+3)}g.setIndex(idx);
   const mesh=new THREE.Mesh(g,fxMaterial(d));mesh.frustumCulled=false;if(d.devant)mesh.material.depthTest=false;mesh.renderOrder=d.order??(d.sprite?11:10); // le cœur passe sur ses anneaux
   scene.add(mesh);
@@ -537,20 +544,26 @@ function fxBuild(obj,skin,v){
  fxSetTextures(skin,v);
 }
 const lerp3=(a,mid,t)=>t<mid?a[0]+(a[1]-a[0])*(t/Math.max(mid,1e-3)):a[1]+(a[2]-a[1])*((t-mid)/Math.max(1-mid,1e-3));
-function fxQuad(f,q,a0,a1,b0,b1,u0,u1,al0,al1,fr){ // deux paires de sommets : (a0,a1) à u0, (b0,b1) à u1
+function fxQuad(f,q,a0,a1,b0,b1,u0,u1,al0,al1,fr,teinte){ // deux paires de sommets : (a0,a1) à u0, (b0,b1) à u1
  const at=f.mesh.geometry.attributes,o=q*4;
  [a0,a1,b0,b1].forEach((p,i)=>{at.position.array.set([p.x,p.y,p.z],(o+i)*3)});
  at.uv.array.set([u0,0,u0,1,u1,0,u1,1],o*2);at.a.array.set([al0,al0,al1,al1],o);at.fr.array.fill(fr||0,o,o+4);
+ if(teinte)for(let i=0;i<4;i++)at.teinte.array.set(teinte,(o+i)*3);
 }
 function fxAxis(node,ax,out){return out.copy(FX_AXIS[ax]).transformDirection(node.matrixWorld)}
 function fxSpawnLocal(d,out){ // point de départ dans la forme d'émission (axes M3)
  const [r0,r1]=d.radius||[0,0];
- if(d.shape==='CYLINDER'&&r1){const r=Math.sqrt(r0*r0+(r1*r1-r0*r0)*Math.random()),t=Math.random()*Math.PI*2;return out.set(Math.cos(t)*r,Math.sin(t)*r,0)}
+ if(d.shape==='CYLINDER'&&r1){const r=Math.sqrt(r0*r0+(r1*r1-r0*r0)*Math.random()),t=Math.random()*Math.PI*2;return out.set(Math.cos(t)*r,Math.sin(t)*r,(Math.random()-0.5)*(d.haut||0))}
  if(d.shape!=='SPHERE'||!r1)return out.set(0,0,0);
  const r=r0+(r1-r0)*Math.cbrt(Math.random());out.set(Math.random()*2-1,Math.random()*2-1,Math.random()*2-1);
  return out.lengthSq()>1e-6?out.normalize().multiplyScalar(r):out.set(0,0,r);
 }
 const fxToNode=x=>new THREE.Vector3().addScaledVector(FX_AXIS.x,x.x).addScaledVector(FX_AXIS.y,x.y).addScaledVector(FX_AXIS.z,x.z);
+// Couleur d'une particule selon son âge : début, milieu tenu de teinteMid à teinteFin, fin.
+function fxTeinte(d,t){
+ const [a,b,c]=d.teintes,k=t<d.teinteMid?t/d.teinteMid:t<d.teinteFin?0:(t-d.teinteFin)/(1-d.teinteFin),[x,y]=t<d.teinteMid?[a,b]:[b,c];
+ return x.map((v,i)=>v+(y[i]-v)*k);
+}
 let _bq;
 function fxUpdate(dt){
  if(!fx.length)return;
@@ -559,7 +572,7 @@ function fxUpdate(dt){
  fx.forEach(f=>{
   const d=f.d;
   f.mats.forEach(m=>{m.uniforms.uT.value=fxTime});
-  if(d.kind==='orb')return;
+  if(d.kind==='orb'||d.kind==='boule')return;
   if(d.kind==='defile'){f.textures.forEach(t=>{t.offset.set((d.scroll[0]*fxTime)%1,(d.scroll[1]*fxTime)%1)});return}
   if(d.kind==='mesh'){ // maillage face caméra (auréole) : rotation monde = celle de la caméra
    if(d.billboard)f.hits.forEach(c=>{c.quaternion.copy(c.parent.getWorldQuaternion(_bq).invert().multiply(camera.quaternion))});
@@ -600,7 +613,7 @@ function fxUpdate(dt){
     if(d.emit==='RADIAL'||d.emit==='RANDOM')dir.set(Math.random()*2-1,Math.random()*2-1,Math.random()*2-1).normalize();
     const cells=d.flip&&d.flip[0]>1?d.flip[0]*d.flip[1]:0,rot=d.rot||[0,0];
     const p={age:0,life,r:Math.random(),loc:fxToNode(fxSpawnLocal(d,new THREE.Vector3())),vloc:fxToNode(dir).multiplyScalar(sp),
-     fr:cells?Math.floor(Math.random()*cells):0,ang:rot[0]+(rot[1]-rot[0])*Math.random()};
+     fr:cells?Math.floor(Math.random()*cells):0,ang:rot[0]+(rot[1]-rot[0])*Math.random(),tour:(d.tour||0)*(Math.random()*2-1)};
     if(d.world){p.p=node.localToWorld(p.loc.clone());p.v=p.vloc.clone().transformDirection(node.matrixWorld).multiplyScalar(sp*s)}
     f.pts.push(p);
    }
@@ -616,15 +629,15 @@ function fxUpdate(dt){
      if(d.kind==='ray'){const L=b.distanceTo(a),mx=(d.tail||1)*s;if(L>mx)b=a.clone().lerp(b,mx/L)}}
     if(d.kind==='billboard'){
      // carré face à la caméra, tourné de son angle propre
-     const up=_w.copy(camera.up).applyQuaternion(_q.setFromAxisAngle(camDir,p.ang)).multiplyScalar(size);
+     const up=_w.copy(camera.up).applyQuaternion(_q.setFromAxisAngle(camDir,p.ang+p.tour*t)).multiplyScalar(size);
      a=b.clone().sub(up);b=b.clone().add(up);
     }
     const side=_w.copy(b).sub(a).cross(camDir).normalize().multiplyScalar(size);
-    if(quads<f.n)fxQuad(f,quads++,a.clone().sub(side),a.clone().add(side),b.clone().sub(side),b.clone().add(side),0,1,al,al,d.film?Math.min(d.flip[0]*d.flip[1]-1,Math.floor(t*(d.film>1?d.film:d.flip[0]*d.flip[1]))):p.fr);
+    if(quads<f.n)fxQuad(f,quads++,a.clone().sub(side),a.clone().add(side),b.clone().sub(side),b.clone().add(side),0,1,al,al,d.film?Math.min(d.flip[0]*d.flip[1]-1,Math.floor(t*(d.film>1?d.film:d.flip[0]*d.flip[1]))):p.fr,d.teintes&&fxTeinte(d,t));
    });
   }
   geo.setDrawRange(0,quads*6);
-  ['position','uv','a','fr'].forEach(k=>{geo.attributes[k].needsUpdate=true});
+  ['position','uv','a','fr','teinte'].forEach(k=>{geo.attributes[k].needsUpdate=true});
  });
 }
 function initEffets() {

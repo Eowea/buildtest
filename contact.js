@@ -37,6 +37,8 @@ const CT_DICT = {
   },
   backToHero: { fr: "Retour sur {n}", en: "Back to {n}" },
   backToBuilds: { fr: "Retour aux builds", en: "Back to the builds" },
+  // Même texte que footerRights dans app.js.
+  rights: { fr: "© 2026 Eowea, tous droits réservés sur le code et les textes du site. Heroes of the Storm, ses modèles 3D, ses images et ses icônes appartiennent à Blizzard Entertainment. Site de fan non officiel, sans lien avec Blizzard.", en: "© 2026 Eowea, all rights reserved on the site's code and texts. Heroes of the Storm, its 3D models, images and icons belong to Blizzard Entertainment. Unofficial fan site, not affiliated with Blizzard." },
 };
 
 /* ── Utilities (copie autonome des helpers d'app.js, page indépendante) ── */
@@ -203,6 +205,7 @@ function renderCtAll() {
   renderCtHeader();
   renderRetour();
   renderContact();
+  $ct('droits').textContent = ctLoc(CT_DICT.rights);
   document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === ctState.lang));
 }
 

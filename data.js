@@ -505,66 +505,6 @@ const HEROES = [
           }
         ],
         "isNew": false
-      },
-      {
-        "enabled": false,
-        "order": 2,
-        "label": {
-          "fr": "Build Bombe Vivante (Anti-Mêlée)",
-          "en": "Living Bomb Build (Anti-Melee)"
-        },
-        "summary": {
-          "fr": "Dévastateur contre les compositions avec beaucoup de corps à corps.",
-          "en": "Devastating against melee-heavy compositions."
-        },
-        "buildCodeTitle": {
-          "fr": "CLIQUER POUR COPIER LE BUILD",
-          "en": "CLICK TO COPY THE BUILD"
-        },
-        "buildCode": "[T2322131,Kaelthas]",
-        "videos": [],
-        "updatedAt": {
-          "fr": "7 Septembre 2026",
-          "en": "September 7, 2026"
-        },
-        "talentSelections": [
-          {
-            "level": 1,
-            "primaryId": "tmrryr6jo4c48q",
-            "alternativeIds": []
-          },
-          {
-            "level": 4,
-            "primaryId": "tcxx1zr7516str",
-            "alternativeIds": []
-          },
-          {
-            "level": 7,
-            "primaryId": "tmrryr6jo3iuli",
-            "alternativeIds": []
-          },
-          {
-            "level": 10,
-            "primaryId": "tmrryr6joeg80q",
-            "alternativeIds": []
-          },
-          {
-            "level": 13,
-            "primaryId": "tmrryr6jod13x2",
-            "alternativeIds": []
-          },
-          {
-            "level": 16,
-            "primaryId": "tcxx1zr7520mkg",
-            "alternativeIds": []
-          },
-          {
-            "level": 20,
-            "primaryId": "tcxx1zr7521w4z",
-            "alternativeIds": []
-          }
-        ],
-        "isNew": false
       }
     ],
     "guideVideos": [
@@ -1044,66 +984,6 @@ const HEROES = [
           {
             "level": 16,
             "primaryId": "tmk7j3and11ad8",
-            "alternativeIds": []
-          },
-          {
-            "level": 20,
-            "primaryId": "tmrryr6jop1tna",
-            "alternativeIds": []
-          }
-        ],
-        "isNew": false
-      },
-      {
-        "enabled": false,
-        "order": 2,
-        "label": {
-          "fr": "Build Lumière",
-          "en": "Light Build"
-        },
-        "summary": {
-          "fr": "Build centré sur la Bombe de Lumière et les attaques de base.",
-          "en": "Build centered around Lightbomb and basic attacks."
-        },
-        "buildCodeTitle": {
-          "fr": "CLIQUER POUR COPIER LE BUILD",
-          "en": "CLICK TO COPY THE BUILD"
-        },
-        "buildCode": "[T2222222,Anduin]",
-        "videos": [],
-        "updatedAt": {
-          "fr": "",
-          "en": ""
-        },
-        "talentSelections": [
-          {
-            "level": 1,
-            "primaryId": "tmrryr6joy25rj",
-            "alternativeIds": []
-          },
-          {
-            "level": 4,
-            "primaryId": "tmrryr6joeu4zo",
-            "alternativeIds": []
-          },
-          {
-            "level": 7,
-            "primaryId": "tmrryr6jofjb75",
-            "alternativeIds": []
-          },
-          {
-            "level": 10,
-            "primaryId": "tmrryr6joopacq",
-            "alternativeIds": []
-          },
-          {
-            "level": 13,
-            "primaryId": "tmrryr6jopq9n2",
-            "alternativeIds": []
-          },
-          {
-            "level": 16,
-            "primaryId": "tmrryr6jo7jzzn",
             "alternativeIds": []
           },
           {
@@ -3308,66 +3188,6 @@ const HEROES = [
           }
         ],
         "isNew": false
-      },
-      {
-        "enabled": false,
-        "order": 2,
-        "label": {
-          "fr": "E Build",
-          "en": "E Build"
-        },
-        "summary": {
-          "fr": "Dégâts et dragons fréquents.",
-          "en": "Damage and frequent dragons."
-        },
-        "buildCodeTitle": {
-          "fr": "CLIQUER POUR COPIER LE BUILD",
-          "en": "CLICK TO COPY THE BUILD"
-        },
-        "buildCode": "[T3331333,Alexstrasza]",
-        "videos": [],
-        "updatedAt": {
-          "fr": "",
-          "en": ""
-        },
-        "talentSelections": [
-          {
-            "level": 1,
-            "primaryId": "tmrryr6joeq0ja",
-            "alternativeIds": []
-          },
-          {
-            "level": 4,
-            "primaryId": "tmrryr6jou3tky",
-            "alternativeIds": []
-          },
-          {
-            "level": 7,
-            "primaryId": "tmrryr6jokn8xj",
-            "alternativeIds": []
-          },
-          {
-            "level": 10,
-            "primaryId": "tmrryr6joiests",
-            "alternativeIds": []
-          },
-          {
-            "level": 13,
-            "primaryId": "tmrryr6jol2wqz",
-            "alternativeIds": []
-          },
-          {
-            "level": 16,
-            "primaryId": "tmrryr6joxdbs0",
-            "alternativeIds": []
-          },
-          {
-            "level": 20,
-            "primaryId": "tmrryr6jo8uzwx",
-            "alternativeIds": []
-          }
-        ],
-        "isNew": false
       }
     ],
     "guideVideos": [],
@@ -4958,66 +4778,6 @@ const HEROES = [
           }
         ],
         "isNew": false
-      },
-      {
-        "enabled": false,
-        "order": 2,
-        "label": {
-          "fr": "Transcendance",
-          "en": "Transcendence"
-        },
-        "summary": {
-          "fr": "Le build soin classique et soutenu.",
-          "en": "The classic sustained healing build."
-        },
-        "buildCodeTitle": {
-          "fr": "CLIQUER POUR COPIER LE BUILD",
-          "en": "CLICK TO COPY THE BUILD"
-        },
-        "buildCode": "[T1121331,Kharazim]",
-        "videos": [],
-        "updatedAt": {
-          "fr": "14 Août 2026",
-          "en": "August 14, 2026"
-        },
-        "talentSelections": [
-          {
-            "level": 1,
-            "primaryId": "tmq8v3khz01n1q",
-            "alternativeIds": []
-          },
-          {
-            "level": 4,
-            "primaryId": "tmq8v3khz04eup",
-            "alternativeIds": []
-          },
-          {
-            "level": 7,
-            "primaryId": "tmq8v3khz0836c",
-            "alternativeIds": []
-          },
-          {
-            "level": 10,
-            "primaryId": "tmq8v3khz10ocb",
-            "alternativeIds": []
-          },
-          {
-            "level": 13,
-            "primaryId": "tmq8v3khz14c43",
-            "alternativeIds": []
-          },
-          {
-            "level": 16,
-            "primaryId": "tmq8v3khz176qz",
-            "alternativeIds": []
-          },
-          {
-            "level": 20,
-            "primaryId": "tmq8v3khz1842q",
-            "alternativeIds": []
-          }
-        ],
-        "isNew": false
       }
     ],
     "guideVideos": [],
@@ -6050,66 +5810,6 @@ const HEROES = [
     ],
     "builds": [
       {
-        "enabled": false,
-        "order": 2,
-        "label": {
-          "fr": "Build Protection",
-          "en": "Safeguard Build"
-        },
-        "summary": {
-          "fr": "Armure maximale pour sauver les cibles.",
-          "en": "Maximum armor to save targets."
-        },
-        "buildCodeTitle": {
-          "fr": "CLIQUER POUR COPIER LE BUILD",
-          "en": "CLICK TO COPY THE BUILD"
-        },
-        "buildCode": "[T2222233,LtMorales]",
-        "videos": [],
-        "updatedAt": {
-          "fr": "14 Août 2026",
-          "en": "August 14, 2026"
-        },
-        "talentSelections": [
-          {
-            "level": 1,
-            "primaryId": "tmn4x9mor0223a",
-            "alternativeIds": []
-          },
-          {
-            "level": 4,
-            "primaryId": "tmn4x9mor05tb2",
-            "alternativeIds": []
-          },
-          {
-            "level": 7,
-            "primaryId": "tmn4x9mor084ww",
-            "alternativeIds": []
-          },
-          {
-            "level": 10,
-            "primaryId": "tmn4x9mor11txh",
-            "alternativeIds": []
-          },
-          {
-            "level": 13,
-            "primaryId": "tmn4x9mor13dsf",
-            "alternativeIds": []
-          },
-          {
-            "level": 16,
-            "primaryId": "tmn4x9mor172j9",
-            "alternativeIds": []
-          },
-          {
-            "level": 20,
-            "primaryId": "tmn4x9mor20bc9",
-            "alternativeIds": []
-          }
-        ],
-        "isNew": false
-      },
-      {
         "enabled": true,
         "order": 1,
         "label": {
@@ -6650,30 +6350,6 @@ const HEROES = [
             "alternativeIds": []
           }
         ]
-      },
-      {
-        "enabled": false,
-        "order": 2,
-        "label": {
-          "fr": "Build Sarments",
-          "en": "Roots Build"
-        },
-        "summary": {
-          "fr": "Plus de contrôle et de zoning.",
-          "en": "More control and zoning."
-        },
-        "buildCodeTitle": {
-          "fr": "CLIQUER POUR COPIER LE BUILD",
-          "en": "CLICK TO COPY THE BUILD"
-        },
-        "buildCode": "",
-        "videos": [],
-        "updatedAt": {
-          "fr": "",
-          "en": ""
-        },
-        "talentSelections": [],
-        "isNew": false
       }
     ],
     "guideVideos": [
@@ -7731,36 +7407,6 @@ const HEROES = [
         "isNew": false
       },
       {
-        "enabled": false,
-        "order": 2,
-        "label": {
-          "fr": "Build soin",
-          "en": "Healing Build"
-        },
-        "summary": {
-          "fr": "Sniper à très longue distance pour poke.",
-          "en": "Very long-range sniper build for poke."
-        },
-        "buildCodeTitle": {
-          "fr": "CLIQUER POUR COPIER LE BUILD",
-          "en": "CLICK TO COPY THE BUILD"
-        },
-        "buildCode": "[T2332312,Tyrande]",
-        "videos": [],
-        "updatedAt": {
-          "fr": "",
-          "en": ""
-        },
-        "talentSelections": [
-          {
-            "level": 1,
-            "primaryId": "tmrryr6joux1d1",
-            "alternativeIds": []
-          }
-        ],
-        "isNew": false
-      },
-      {
         "enabled": true,
         "order": 3,
         "label": {
@@ -8402,66 +8048,6 @@ const HEROES = [
           }
         ],
         "isNew": false
-      },
-      {
-        "enabled": false,
-        "order": 2,
-        "label": {
-          "fr": "Build Tank",
-          "en": "Tank Build"
-        },
-        "summary": {
-          "fr": "Joue comme un second tank avec ses contrôles.",
-          "en": "Plays like a secondary tank with his CC."
-        },
-        "buildCodeTitle": {
-          "fr": "CLIQUER POUR COPIER LE BUILD",
-          "en": "CLICK TO COPY THE BUILD"
-        },
-        "buildCode": "[T3222222,Uther]",
-        "videos": [],
-        "updatedAt": {
-          "fr": "14 Août 2026",
-          "en": "August 14, 2026"
-        },
-        "talentSelections": [
-          {
-            "level": 1,
-            "primaryId": "tmv7k4uth03r7e",
-            "alternativeIds": []
-          },
-          {
-            "level": 4,
-            "primaryId": "tmv7k4uth05bvs",
-            "alternativeIds": []
-          },
-          {
-            "level": 7,
-            "primaryId": "tmv7k4uth08dg7",
-            "alternativeIds": []
-          },
-          {
-            "level": 10,
-            "primaryId": "tmv7k4uth11t30",
-            "alternativeIds": []
-          },
-          {
-            "level": 13,
-            "primaryId": "tmv7k4uth13waf",
-            "alternativeIds": []
-          },
-          {
-            "level": 16,
-            "primaryId": "tmv7k4uth161sx",
-            "alternativeIds": []
-          },
-          {
-            "level": 20,
-            "primaryId": "tmv7k4uth19egw",
-            "alternativeIds": []
-          }
-        ],
-        "isNew": false
       }
     ],
     "guideVideos": [],
@@ -8955,66 +8541,6 @@ const HEROES = [
           {
             "level": 16,
             "primaryId": "tmrryr6jonkn4s",
-            "alternativeIds": []
-          },
-          {
-            "level": 20,
-            "primaryId": "tmrryr6jo7szcd",
-            "alternativeIds": []
-          }
-        ],
-        "isNew": false
-      },
-      {
-        "enabled": false,
-        "order": 2,
-        "label": {
-          "fr": "Build Pitié (Q)",
-          "en": "Plea (Q) Build"
-        },
-        "summary": {
-          "fr": "Soins directs plus puissants mais mana intensif.",
-          "en": "Stronger direct heals but very mana intensive."
-        },
-        "buildCodeTitle": {
-          "fr": "CLIQUER POUR COPIER LE BUILD",
-          "en": "CLICK TO COPY THE BUILD"
-        },
-        "buildCode": "[T1112111,Whitemane]",
-        "videos": [],
-        "updatedAt": {
-          "fr": "7 Septembre 2026",
-          "en": "September 7, 2026"
-        },
-        "talentSelections": [
-          {
-            "level": 1,
-            "primaryId": "tmrryr6joatafp",
-            "alternativeIds": []
-          },
-          {
-            "level": 4,
-            "primaryId": "tcom8pm1h110pg",
-            "alternativeIds": []
-          },
-          {
-            "level": 7,
-            "primaryId": "tcom8pm1h13irv",
-            "alternativeIds": []
-          },
-          {
-            "level": 10,
-            "primaryId": "tcom8pm1h152as",
-            "alternativeIds": []
-          },
-          {
-            "level": 13,
-            "primaryId": "tmrryr6joqdu17",
-            "alternativeIds": []
-          },
-          {
-            "level": 16,
-            "primaryId": "tcom8pm1h186tc",
             "alternativeIds": []
           },
           {
@@ -9597,66 +9123,6 @@ const HEROES = [
             "alternativeIds": [
               "tmrryr6jobmfb8"
             ]
-          }
-        ],
-        "isNew": false
-      },
-      {
-        "enabled": false,
-        "order": 2,
-        "label": {
-          "fr": "Build 2 (À venir)",
-          "en": "Build 2 (TBA)"
-        },
-        "summary": {
-          "fr": "En construction.",
-          "en": "Under construction."
-        },
-        "buildCodeTitle": {
-          "fr": "CLIQUER POUR COPIER LE BUILD",
-          "en": "CLICK TO COPY THE BUILD"
-        },
-        "buildCode": "",
-        "videos": [],
-        "updatedAt": {
-          "fr": "",
-          "en": ""
-        },
-        "talentSelections": [
-          {
-            "level": 1,
-            "primaryId": null,
-            "alternativeIds": []
-          },
-          {
-            "level": 4,
-            "primaryId": null,
-            "alternativeIds": []
-          },
-          {
-            "level": 7,
-            "primaryId": null,
-            "alternativeIds": []
-          },
-          {
-            "level": 10,
-            "primaryId": null,
-            "alternativeIds": []
-          },
-          {
-            "level": 13,
-            "primaryId": null,
-            "alternativeIds": []
-          },
-          {
-            "level": 16,
-            "primaryId": "tmrryr6jojw3or",
-            "alternativeIds": []
-          },
-          {
-            "level": 20,
-            "primaryId": null,
-            "alternativeIds": []
           }
         ],
         "isNew": false
@@ -21876,6 +21342,71 @@ const HEROES = [
           }
         ],
         "isNew": false
+      },
+      {
+        "enabled": true,
+        "order": 2,
+        "label": {
+          "fr": "Build cocktail",
+          "en": "Cocktail build"
+        },
+        "summary": {
+          "fr": "Build centré sur Cocktail gilnéen : plus de portée, une recharge plus rapide et des dégâts qui montent.",
+          "en": "Focused on Gilnean Cocktail: longer range, a faster cooldown and damage that keeps growing."
+        },
+        "buildCodeTitle": {
+          "fr": "CLIQUER POUR COPIER LE BUILD",
+          "en": "CLICK TO COPY THE BUILD"
+        },
+        "buildCode": "[T2221133,Greymane]",
+        "videos": [],
+        "updatedAt": {
+          "fr": "28 Décembre 2026",
+          "en": "December 28, 2026"
+        },
+        "talentSelections": [
+          {
+            "level": 1,
+            "primaryId": "tmko5bxaq02wf9",
+            "alternativeIds": []
+          },
+          {
+            "level": 4,
+            "primaryId": "tmko5bxaq05hvo",
+            "alternativeIds": []
+          },
+          {
+            "level": 7,
+            "primaryId": "tmko5bxaq083y7",
+            "alternativeIds": []
+          },
+          {
+            "level": 10,
+            "primaryId": "tmko5bxaq10mit",
+            "alternativeIds": [
+              "tmko5bxaq11xav"
+            ]
+          },
+          {
+            "level": 13,
+            "primaryId": "tmko5bxaq12c4a",
+            "alternativeIds": []
+          },
+          {
+            "level": 16,
+            "primaryId": "tmko5bxaq17b2g",
+            "alternativeIds": []
+          },
+          {
+            "level": 20,
+            "primaryId": "tmko5bxaq20cir",
+            "alternativeIds": [
+              "tmko5bxaq18yrc",
+              "tmko5bxaq19jqm"
+            ]
+          }
+        ],
+        "isNew": true
       }
     ],
     "guideVideos": [],

@@ -113,33 +113,43 @@ const UNIVERS = {
 };
 
 /* Le haut d'une fiche montre l'art du héros (assets/heroes/arts/<id>.webp). Le cadrage dit
-   où est son corps dans l'image, où commence le dessin, et l'échelle en pour cent.
+   où est son visage dans l'image (de gauche, d'en haut) et l'échelle en pour cent : tous les
+   visages tombent au même endroit de la bannière.
    Un héros absent de cette liste garde son illustration, ou son portrait. */
 const CADRES = {
-  abathur: [691, 248, 55], alarak: [637, 60, 60], alexstrasza: [642, 0, 60], ana: [591, 0, 60], anduin: [950, 150, 56],
-  anubarak: [524, 35, 56], artanis: [612, 50, 56], arthas: [735, 200, 55], auriel: [644, 1, 61], azmodan: [658, 129, 54],
-  blaze: [567, 167, 62], cassia: [593, 0, 60], chen: [411, 307, 55], chogall: [578, 0, 60], chromie: [605, 472, 100],
-  deathwing: [950, 150, 56], deckard: [590, 40, 56], dehaka: [657, 200, 61], diablo: [572, 39, 56], dva: [577, 150, 52],
-  etc: [660, 90, 55], falstad: [625, 150, 69], fenix: [663, 328, 55], gall: [578, 0, 60], garrosh: [627, 36, 62],
-  gazlowe: [641, 360, 73], genji: [600, 0, 60], greymane: [589, 0, 60], guldan: [608, 110, 56], hanzo: [594, 0, 60],
-  hogger: [950, 150, 56], illidan: [590, 34, 61], imperius: [950, 150, 56], jaina: [681, 200, 57], johanna: [681, 0, 60],
-  junkrat: [512, 0, 60], kaelthas: [691, 200, 65], kelthuzad: [596, 0, 60], kerrigan: [585, 351, 70], kharazim: [593, 0, 60],
-  leoric: [640, 0, 60], lili: [528, 376, 75], liming: [680, 0, 60], lostvikings: [637, 364, 55], ltmorales: [599, 20, 56],
-  lucio: [611, 0, 60], luisaile: [591, 320, 71], lunara: [571, 0, 60], maiev: [628, 142, 64], malfurion: [618, 110, 52],
-  malganis: [950, 150, 56], malthael: [571, 3, 60], medivh: [662, 0, 56], mei: [950, 150, 56], mephisto: [950, 150, 56],
-  muradin: [668, 280, 67], murky: [586, 520, 100], nazeebo: [572, 110, 56], nova: [586, 0, 60], orphea: [950, 150, 56],
-  probius: [584, 510, 50], qhira: [950, 150, 56], ragnaros: [590, 0, 60], raynor: [576, 0, 60], rehgar: [602, 0, 60],
-  rexxar: [635, 0, 60], samuro: [558, 131, 60], sgthammer: [619, 200, 55], sonya: [632, 200, 56], stitches: [590, 185, 61],
-  stukov: [590, 0, 60], sylvanas: [587, 0, 60], tassadar: [619, 0, 60], thebutcher: [635, 200, 62], thrall: [630, 0, 60],
-  tracer: [545, 0, 60], tychus: [652, 37, 59], tyrael: [675, 233, 57], tyrande: [623, 0, 60], uther: [617, 0, 60],
-  valeera: [594, 0, 60], valla: [678, 0, 60], varian: [565, 146, 70], whitemane: [950, 150, 56], xalatath: [950, 150, 56],
-  xul: [596, 110, 58], yrel: [502, 2, 60], zagara: [625, 89, 56], zarya: [575, 0, 60], zeratul: [682, 339, 55],
-  zuljin: [625, 50, 55]
+  abathur: [670, 420, 50], alarak: [640, 215, 58], alexstrasza: [660, 130, 60], ana: [590, 195, 62], anduin: [970, 270, 56],
+  anubarak: [620, 330, 50], artanis: [640, 250, 56], arthas: [720, 325, 62], auriel: [600, 255, 60], azmodan: [620, 430, 52],
+  blaze: [590, 330, 60], cassia: [580, 140, 62], chen: [440, 425, 62], chogall: [610, 150, 58], chromie: [600, 590, 90],
+  deathwing: [1000, 250, 56], deckard: [565, 330, 62], dehaka: [720, 400, 58], diablo: [515, 285, 56], dva: [620, 260, 52],
+  etc: [610, 340, 56], falstad: [540, 380, 62], fenix: [580, 520, 55], gall: [610, 150, 58], garrosh: [640, 185, 60],
+  gazlowe: [670, 520, 68], genji: [640, 170, 60], greymane: [610, 215, 62], guldan: [650, 365, 58], hanzo: [570, 155, 60],
+  hogger: [800, 410, 50], illidan: [600, 250, 62], imperius: [910, 290, 56], jaina: [650, 315, 62], johanna: [570, 125, 60],
+  junkrat: [460, 165, 60], kaelthas: [760, 365, 68], kelthuzad: [600, 160, 58], kerrigan: [630, 520, 66], kharazim: [570, 120, 60],
+  leoric: [565, 190, 60], lili: [560, 550, 70], liming: [690, 145, 60], lostvikings: [590, 600, 55], ltmorales: [660, 270, 58],
+  lucio: [660, 150, 60], luisaile: [570, 580, 72], lunara: [520, 170, 60], maiev: [660, 265, 62], malfurion: [660, 300, 55],
+  malganis: [880, 290, 56], malthael: [570, 255, 58], medivh: [640, 260, 62], mei: [1010, 370, 56], mephisto: [920, 400, 56],
+  muradin: [590, 500, 66], murky: [580, 640, 90], nazeebo: [570, 380, 58], nova: [590, 125, 60], orphea: [930, 285, 56],
+  probius: [585, 740, 55], qhira: [1000, 300, 56], ragnaros: [620, 270, 58], raynor: [620, 290, 62], rehgar: [590, 170, 60],
+  rexxar: [640, 190, 58], samuro: [660, 310, 62], sgthammer: [640, 300, 52], sonya: [580, 415, 62], stitches: [560, 455, 60],
+  stukov: [545, 155, 60], sylvanas: [610, 145, 60], tassadar: [640, 150, 58], thebutcher: [700, 385, 64], thrall: [640, 155, 58],
+  tracer: [550, 125, 60], tychus: [650, 135, 58], tyrael: [680, 440, 60], tyrande: [680, 170, 60], uther: [650, 135, 58],
+  valeera: [620, 135, 60], valla: [700, 150, 60], varian: [555, 260, 64], whitemane: [830, 310, 56], xalatath: [960, 225, 56],
+  xul: [600, 290, 62], yrel: [560, 160, 58], zagara: [680, 260, 56], zarya: [575, 125, 60], zeratul: [690, 470, 60],
+  zuljin: [650, 260, 60]
 };
-// Sert à app.js et à .github/scripts/pages.mjs : la page déjà écrite et la vraie fiche sont identiques.
+// Héros dont l'art est une scène entière aux bords fondus (1900 × 1000), et non un héros sans décor (1200 × 1000).
+const ARTS_SCENE = new Set(['anduin', 'deathwing', 'hogger', 'imperius', 'malganis', 'mei', 'mephisto', 'orphea', 'qhira', 'whitemane', 'xalatath']);
+
+// Servent à app.js et à .github/scripts/pages.mjs : la page déjà écrite et la vraie fiche sont identiques.
 function artDeFiche(h) {
   const cadre = CADRES[h.id], teinte = BANNIERES[h.id];
-  if (cadre) return `<div class="banniere-art"><img src="assets/heroes/arts/${h.id}.webp" alt="" style="--x:${cadre[0]};--y:${cadre[1]};--k:${cadre[2] / 100}" onerror="this.remove()" /></div>`;
+  if (cadre) return `<div class="banniere-art${ARTS_SCENE.has(h.id) ? ' est-scene' : ''}"><img src="assets/heroes/arts/${h.id}.webp" alt="" style="--x:${cadre[0]};--y:${cadre[1]};--k:${cadre[2] / 100}" onerror="this.remove()" /></div>`;
   return teinte == null ? `<img class="art art-portrait" src="${h.portrait}" alt="" onerror="this.remove()" />`
     : `<img class="art" src="assets/heroes/banners/${h.id}.webp" alt="" onerror="this.remove()" />`;
+}
+// Le haut de la fiche : logo de l'univers, nom, rôle et difficulté, comme sur la page « À propos » du jeu. Les textes arrivent déjà échappés.
+function teteDeFiche(h, nom, role, difficulte) {
+  const univers = Object.keys(UNIVERS).find(u => UNIVERS[u].includes(h.id));
+  return `<div class="tete">${univers ? `<span class="tete-logo"><img src="assets/heroes/jeu/univers-${univers}.webp" alt="" /></span>` : ''}`
+    + `<div><h2 class="detail-title">${nom}</h2><p class="tete-sous">${role}${difficulte ? `<i></i>${difficulte}` : ''}</p></div></div>`;
 }

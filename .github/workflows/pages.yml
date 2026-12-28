@@ -9,6 +9,7 @@ on:
     paths:
       - data.js
       - bannieres.js
+      - presentations.js
       - index.html
       - assets/partage/**
       - .github/scripts/pages.mjs

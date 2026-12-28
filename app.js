@@ -42,6 +42,9 @@
       hideAllTalents: { fr: "Masquer les talents", en: "Hide Talents" },
       gameplay: { fr: "Gameplay", en: "Gameplay" },
       tips: { fr: "Conseils", en: "Tips" },
+      matchups: { fr: "Face aux autres héros", en: "Against other heroes" },
+      strongAgainst: { fr: "Fort contre", en: "Strong against" },
+      weakAgainst: { fr: "Faible contre", en: "Weak against" },
       descUnavailable: { fr: "Description indisponible.", en: "Description unavailable." },
       loading: { fr: "Chargement...", en: "Loading..." },
       invalidId: { fr: "ID YouTube invalide", en: "Invalid YouTube ID" },
@@ -72,6 +75,7 @@
       changelogEmpty: { fr: "Rien de noté pour cette mise à jour.", en: "Nothing noted for this update." },
       footerNote: { fr: "Une erreur dans un build, un talent ou une description ?", en: "Spotted a mistake in a build, a talent or a description?" },
       footerContact: { fr: "Contact", en: "Contact" },
+      footerRights: { fr: "© 2026 Eowea, tous droits réservés sur le code et les textes du site. Heroes of the Storm, ses modèles 3D, ses images et ses icônes appartiennent à Blizzard Entertainment. Site de fan non officiel, sans lien avec Blizzard.", en: "© 2026 Eowea, all rights reserved on the site's code and texts. Heroes of the Storm, its 3D models, images and icons belong to Blizzard Entertainment. Unofficial fan site, not affiliated with Blizzard." },
       makeBuild: { fr: "Partager mon build", en: "Share my build" },
       myBuild: { fr: "Mon build", en: "My build" },
       myBuildHint: { fr: "Choisis un talent par palier. Le code se fabrique tout seul en dessous.", en: "Pick one Talent per tier. The code builds itself below." },
@@ -101,7 +105,13 @@
       prevIssue: { fr: "Bug précédent", en: "Previous issue" },
       nextIssue: { fr: "Bug suivant", en: "Next issue" },
       back: { fr: "Retour", en: "Back" },
+      prevHero: { fr: "Héros précédent", en: "Previous hero" },
+      nextHero: { fr: "Héros suivant", en: "Next hero" },
+      basicAbilities: { fr: "Capacités de base", en: "Basic abilities" },
+      heroicAbilities: { fr: "Héroïques", en: "Heroics" },
+      trait: { fr: "Trait", en: "Trait" },
       // Écran de sélection de l'accueil.
+      seeBelow: { fr: "Vidéos et derniers builds", en: "Videos and latest builds" },
       filterRole: { fr: "Rôle :", en: "Role:" },
       filterUniverse: { fr: "Univers :", en: "Universe:" },
       sortBy: { fr: "Tri :", en: "Sort:" },
@@ -109,6 +119,9 @@
       sortRecent: { fr: "Récents", en: "Recent" },
       sortNameHint: { fr: "Trier par ordre alphabétique", en: "Sort alphabetically" },
       sortRecentHint: { fr: "Les builds mis à jour récemment d'abord", en: "Recently updated builds first" },
+      sortRelease: { fr: "Sortie", en: "Release" },
+      sortReleaseHint: { fr: "Trier par date de sortie, les derniers héros d'abord", en: "Sort by release date, newest heroes first" },
+      releasedOn: { fr: "Date de sortie\u00a0:", en: "Released" },
       showAllHeroes: { fr: "Tout afficher", en: "Show all" },
       randomHero: { fr: "Héros au hasard", en: "Random hero" },
       homeTitle: { fr: "Eowea - Builds HotS", en: "Eowea - HotS Builds" },
@@ -162,7 +175,8 @@ const getInitialLang = () => {
 
     const state = {
       search: '',
-      role: 'all',
+      // Rôles et univers choisis : plusieurs à la fois, aucun = tous.
+      roles: new Set(),
       heroId: null,
       buildIndex: 0,
       formId: null,
@@ -174,8 +188,8 @@ const getInitialLang = () => {
       // liste des héros à ceux où cet auteur a un build, puis les onglets d'un héros
       // à ses seuls builds.
       auteur: null,
-      // Écran de sélection de l'accueil : univers choisi, tri, et rotation gratuite seule.
-      univers: null,
+      // Écran de sélection de l'accueil : univers choisis, tri, et rotation gratuite seule.
+      univers: new Set(),
       tri: 'nom',
       gratuits: false,
       lang: getInitialLang()
@@ -363,7 +377,7 @@ function markEverythingAsSeen(hero) {
       return normalize(h.name?.fr).includes(q) || normalize(h.name?.en).includes(q)
           || compact(h.name?.fr).includes(qc) || compact(h.name?.en).includes(qc);
     }
-    function filteredHeroes() { const q=normalize(state.search), qc=compact(state.search); return visibleHeroes().filter(h=>(state.role==='all'||h.role===state.role)&&(!state.auteur||heroAUnBuildDe(h,state.auteur))&&heroMatchesSearch(h,q,qc)).sort((a,b)=>loc(a.name).localeCompare(loc(b.name),state.lang,{sensitivity:'base'})); }
+    function filteredHeroes() { const q=normalize(state.search), qc=compact(state.search); return visibleHeroes().filter(h=>(!state.roles.size||state.roles.has(h.role))&&(!state.auteur||heroAUnBuildDe(h,state.auteur))&&heroMatchesSearch(h,q,qc)).sort((a,b)=>loc(a.name).localeCompare(loc(b.name),state.lang,{sensitivity:'base'})); }
     // Les builds affichés pour un héros : tous, ou seulement ceux de l'auteur filtré.
     // Ce sont des indices dans hero.builds, pour que le reste du code n'ait rien à changer.
     function indicesBuildsVisibles(h) {
@@ -419,7 +433,8 @@ function markEverythingAsSeen(hero) {
       pied.innerHTML = `<span class="footer-note">${escapeHtml(t('footerNote'))}</span>`
         + `<a class="footer-link" href="${escapeHtml(cible)}">`
         + `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 7 9 6 9-6"/></svg>`
-        + `<span>${escapeHtml(t('footerContact'))}</span></a>`;
+        + `<span>${escapeHtml(t('footerContact'))}</span></a>`
+        + `<p class="footer-droits">${escapeHtml(t('footerRights'))}</p>`;
       pied.hidden = false;
     }
 
@@ -546,12 +561,12 @@ function markEverythingAsSeen(hero) {
     function renderFilters() {
       const ordre = ['all', 'AssassinDistance', 'AssassinMelee', 'Tank', 'Bruiser', 'Healer', 'Support'];
       const rang = r => { const i = ordre.indexOf(r); return i < 0 ? 99 : i; };
-      if ($('heroesTitle')) $('heroesTitle').textContent = locRole(state.role);
+      if ($('heroesTitle')) $('heroesTitle').textContent = locRole(state.roles.size === 1 ? [...state.roles][0] : 'all');
       const base = visibleHeroes().filter(h => !state.auteur || heroAUnBuildDe(h, state.auteur));
       const puces = roles().sort((a, b) => rang(a) - rang(b)).map(r => {
         const nb = base.filter(h => r === 'all' || h.role === r).length;
-        const nom = `${locRole(r)} (${nb})`;
-        return `<button class="filter-chip${state.role===r?' active':''}" type="button" data-role="${r}" title="${esc(nom)}" aria-label="${esc(nom)}" aria-pressed="${state.role===r}">${r === 'all' ? locRoleCourt(r) : iconeRole(r)}</button>`;
+        const nom = `${locRole(r)} (${nb})`, actif = r === 'all' ? !state.roles.size : state.roles.has(r);
+        return `<button class="filter-chip${actif?' active':''}" type="button" data-role="${r}" title="${esc(nom)}" aria-label="${esc(nom)}" aria-pressed="${actif}">${r === 'all' ? locRoleCourt(r) : iconeRole(r)}</button>`;
       }).join('');
       // Le filtre auteur s'affiche à côté des rôles tant qu'il est actif : on voit sur
       // toutes les pages pourquoi la liste est réduite, et on le retire d'un clic.
@@ -590,7 +605,7 @@ function markEverythingAsSeen(hero) {
         // ---------------------------------------
 
         // Sans badge, la ligne rappelle le rôle — inutile quand on filtre déjà dessus.
-        const fin = badgeHtml || (state.role === 'all' ? `<span class="hero-role" title="${esc(locRole(h.role))}">${iconeRole(h.role)}</span>`
+        const fin = badgeHtml || (state.roles.size !== 1 ? `<span class="hero-role" title="${esc(locRole(h.role))}">${iconeRole(h.role)}</span>`
           : (bCount > 1 ? `<span class="hero-role">${bCount} builds</span>` : ''));
         const ban = banniereDe(h);
         return `<a class="hero-link${ban.classe.includes('art-portrait')?' sans-art':''}${h.id===state.heroId?' active':''}" style="--teinte:${ban.teinte};--art:url(${esc(ban.src)})" href="${racineLangue()}${esc(h.id)}/" data-hero-id="${h.id}"${h.id===state.heroId?' aria-current="true"':''}>`
@@ -680,12 +695,21 @@ function renderCarteSorts(h) {
   if (forms.length && !forms.some(f => f.id === state.formId)) state.formId = forms[0].id;
   if (!forms.length) state.formId = null;
   const formes = forms.length ? `<div class="form-switcher">${forms.map(f => `<button type="button" class="form-switch-btn${f.id===state.formId?' active':''}" data-form-id="${esc(f.id)}">${esc(loc(f.label))}</button>`).join('')}</div>` : '';
-  const touches = sortsAffiches(h).map(s => `<div class="spell-item">` + ftHTML({
+  // Rangés comme dans le jeu : capacités de base, héroïques, trait (sa touche est D).
+  const genre = s => { const k = uiSpellKey(s.key); return k === 'TRAIT' ? 'trait' : /^R\d?$/.test(k) ? 'heroique' : 'base'; };
+  const sort = s => {
+    const g = genre(s), touche = g === 'trait' ? 'D' : g === 'heroique' ? 'R' : uiSpellKey(s.key);
+    return `<div class="spell-item">` + ftHTML({
       cls: 'spell-trigger floating-trigger', title: s.name, desc: s.description, demoId: s.demoYoutubeId || s.demoYoutubeUrl,
-      inner: `<span class="spell-icon" data-fallback="${esc(uiSpellKey(s.key) || initials(loc(s.name)))}">${imageIcone(s)}</span><span class="spell-name">${esc(uiSpellKey(s.key) || '')}</span>`
-    }) + `</div>`).join('');
+      inner: `<span class="spell-icon" data-fallback="${esc(touche || initials(loc(s.name)))}">${imageIcone(s)}</span><span class="spell-touche${touche ? '' : ' est-vide'}">${esc(touche)}</span><span class="spell-name">${esc(loc(s.name))}</span>`
+    }) + `</div>`;
+  };
+  const groupes = [['base', 'basicAbilities'], ['heroique', 'heroicAbilities'], ['trait', 'trait']].map(([g, titre]) => {
+    const sorts = sortsAffiches(h).filter(s => genre(s) === g);
+    return sorts.length ? `<section class="spell-groupe est-${g}" style="--n:${sorts.length}"><h4>${t(titre)}</h4><div>${sorts.map(sort).join('')}</div></section>` : '';
+  }).join('');
   el.innerHTML = `<h3 class="carte-titre">${t('gameplay')}</h3><p>${lierSorts(h, loc(h.gameplay))}</p>${formes}`
-    + (touches ? `<div class="spell-strip">${touches}</div>` : '');
+    + (groupes ? `<div class="spell-strip">${groupes}</div>` : '');
   bindFloatingTriggers(el);
 }
 // Chromie débloque ses talents deux niveaux avant tout le monde. Le palier stocké
@@ -1283,7 +1307,7 @@ function lienVideo(v, contexte, classe, interieur) {
   return `<a class="${classe}" data-yt-id="${esc(id)}" data-video-track="${esc(videoSlug(v, id, contexte))}" data-video-title="${esc(videoTitreStable(v, id))}" href="https://www.youtube.com/watch?v=${esc(id)}" target="_blank" rel="noopener noreferrer">${interieur}</a>`;
 }
 
-// La dernière vidéo et l'analyse du patch côte à côte, les précédentes en rangée dessous.
+// La dernière vidéo en grand ; à côté, l'analyse du patch et les vidéos précédentes.
 function contenuVideosAccueil() {
   const [derniere, ...autres] = videosDeSource(SOURCES_VIDEOS[0]).filter(idVideo);
   const patchs = videosDeSource(SOURCES_VIDEOS[1]).filter(idVideo);
@@ -1294,11 +1318,9 @@ function contenuVideosAccueil() {
     `<span class="vignette"><img src="https://i.ytimg.com/vi/${esc(idVideo(v))}/maxresdefault.jpg" alt="" onload="if(this.naturalWidth<=120)this.src='${ytThumb(idVideo(v))}'" onerror="this.onerror=null;this.src='${ytThumb(idVideo(v))}'" /></span><span class="video-titre">${esc(loc(v.title))}</span>`);
   const ligne = contexte => v => lienVideo(v, contexte, 'video-ligne', `<span class="vignette"><img src="${ytThumb(idVideo(v))}" alt="" loading="lazy" /></span><span>${esc(loc(v.title))}</span>`);
   const cadre = (titre, contenu) => `<section class="carte"><h2 class="carte-titre">${titre}</h2>${contenu}</section>`;
-  return `<div class="videos-accueil">`
-      + (derniere ? cadre(t('latestVideoTitle'), grande(derniere, 'derniere')) : '')
-      + (patchs.length ? cadre(t('patchAnalysisTitle'), grande(patchs[0], 'patch') + patchs.slice(1).map(ligne('patch')).join('')) : '')
-    + `</div>`
-    + (autres.length ? cadre(t('previousVideos'), `<div class="videos-rangee">${autres.slice(0, 3).map(ligne('derniere')).join('')}</div>`) : '');
+  const cote = (patchs.length ? cadre(t('patchAnalysisTitle'), patchs.map(ligne('patch')).join('')) : '')
+    + (autres.length ? cadre(t('previousVideos'), autres.slice(0, 3).map(ligne('derniere')).join('')) : '');
+  return `<div class="videos-accueil">${derniere ? cadre(t('latestVideoTitle'), grande(derniere, 'derniere')) : ''}${cote ? `<div class="videos-cote">${cote}</div>` : ''}</div>`;
 }
 
 /* Les builds touchés le plus récemment, un par héros. L'ordre vient de la date
@@ -1313,11 +1335,11 @@ function renderDerniersBuilds() {
   const liste = visibleHeroes().filter(h => !state.auteur || heroAUnBuildDe(h, state.auteur)).map(h => {
     const plus = indicesBuildsVisibles(h).map(i => ({ h, i, b: h.builds[i], r: rangDate((h.builds[i].updatedAt || {}).fr) })).sort((a, b) => b.r - a.r)[0];
     return plus && plus.r ? plus : null;
-  }).filter(Boolean).sort((a, b) => b.r - a.r).slice(0, 4);
+  }).filter(Boolean).sort((a, b) => b.r - a.r).slice(0, 6);
   if (!liste.length) return '';
   return `<section class="carte"><h2 class="carte-titre">${t('latestBuilds')}</h2><div class="recents">${liste.map(({ h, i, b }) => {
     const ban = banniereDe(h);
-    return `<button type="button" class="recent" style="--teinte:${ban.teinte}" data-recent-hero="${esc(h.id)}" data-recent-build="${i}"><img class="${ban.classe}" src="${esc(ban.src)}" alt="" loading="lazy" />`
+    return `<button type="button" class="recent" style="--teinte:${ban.teinte}" data-recent-hero="${esc(h.id)}" data-recent-build="${i}">${artDeFiche(h)}`
       + `<strong>${esc(loc(h.name))}</strong><span>${esc(loc(b.label))}</span><span>${esc(loc(b.updatedAt))}</span></button>`;
   }).join('')}</div></section>`;
 }
@@ -1557,16 +1579,23 @@ const dernierBuild = h => (h.builds || []).map(b => ({ b, r: rangDate((b.updated
 
 let herosMontre = null;
 
-// Héros dont l'art est une scène entière aux bords fondus (1900 × 1000), et non un héros sans décor (1200 × 1000).
-const ARTS_SCENE = new Set(['anduin', 'deathwing', 'hogger', 'imperius', 'malganis', 'mei', 'mephisto', 'orphea', 'qhira', 'whitemane', 'xalatath']);
-
 // « Désactiver la 3D » : ni modèle ni décor, le portrait du héros à la place. Le choix est gardé d'une visite à l'autre.
 let sans3D = false;
 try { sans3D = localStorage.getItem('eowea_sans3D') === '1'; } catch (e) { /* navigation privée */ }
 
+// La date de sortie d'un héros (SORTIES, presentations.js), brute puis écrite comme les autres dates du site.
+const sortieDe = h => (typeof SORTIES !== 'undefined' && SORTIES[h.id]) || '';
+function dateDeSortie(h) {
+  const d = sortieDe(h);
+  if (!d) return '';
+  const texte = new Date(d + 'T12:00:00Z').toLocaleDateString(state.lang === 'en' ? 'en-US' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  return texte.replace(/ \p{L}/u, x => x.toUpperCase());
+}
+
 // Tous les héros dans l'ordre du tri, filtrés ou non.
 function herosTries() {
   const liste = visibleHeroes().slice().sort((a, b) => loc(a.name).localeCompare(loc(b.name), state.lang, { sensitivity: 'base' }));
+  if (state.tri === 'sortie') return liste.sort((a, b) => (sortieDe(b) || '9').localeCompare(sortieDe(a) || '9'));
   if (state.tri !== 'recent') return liste;
   const rang = new Map(liste.map(h => [h.id, dernierBuild(h)?.r || 0]));
   return liste.sort((a, b) => rang.get(b.id) - rang.get(a.id));
@@ -1575,7 +1604,7 @@ function herosTries() {
 // Ceux que les filtres et la recherche laissent allumés, dans l'ordre affiché.
 function herosAllumes() {
   const ok = new Set(filteredHeroes().map(h => h.id)), gratuits = state.gratuits ? rotationDuJour()?.heroIds || [] : null;
-  return herosTries().filter(h => ok.has(h.id) && (!state.univers || universDe(h) === state.univers) && (!gratuits || gratuits.includes(h.id)));
+  return herosTries().filter(h => ok.has(h.id) && (!state.univers.size || state.univers.has(universDe(h))) && (!gratuits || gratuits.includes(h.id)));
 }
 
 // L'ordre de la grille : les héros allumés d'abord, puis les autres, chaque groupe dans l'ordre du tri.
@@ -1609,13 +1638,13 @@ function renderSelection() {
   return `<section class="selection" id="selection" style="--rangs:${total / 12}" aria-label="${esc(t('heroesTitle'))}"><div class="sel-scene">`
     + `<div class="sel-outils sel-outils-g"><div><span class="sel-legende">${t('filterRole')}</span><div class="sel-puces">${ICONES_ROLES.map(r => puce(`data-sel-role="${r}"`, locRole(r), iconeRole(r))).join('')}</div></div>`
       + `<div><span class="sel-legende">${t('filterUniverse')}</span><div class="sel-puces">${ORDRE_UNIVERS.map((u, i) => puce(`data-sel-univers="${u}"`, NOMS_UNIVERS[u], `<span class="icone-univers" style="--i:${i}"></span>`)).join('')}</div></div></div>`
-    + `<div class="sel-outils sel-outils-d"><div><span class="sel-legende">${t('sortBy')}</span><div class="sel-puces">${puce('data-sel-tri="nom"', t('sortNameHint'), t('sortName'), ' sel-mot')}${puce('data-sel-tri="recent"', t('sortRecentHint'), t('sortRecent'), ' sel-mot')}</div></div>`
+    + `<div class="sel-outils sel-outils-d"><div><span class="sel-legende">${t('sortBy')}</span><div class="sel-puces">${puce('data-sel-tri="nom"', t('sortNameHint'), t('sortName'), ' sel-mot')}${puce('data-sel-tri="recent"', t('sortRecentHint'), t('sortRecent'), ' sel-mot')}${puce('data-sel-tri="sortie"', t('sortReleaseHint'), t('sortRelease'), ' sel-mot')}</div></div>`
       + (rotation ? `<div><span class="sel-legende">${t('heroRotationTitle')}</span><div class="sel-puces"><button class="sel-puce sel-mot" type="button" data-sel-gratuits><i class="sel-gratuit"></i>${esc(jour.formatRange(rotation.start, rotation.end))}</button></div></div>` : '')
       + `<div class="sel-bilan"><span id="selCompte" aria-live="polite"></span><button type="button" id="selTout">${t('showAllHeroes')}</button></div></div>`
     + `<div class="sel-socle" aria-hidden="true"></div><div class="sel-art" aria-hidden="true"><img class="sel-modele" id="selModele" alt="" /></div>`
     + `<div class="sel-titre"><h2 id="selNom"></h2><p id="selRole"></p><p id="selInfo"></p></div>`
     + `<div class="sel-cases"><button class="sel-heros sel-hasard" type="button" style="${placeCase(0)}" id="selHasard" title="${esc(t('randomHero'))}" aria-label="${esc(t('randomHero'))}">?</button>${cases}${vides}</div>`
-    + `<button class="sel-pret" type="button" id="selPret"></button><div class="sel-panneau" id="selPanneau" role="tooltip" hidden></div><div class="sel-coin">${renderBouton3D()}${renderAlerteGpu()}</div></div></section>`;
+    + `<button class="sel-pret" type="button" id="selPret"></button><div class="sel-panneau" id="selPanneau" role="tooltip" hidden></div><div class="sel-coin">${renderBouton3D()}${renderAlerteGpu()}</div><button class="sel-puce sel-mot sel-suite" type="button" id="selSuite">${t('seeBelow')}</button></div></section>`;
 }
 
 // Sans WebGL, il n'y a pas de 3D à couper : pas de bouton.
@@ -1676,18 +1705,14 @@ function montrerHeros(h) {
   });
 }
 
-// Range les portraits dans l'ordre donné, en les faisant glisser jusqu'à leur nouvelle place.
+// Range les portraits dans l'ordre donné, d'un coup, sans animation.
 // Ils changent aussi d'ordre dans la page, pour que la touche Tab suive ce qu'on voit.
 function rangerPortraits(heros) {
   const cases = [...document.querySelectorAll('.sel-heros[data-sel]')], parId = new Map(cases.map(b => [b.dataset.sel, b]));
   const ordre = heros.map(h => parId.get(h.id)).filter(Boolean);
   if (ordre.every((b, i) => b === cases[i])) return;
-  const avant = new Map(cases.map(b => [b, [b.offsetLeft, b.offsetTop]]));
   ordre.forEach((b, i) => { b.style.cssText = placeCase(i + 1); });
   $('selHasard').after(...ordre);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const trajets = ordre.map(b => [b, avant.get(b)[0] - b.offsetLeft, avant.get(b)[1] - b.offsetTop]);
-  trajets.forEach(([b, x, y]) => { if (x || y) b.animate({ translate: [`${x}px ${y}px`, '0 0'] }, { duration: 260, easing: 'ease-out' }); });
 }
 
 // Remet les portraits et les boutons en accord avec les filtres, sans redessiner la grille.
@@ -1695,11 +1720,11 @@ function majSelection() {
   if (!$('selection')) return;
   const allumes = herosAllumes(), ids = new Set(allumes.map(h => h.id));
   rangerPortraits(ordreSelection(allumes));
-  const filtre = !!(state.search.trim() || state.role !== 'all' || state.univers || state.gratuits || state.auteur);
+  const filtre = !!(state.search.trim() || state.roles.size || state.univers.size || state.gratuits || state.auteur);
   document.querySelectorAll('.sel-heros[data-sel]').forEach(b => b.classList.toggle('est-eteint', !ids.has(b.dataset.sel)));
   const presse = (sel, actif) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', String(actif(b.dataset))));
-  presse('[data-sel-role]', d => d.selRole === state.role);
-  presse('[data-sel-univers]', d => d.selUnivers === state.univers);
+  presse('[data-sel-role]', d => state.roles.has(d.selRole));
+  presse('[data-sel-univers]', d => state.univers.has(d.selUnivers));
   presse('[data-sel-tri]', d => d.selTri === state.tri);
   presse('[data-sel-gratuits]', () => state.gratuits);
   $('selCompte').textContent = allumes.length ? t(allumes.length > 1 ? 'resultsCount' : 'resultsCountSingular', { n: allumes.length }) : t('emptyHeroList');
@@ -1711,9 +1736,11 @@ function majSelection() {
   if (montre && (montre.id !== herosMontre || !$('selNom').textContent)) montrerHeros(montre);
 }
 
-// La fiche courte d'un héros, à côté de son portrait et vers le centre, comme dans le jeu.
+// La fiche courte d'un héros : à côté de son portrait et vers le centre à l'accueil, comme dans
+// le jeu ; au-dessus du portrait sur une fiche (carteContres), pour laisser voir ses voisins.
+const A_PANNEAU = '.sel-heros[data-sel], .contre-heros a';
 function montrerPanneau(bouton) {
-  const p = $('selPanneau'), h = bouton && HEROES.find(x => x.id === bouton.dataset.sel);
+  const p = $('selPanneau'), h = bouton && HEROES.find(x => x.id === (bouton.dataset.sel || bouton.dataset.heroId));
   if (!p) return;
   p.hidden = !h;
   if (!h) return;
@@ -1725,20 +1752,37 @@ function montrerPanneau(bouton) {
     + (fr ? `<p>${esc(state.lang === 'en' ? en : fr)}</p>` : '')
     + (rotationDuJour()?.heroIds.includes(h.id) ? `<p class="sel-libre"><i class="sel-gratuit"></i>${t('heroRotationTitle')}</p>` : '')
     + (nouveau ? `<p class="sel-neuf"><i class="sel-nouveau"></i>${esc(nouveau)}</p>` : '')
-    + `<p class="sel-suivi">${nb ? `${nb} build${nb > 1 ? 's' : ''}` : t('buildSoon')}${nb && maj && loc(maj) ? `<br>${t('updatedOn')} ${esc(loc(maj))}` : ''}</p>`;
+    + `<p class="sel-suivi">${nb ? `${nb} build${nb > 1 ? 's' : ''}` : t('buildSoon')}${nb && maj && loc(maj) ? `<br>${t('updatedOn')} ${esc(loc(maj))}` : ''}${dateDeSortie(h) ? `<br><span>${t('releasedOn')} ${dateDeSortie(h)}</span>` : ''}</p>`;
   // Il reste dans l'écran de sélection, et dans la partie visible de la page.
   const s = p.parentNode.getBoundingClientRect(), b = bouton.getBoundingClientRect(), ecart = 10;
+  if (bouton.dataset.heroId) {
+    // La fiche est agrandie sur les grands écrans (--z, site.css) : on mesure à l'écran, on pose dans son échelle.
+    const z = s.width / p.parentNode.offsetWidth, l = p.offsetWidth * z, h = p.offsetHeight * z;
+    let x = b.left + b.width / 2 - l / 2, y = b.top - ecart - h;
+    const plafond = Math.max(0, document.querySelector('.entete').getBoundingClientRect().bottom);
+    if (y < plafond) y = b.bottom + ecart;
+    // Fenêtre trop basse pour les deux : à côté du portrait.
+    if (y + h + 4 > innerHeight) {
+      y = Math.max(plafond, innerHeight - ecart - h);
+      x = b.left + b.width / 2 < innerWidth / 2 ? b.right + ecart : b.left - ecart - l;
+    }
+    p.style.left = `${(Math.max(s.left + ecart, Math.min(x, s.right - ecart - l)) - s.left) / z - p.parentNode.clientLeft}px`;
+    p.style.top = `${(y - s.top) / z - p.parentNode.clientTop}px`;
+    return;
+  }
   const gauche = b.left + b.width / 2 < s.left + s.width / 2;
   const haut = Math.min(b.top + b.height / 2, Math.min(innerHeight, s.bottom) - p.offsetHeight - ecart);
   p.style.left = `${(gauche ? b.right + ecart : b.left - ecart - p.offsetWidth) - s.left}px`;
   p.style.top = `${Math.max(haut, Math.max(0, s.top) + ecart) - s.top}px`;
 }
-els.detailView.addEventListener('pointerover', e => { if (e.pointerType !== 'touch' && $('selPanneau')) montrerPanneau(e.target.closest('.sel-heros[data-sel]')); });
+els.detailView.addEventListener('pointerover', e => { if (e.pointerType !== 'touch' && $('selPanneau')) montrerPanneau(e.target.closest(A_PANNEAU)); });
 els.detailView.addEventListener('pointerleave', () => montrerPanneau(null));
-els.detailView.addEventListener('focusin', e => { if ($('selPanneau')) montrerPanneau(e.target.closest('.sel-heros[data-sel]:focus-visible')); });
+els.detailView.addEventListener('focusin', e => { if ($('selPanneau')) montrerPanneau(e.target.matches(':focus-visible') ? e.target.closest(A_PANNEAU) : null); });
 els.detailView.addEventListener('focusout', () => montrerPanneau(null));
 
-function viderFiltresSelection() { state.univers = null; state.gratuits = false; }
+// Ajoute un filtre à ceux déjà choisis, ou le retire.
+function basculer(filtres, valeur) { if (!filtres.delete(valeur)) filtres.add(valeur); }
+function viderFiltresSelection() { state.univers.clear(); state.gratuits = false; }
 
 els.detailView.addEventListener('click', e => {
   if (!e.target.closest('#selection')) return;
@@ -1758,6 +1802,7 @@ els.detailView.addEventListener('click', e => {
     return;
   }
   if (b.id === 'selPret') return goToHero(herosMontre);
+  if (b.id === 'selSuite') return document.querySelector('.accueil').scrollIntoView({ behavior: 'smooth' });
   if (b.id === 'selAlerteFermer') {
     try { localStorage.setItem('eowea_alerteGpu', '1'); } catch (e) { /* navigation privée */ }
     return $('selAlerte').remove();
@@ -1775,8 +1820,8 @@ els.detailView.addEventListener('click', e => {
     if (choix.length) montrerHeros(choix[Math.floor(Math.random() * choix.length)]);
     return;
   }
-  if (d.selRole) state.role = state.role === d.selRole ? 'all' : d.selRole;
-  else if (d.selUnivers) state.univers = state.univers === d.selUnivers ? null : d.selUnivers;
+  if (d.selRole) basculer(state.roles, d.selRole);
+  else if (d.selUnivers) basculer(state.univers, d.selUnivers);
   else if ('selGratuits' in d) state.gratuits = !state.gratuits;
   else if (d.selTri) {
     state.tri = d.selTri;
@@ -1867,6 +1912,26 @@ function bindIssuesCarousel(root = document) {
   });
 }
 
+/* La carte « Face aux autres héros » (contres.js) : les portraits mènent à la fiche du héros. */
+function carteContres(h) {
+  const c = CONTRES[h.id];
+  if (!c) return '';
+  const cote = (cle, titre, pourquoi) => {
+    const heros = c[cle].map(id => HEROES.find(x => x.id === id && x.enabled !== false)).filter(Boolean);
+    return `<div class="contre ${cle}"><h4>${titre}</h4>`
+      + (heros.length ? `<div class="contre-heros">${heros.map(x => `<a href="${racineLangue()}${esc(x.id)}/" data-hero-id="${esc(x.id)}" aria-describedby="selPanneau"><span class="portrait"><img src="assets/heroes/ronds/${esc(x.id)}.webp" alt="" loading="lazy" /></span>${esc(loc(x.name))}</a>`).join('')}</div>` : '')
+      + `<p>${esc(loc(pourquoi))}</p></div>`;
+  };
+  return `<article class="carte carte-contres"><h3 class="carte-titre">${t('matchups')}</h3><div class="contres">`
+    + cote('fort', t('strongAgainst'), c.pourquoiFort) + cote('faible', t('weakAgainst'), c.pourquoiFaible) + `</div><div class="sel-panneau" id="selPanneau" role="tooltip" hidden></div></article>`;
+}
+// Les flèches du jeu, sur les bords : héros précédent et suivant, par ordre alphabétique.
+function flechesHeros(h) {
+  const liste = herosTries(), i = liste.findIndex(x => x.id === h.id);
+  if (i < 0 || liste.length < 2) return '';
+  const fleche = (x, cote, mot) => `<a class="fleche-heros ${cote}" href="${racineLangue()}${esc(x.id)}/" data-hero-id="${esc(x.id)}"><span><span class="hors-ecran">${t(mot)} : </span>${esc(loc(x.name))}</span></a>`;
+  return fleche(liste.at(i - 1), 'gauche', 'prevHero') + fleche(liste[(i + 1) % liste.length], 'droite', 'nextHero');
+}
 function renderDetail() {
   hideFloatingTooltip(true);
   const h=currentHero();
@@ -1883,14 +1948,15 @@ function renderDetail() {
   }
   
   clampBuildIndex(h);
-  const ban = banniereDe(h);
+  const ban = banniereDe(h), difficulte = (typeof PRESENTATIONS !== 'undefined' && PRESENTATIONS[h.id] || [])[0];
   els.detailView.innerHTML = `<div class="fiche-heros" style="--teinte:${ban.teinte}">`
     + `<div class="bloc"><section class="banniere">${artDeFiche(h)}`
-      + `<div class="banniere-texte"><div class="role-badge">${esc(locRole(h.role))}</div><h2 class="detail-title">${esc(loc(h.name))}</h2><p class="detail-headline">${lierSorts(h, loc(h.headline))}</p></div></section>`
+      + `<div class="banniere-texte">${teteDeFiche(h, esc(loc(h.name)), esc(locRole(h.role)), difficulte && `${t('difficulty')}${state.lang === 'en' ? ':' : '\u00a0:'} ${t('difficulty' + difficulte)}`)}<p class="detail-headline">${lierSorts(h, loc(h.headline))}</p></div></section>`
       + `<div class="carte" id="buildSection"></div>`
       + `<div class="deux"><article class="carte" id="carteSorts"></article>`
       + `<div class="pile">${renderKnownIssues(h)}<article class="carte"><h3 class="carte-titre">${t('tips')}</h3><ul class="bullet-list">${(h.tips||[]).map(tip=>`<li>${lierSorts(h, loc(tip))}</li>`).join('')}</ul></article></div></div>`
-      + `<div id="buildVideos"></div></div></div>`;
+      + carteContres(h)
+      + `<div id="buildVideos"></div></div>${flechesHeros(h)}</div>`;
   renderCarteSorts(h);
   renderBuildSection(h);
   bindFloatingTriggers();
@@ -2299,7 +2365,7 @@ function resetHeroNavigationFilters() {
   }
 
   state.search = '';
-  state.role = 'all';
+  state.roles.clear();
 
   if (els.searchInput) {
     els.searchInput.value = '';
@@ -2329,7 +2395,7 @@ function hautDePage() { window.scrollTo(0, 0); }
   const btn = e.target.closest('[data-role]');
   if (!btn) return;
 
-  state.role = btn.dataset.role;
+  if (btn.dataset.role === 'all') state.roles.clear(); else basculer(state.roles, btn.dataset.role);
 
   renderFilters();
   renderHeroList();
@@ -2360,7 +2426,7 @@ function goToHero(heroId) {
 
     // Un filtre de rôle ou une recherche en cours écarterait aussitôt la sélection :
     // on les lève pour que le clic aboutisse toujours.
-    if (state.role !== 'all' && heroObj.role !== state.role) state.role = 'all';
+    if (state.roles.size && !state.roles.has(heroObj.role)) state.roles.clear();
     if (state.search) { state.search = ''; if (els.searchInput) els.searchInput.value = ''; }
     // Même chose pour le filtre auteur : un héros qu'il n'a pas fait (depuis la rotation
     // gratuite, par exemple) s'ouvre normalement plutôt que de rester invisible.
@@ -2377,8 +2443,8 @@ function goToHero(heroId) {
   hautDePage();
 }
 
-els.heroList.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-hero-id]');
+for (const zone of [els.heroList, els.detailView]) zone.addEventListener('click', (e) => {
+    const btn = e.target.closest(zone === els.heroList ? '[data-hero-id]' : '.contre-heros a, .fleche-heros');
     if (!btn || e.ctrlKey || e.metaKey || e.shiftKey) return;   // un vrai lien : il s'ouvre aussi dans un nouvel onglet
     e.preventDefault();
     goToHero(btn.dataset.heroId);

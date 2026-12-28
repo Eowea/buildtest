@@ -1,5 +1,6 @@
 // Écrit une page par héros, en français (<id>/index.html) et en anglais (en/<id>/index.html),
-// l'accueil anglais (en/index.html) et sitemap.xml, à partir d'index.html et de data.js.
+// l'accueil anglais (en/index.html) et sitemap.xml, à partir d'index.html, data.js, bannieres.js et
+// presentations.js.
 //
 // Chaque page est le site lui-même : même en-tête, même code. Seuls changent le titre, la
 // description, l'image de partage et un premier contenu en toutes lettres (nom, builds,
@@ -19,13 +20,14 @@ const SITE = `https://eowea.github.io/${DEPOT}/`;
 const MARQUE = '<!-- Page écrite par .github/scripts/pages.mjs : ne pas modifier. -->';
 
 const lire = f => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
-const { HEROES, BANNIERES, artDeFiche } = vm.runInNewContext(lire('data.js') + '\n' + lire('bannieres.js') + '\n;({ HEROES, BANNIERES, artDeFiche })');
+const { HEROES, BANNIERES, PRESENTATIONS, artDeFiche, teteDeFiche } = vm.runInNewContext(['data.js', 'bannieres.js', 'presentations.js'].map(lire).join('\n') + '\n;({ HEROES, BANNIERES, PRESENTATIONS, artDeFiche, teteDeFiche })');
 
 // Les titres sont ceux qu'app.js pose ensuite (pageTitle et homeTitle).
 const LANGUES = {
   fr: {
     dossier: '', locale: 'fr_FR',
     roles: { Tank: 'Tank', Bruiser: 'Bruiser', Healer: 'Soigneur', Support: 'Soutien', AssassinMelee: 'Assassin Mêlée', AssassinDistance: 'Assassin Distance' },
+    difficulte: n => `Difficulté\u00a0: ${['basse', 'moyenne', 'élevée', 'très élevée'][n - 1]}`,
     niveau: n => `Niveau ${n} : `, conseils: 'Conseils',
     titre: nom => `${nom} : builds et talents HotS - Eowea`,
     titreCourt: nom => `${nom} : builds et talents`,
@@ -34,6 +36,7 @@ const LANGUES = {
   en: {
     dossier: 'en/', locale: 'en_US',
     roles: { Tank: 'Tank', Bruiser: 'Bruiser', Healer: 'Healer', Support: 'Support', AssassinMelee: 'Melee Assassin', AssassinDistance: 'Ranged Assassin' },
+    difficulte: n => `Difficulty: ${['Easy', 'Medium', 'Hard', 'Very Hard'][n - 1]}`,
     niveau: n => `Level ${n}: `, conseils: 'Tips',
     titre: nom => `${nom}: HotS builds and talents - Eowea`,
     titreCourt: nom => `${nom}: builds and talents`,
@@ -68,9 +71,9 @@ function talentsDe(h, b, l) {
 // La bannière est celle de la vraie fiche (renderDetail, app.js) : elle ne bouge pas quand
 // app.js prend la suite. Le reste n'apparaît que si la page tarde vraiment (site.css).
 function contenu(h, l) {
-  const teinte = BANNIERES[h.id];
+  const teinte = BANNIERES[h.id], difficulte = PRESENTATIONS[h.id]?.[0];
   return `<div class="fiche-heros est-statique" style="--teinte:${teinte ?? 250}"><div class="bloc"><section class="banniere">${artDeFiche(h)}`
-    + `<div class="banniere-texte"><div class="role-badge">${esc(LANGUES[l].roles[h.role] || h.role)}</div><h2 class="detail-title">${esc(dans(h.name, l))}</h2><p class="detail-headline">${esc(dans(h.headline, l))}</p></div></section>`
+    + `<div class="banniere-texte">${teteDeFiche(h, esc(dans(h.name, l)), esc(LANGUES[l].roles[h.role] || h.role), difficulte && LANGUES[l].difficulte(difficulte))}<p class="detail-headline">${esc(dans(h.headline, l))}</p></div></section>`
     + `<div class="carte attente">`
     + buildsDe(h).map(b => `<h3>${esc(dans(b.label, l))}</h3><p>${esc(dans(b.summary, l))}</p><ul>${talentsDe(h, b, l)}</ul>${b.buildCode ? `<p><code>${esc(b.buildCode)}</code></p>` : ''}`).join('')
     + `<h3>${LANGUES[l].conseils}</h3><ul>${(h.tips || []).map(c => `<li>${esc(dans(c, l))}</li>`).join('')}</ul></div></div></div>`;

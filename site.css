@@ -39,8 +39,18 @@
   --vert: #7ee2a0;
   --teinte: 250;
   --hexa: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  --chevron: polygon(0 0, 35% 0, 100% 50%, 35% 100%, 0 100%, 60% 50%);
   --entete: 68px;
+  --z: 1;
 }
+/* Grands écrans (2K, 4K, ultra-larges) : la fiche d'un héros et le bas de l'accueil s'agrandissent
+   en entier, pour garder à peu près la même place qu'en 1080p. */
+@media (min-width: 2200px) and (min-height: 1060px) { :root { --z: 1.15; } }
+@media (min-width: 2480px) and (min-height: 1160px) { :root { --z: 1.3; } }
+@media (min-width: 2780px) and (min-height: 1340px) { :root { --z: 1.45; } }
+@media (min-width: 3300px) and (min-height: 1600px) { :root { --z: 1.7; } }
+@media (min-width: 3760px) and (min-height: 1850px) { :root { --z: 2; } }
+.fiche-heros > .bloc, .fleche-heros, .accueil { zoom: var(--z); }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; margin: 0; padding: 0; }
 body { background: var(--fond); color: var(--texte); font: 16px/1.5 'Metronic for Blizzard', Inter, system-ui, sans-serif; overflow-x: clip; }
@@ -148,31 +158,63 @@ body:has(.est-accueil) .retour { display: none; }
 .new-badge, .updated-badge { font-size: 13px; font-weight: 700; color: var(--vert); white-space: nowrap; }
 .list-badge { margin-left: auto; padding: 2px 8px; border-radius: 4px; background: #0d2a20e6; }
 
-/* ── Haut de la fiche : l'art du héros, sans cadre, fondu dans la page. La carte du build
-   passe devant lui. ── */
+/* ── La fiche d'un héros reprend la page « À propos » du jeu : son ciel étoilé derrière toute
+   la page, avec une lueur de la couleur du héros, et ses images (assets/heroes/jeu/). L'art du
+   héros est sans cadre ; la carte du build passe devant lui. ── */
+.fiche-heros, .accueil { --carte: #130d3ce0; --carte-haute: #221a5c; --cadre: #41329b; --trait: #372a86; --bandeau-haut: #2b2173; }
 .fiche-heros { position: relative; isolation: isolate; }
-.fiche-heros::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: 620px; background: radial-gradient(ellipse 60% 100% at 72% 0, hsl(var(--teinte) 58% 34% / .85), transparent), linear-gradient(hsl(var(--teinte) 50% 20% / .8), transparent); }
-.banniere { --r: 1; position: relative; height: 256px; }
-.banniere-texte { position: relative; height: 100%; padding: 0 4px; display: flex; flex-direction: column; justify-content: center; }
+.fiche-heros::before { content: ''; position: fixed; z-index: -1; inset: 0; scale: -1 1; /* le ciel est retourné : sa partie claire tombe derrière le héros */ background:
+  radial-gradient(ellipse 34% 46% at 30% 24%, hsl(var(--teinte) 75% 45% / .3), transparent),
+  linear-gradient(transparent 55%, #05031480),
+  url(assets/heroes/3d/fond/storm_ui_heroselection_floor_stars.webp) 0 0 / 512px,
+  url(assets/heroes/3d/fond/storm_ui_heroselection_floor_brightbg.webp) 50% 60% / max(135vw, 240vh) auto no-repeat #04020f;
+  background-blend-mode: normal, normal, screen, normal; }
+/* Les images du survol, chargées d'avance : sans quoi le bord clignote au premier passage. */
+.fiche-heros::after { content: ''; position: absolute; width: 1px; height: 1px; opacity: 0; background: url(assets/heroes/jeu/hexa-survol.webp), url(assets/heroes/jeu/fleche-g-survol.webp), url(assets/heroes/jeu/fleche-d-survol.webp); }
+.banniere { --r: 1; position: relative; height: 292px; }
+.banniere-texte { position: relative; height: 100%; padding: 34px 4px 0; }
 .banniere-art { position: absolute; right: 0; top: 0; bottom: 0; width: min(640px, 56%); overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 90%, transparent); }
-.banniere-art img { --e: calc(var(--k) * var(--r) * 1px); position: absolute; left: calc(50% - var(--x) * var(--e)); top: calc(14px - var(--y) * var(--e)); height: calc(1000 * var(--e)); max-width: none; }
+.banniere-art img { --e: calc(var(--k) * var(--r) * 1px); position: absolute; left: calc(50% - var(--x) * var(--e)); top: calc(96px * var(--r) - var(--y) * var(--e)); height: calc(1000 * var(--e)); max-width: none; }
+.banniere-art.est-scene { mask-image: radial-gradient(ellipse 50% 74% at 50% 46%, #000 46%, transparent 98%); }
 .banniere .art { position: absolute; right: 0; bottom: 0; height: 90%; width: auto; max-width: none; }
 .banniere .art-portrait { right: 48px; bottom: 30px; height: 168px; width: 152px; object-fit: cover; clip-path: var(--hexa); }
-.role-badge { font-size: 17px; font-weight: 700; color: hsl(var(--teinte) 90% 84%); }
+/* Logo de l'univers, nom, rôle et difficulté, au-dessus d'un filet lumineux. */
+.tete { position: relative; display: flex; align-items: center; gap: 20px; width: min(620px, 60%); padding-bottom: 22px; }
+.tete::after { content: ''; position: absolute; left: -90px; right: -40px; bottom: 0; height: 2px; background: linear-gradient(90deg, transparent, #b98cff 28%, #6f55d8 60%, transparent); box-shadow: 0 0 10px #8f5cff66; }
+.tete-logo { position: relative; flex: none; width: 100px; height: 100px; }
+.tete-logo::before { content: ''; position: absolute; left: 50%; top: 50%; width: 292px; height: 408px; translate: -50% -50%; background: url(assets/heroes/jeu/lueur.webp) center / contain no-repeat; mix-blend-mode: screen; }
+.tete-logo img { position: absolute; left: 50%; top: 50%; width: 218%; max-width: none; translate: -50% -50%; }
+.tete-sous { margin-top: 6px; font-size: 19px; font-weight: 700; color: #a9cbff; text-shadow: 0 0 8px #0a4fb0; }
+.tete-sous i { display: inline-block; width: 1px; height: 17px; margin: 0 12px -2px; background: #a9cbff; }
 /* Page d'un héros avant app.js : la bannière est déjà la bonne, le texte ne sort que si le
    chargement traîne (.github/scripts/pages.mjs). */
 .attente { margin-top: 20px; display: grid; gap: 12px; animation: attente 0s 4s both; }
 :root.autre-langue .est-statique { visibility: hidden; }
 @keyframes attente { from { visibility: hidden; } to { visibility: visible; } }
-.detail-title { font-size: 58px; line-height: 1.1; text-shadow: 0 2px 12px hsl(var(--teinte) 60% 8% / .7); }
-.detail-headline { max-width: min(480px, 48%); margin-top: 8px; line-height: 1.4; text-shadow: 0 1px 8px hsl(var(--teinte) 60% 8%); }
+.detail-title { font-size: 58px; line-height: 1.05; color: #eaf5ff; text-shadow: 0 0 16px #0a6fdc, 0 0 4px #0a6fdc; white-space: nowrap; }
+.detail-headline { max-width: min(500px, 46%); margin-top: 16px; line-height: 1.4; color: #b9aef0; text-shadow: 0 1px 6px #05031a; }
+/* Les titres de la fiche et de l'accueil : bleu clair, avec le petit chevron du jeu. */
+:is(.fiche-heros, .accueil) .carte-titre { color: #a9cbff; }
+:is(.fiche-heros, .accueil) .carte-titre::before { width: 8px; height: 18px; background: #8c80dc; clip-path: var(--chevron); }
+/* Héros précédent et suivant, sur les bords de l'écran. */
+.fleche-heros { position: fixed; z-index: 6; top: calc(50% + var(--entete) / 2); width: 84px; height: 171px; translate: 0 -50%; background: center / contain no-repeat; }
+.fleche-heros.gauche { left: 0; background-image: url(assets/heroes/jeu/fleche-g.webp); }
+.fleche-heros.droite { right: 0; background-image: url(assets/heroes/jeu/fleche-d.webp); }
+.fleche-heros.gauche:is(:hover, :focus-visible) { background-image: url(assets/heroes/jeu/fleche-g-survol.webp); }
+.fleche-heros.droite:is(:hover, :focus-visible) { background-image: url(assets/heroes/jeu/fleche-d-survol.webp); }
+.fleche-heros > span { position: absolute; inset: auto 0 16px; font-size: 13px; font-weight: 700; line-height: 1.15; text-align: center; color: #a9cbff; opacity: 0; }
+.fleche-heros:is(:hover, :focus-visible) > span { opacity: 1; }
 
 /* Écran de portable : une bannière plus basse laisse plus de place au build. */
 @media (max-height: 800px) {
-  .banniere { --r: .78; height: 176px; }
+  .banniere { --r: .78; height: 212px; }
+  .banniere-texte { padding-top: 14px; }
+  .tete { padding-bottom: 10px; }
+  .tete-logo { width: 74px; height: 74px; }
+  .tete-sous { margin-top: 2px; font-size: 16px; }
   .banniere .art-portrait { height: 120px; width: 108px; bottom: 14px; }
-  .detail-title { font-size: 40px; }
-  .detail-headline { margin-top: 4px; font-size: 15px; }
+  .detail-title { font-size: 42px; }
+  .detail-headline { margin-top: 10px; font-size: 15px; }
   #buildSection { padding-bottom: 16px; }
   .build-resume { margin: 10px 0 10px; }
 }
@@ -199,20 +241,21 @@ body:has(.est-accueil) .retour { display: none; }
 /* Une case par palier, toutes de la même hauteur (sous-grille). Les options pendent dessous
    dans un tiroir, seulement là où il y en a : aucune case n'a de vide. */
 .plateau-rangee .talent-column { display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 0; }
-.talent { width: 100%; display: flex; flex-direction: column; align-items: center; overflow: hidden; padding: 0 6px 12px; border: 1px solid var(--cadre); border-radius: 8px; text-align: center; font-weight: 700; font-size: 15px; line-height: 1.2; background: radial-gradient(circle at 50% 46%, #35307a, var(--carte-haute) 45%, #131034 100%); box-shadow: 0 4px 12px #0005; transition: border-color .15s, translate .15s; }
+.talent { width: 100%; display: flex; flex-direction: column; align-items: center; overflow: hidden; padding: 0 6px 12px; border: 1px solid var(--cadre); border-radius: 8px; text-align: center; font-weight: 700; font-size: 15px; line-height: 1.2; background: radial-gradient(circle at 50% 46%, #3a2c94, #1d1555 48%, #0d0930 100%); box-shadow: 0 4px 12px #0005; transition: border-color .15s, translate .15s; }
 .talent:hover, .talent:focus-visible { border-color: var(--or); translate: 0 -2px; }
 .talent-niveau { align-self: stretch; margin: 0 -6px 14px; padding: 6px 4px; font-size: 14px; color: var(--doux); background: #0d0a28; border-bottom: 1px solid var(--trait); }
 .talent .hexa { width: 86px; height: 95px; }
 .talent-nom { display: grid; place-content: center; flex: 1; min-height: 2.4em; margin-top: 10px; }
-.hexa { flex: none; width: 80px; height: 88px; display: grid; place-items: center; background: var(--trait); clip-path: var(--hexa); }
-.hexa-img { width: calc(100% - 6px); height: calc(100% - 6px); clip-path: var(--hexa); background: var(--fond); }
+/* L'hexagone argenté du jeu, posé sur l'image d'un talent ou d'un sort ; il s'éclaire au survol. */
+.hexa, .spell-icon { position: relative; flex: none; display: grid; place-items: center; }
+.hexa::before, .spell-icon::before { content: ''; position: absolute; z-index: 1; inset: -14.5% -23%; background: url(assets/heroes/jeu/hexa.webp) center / 100% 100% no-repeat; pointer-events: none; }
+:is(.talent, .talent-option, .spell-trigger):is(:hover, :focus-visible) :is(.hexa, .spell-icon)::before { background-image: url(assets/heroes/jeu/hexa-survol.webp); }
+.hexa-img { width: calc(100% - 5px); height: calc(100% - 5px); clip-path: var(--hexa); background: var(--fond); }
 .hexa-img img { width: 100%; height: 100%; object-fit: cover; }
-.talent:hover .hexa, .talent-option:hover .hexa, .talent:focus-visible .hexa { background: var(--or); }
-.talent-options { justify-self: center; align-self: start; min-width: 84px; max-width: 100%; padding: 5px 6px 9px; text-align: center; border: 1px solid var(--trait); border-top: 0; border-radius: 0 0 8px 8px; background: var(--fond); }
+.talent-options { justify-self: center; align-self: start; min-width: 96px; max-width: 100%; padding: 5px 6px 9px; text-align: center; border: 1px solid var(--trait); border-top: 0; border-radius: 0 0 8px 8px; background: var(--fond); }
 .talent-options-titre { font-size: 13px; color: var(--doux); }
-.talent-options div { display: flex; justify-content: center; gap: 4px; margin-top: 3px; }
+.talent-options div { display: flex; justify-content: center; gap: 9px; margin-top: 3px; }
 .talent-option .hexa { width: 40px; height: 44px; }
-.talent-option .hexa-img { width: calc(100% - 4px); height: calc(100% - 4px); }
 /* Tout déplié : les options sont déjà dans les colonnes, qui s'alignent sur deux lignes de nom. */
 .talents-ouverts .talent-options { display: none; }
 .plateau-rangee .talent-column-extra { gap: 6px; margin-top: 8px; }
@@ -221,23 +264,44 @@ body:has(.est-accueil) .retour { display: none; }
 .talent-table-link:hover { border-color: var(--or); color: var(--or-clair); }
 
 /* ── Sorts, conseils, bugs connus ── */
-.deux { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; margin: 20px 0; }
+.deux { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 20px; margin: 20px 0; }
 .pile { display: flex; flex-direction: column; gap: 20px; }
 .pile .carte:last-child { flex: 1; }
 .form-switcher { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .form-switch-btn { padding: 7px 14px; border-radius: 6px; background: var(--fond); color: var(--doux); font-weight: 700; }
 .form-switch-btn:hover { color: var(--texte); }
 .form-switch-btn.active { background: var(--carte-haute); color: var(--or-clair); }
-.spell-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
-.spell-trigger { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--doux); font-size: 14px; font-weight: 700; }
-.spell-icon { width: 58px; height: 58px; border: 2px solid var(--trait); border-radius: 6px; overflow: hidden; }
-.spell-icon img { width: 100%; height: 100%; object-fit: cover; }
+.spell-strip { display: flex; justify-content: center; gap: 10px; margin: 22px -12px 0; }
+.spell-groupe { flex: var(--n) 1 0; max-width: calc(var(--n) * 108px); min-width: min-content; }
+.spell-groupe h4 { margin-bottom: 14px; font-size: 16px; color: #b3a6f5; white-space: nowrap; text-align: center; }
+.spell-groupe h4::before { content: ''; display: inline-block; width: 6px; height: 14px; margin: 0 7px -2px 0; background: #6d5fc4; clip-path: var(--chevron); }
+.spell-groupe.est-heroique h4 { color: var(--or-clair); }
+.spell-groupe > div { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; }
+.spell-trigger { width: 100%; display: flex; flex-direction: column; align-items: center; padding: 0; color: var(--texte); font-size: 13.5px; font-weight: 700; line-height: 1.2; text-align: center; }
 .spell-trigger:hover { color: var(--or-clair); }
-.spell-trigger:hover .spell-icon { border-color: var(--or); }
-.spell-name { min-height: 21px; }
+.spell-icon { width: 66px; height: 74px; }
+.spell-icon img { width: 100%; height: 100%; object-fit: cover; clip-path: var(--hexa); }
+.spell-touche { display: grid; place-items: center; width: 54px; height: 54px; margin: 4px 0 -2px; background: url(assets/heroes/jeu/touche.webp) center / contain no-repeat; color: #a9cbff; font-size: 17px; }
+.est-heroique .spell-touche { background-image: url(assets/heroes/jeu/touche-r.webp); color: var(--or-clair); }
+.spell-touche.est-vide { background: none; }
+.spell-name { min-height: 2.4em; hyphens: auto; }
+.carte-contres { --p: 0px; position: relative; margin: 0 0 20px; }
+.contres { display: grid; grid-template-columns: 1fr 1fr; }
+.contre { padding-right: 24px; }
+.contre + .contre { padding: 0 0 0 24px; border-left: 1px solid var(--cadre); }
+.contre h4 { display: flex; align-items: center; gap: 9px; margin: 0 0 14px; font-size: 17px; }
+.contre h4::before { content: ''; border: 6px solid transparent; }
+.contre.fort h4::before { border-top: 0; border-bottom: 9px solid var(--vert); }
+.contre.faible h4::before { border-bottom: 0; border-top: 9px solid #ff8d86; }
+.contre-heros { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; }
+.contre-heros a { display: flex; flex-direction: column; align-items: center; gap: 7px; color: var(--texte); font-size: 14px; font-weight: 700; line-height: 1.15; text-align: center; text-decoration: none; }
+.contre-heros .portrait { width: 56px; height: 62px; }
+.contre-heros a:hover { color: var(--or-clair); }
+.contre-heros a:hover .portrait { background: var(--or); }
+.contre p { margin: 0; color: var(--doux); }
 .bullet-list { display: grid; gap: 14px; }
 .bullet-list li { position: relative; padding-left: 24px; }
-.bullet-list li::before { content: ''; position: absolute; left: 0; top: 6px; width: 11px; height: 12px; background: var(--doux); clip-path: var(--hexa); }
+.bullet-list li::before { content: ''; position: absolute; left: 0; top: 6px; width: 11px; height: 12px; background: #8c80dc; clip-path: var(--hexa); }
 .floating-demo { margin-top: 12px; border-radius: 6px; overflow: hidden; max-width: 420px; }
 .floating-demo img, .floating-demo video, .floating-demo iframe { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 0; }
 
@@ -292,7 +356,7 @@ body:has(.est-accueil) .retour { display: none; }
 .a-fond .est-charge .sel-socle { opacity: .5; }
 .sel-scene { --haut: 92px; --p: clamp(34px, min(4.45cqw, (100vh - var(--entete) - var(--haut) - 10px) / (var(--rangs) * .97 + 1.75)), 104px); position: relative; height: calc(var(--haut) + var(--p) * (var(--rangs) * .97 + 1.75)); }
 .sel-cases > * { position: absolute; left: calc(50% + var(--p) * var(--x)); top: calc(var(--haut) + var(--p) * var(--y) * .97); width: calc(var(--p) * .92); aspect-ratio: 1; margin-left: calc(var(--p) * .04); border-radius: 50%; }
-.sel-heros { z-index: 1; border: max(2px, calc(var(--p) * .04)) solid #4f7fe6; background: #1a1547; box-shadow: 0 0 0 2px #0a0722, 0 0 calc(var(--p) * .16) #3d6cff66; transition: opacity .2s, filter .2s, scale .12s; }
+.sel-heros { z-index: 1; border: max(2px, calc(var(--p) * .04)) solid #4f7fe6; background: #1a1547; box-shadow: 0 0 0 2px #0a0722, 0 0 calc(var(--p) * .16) #3d6cff66; transition: scale .12s; }
 .sel-heros img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; border-radius: 50%; }
 .sel-heros b { position: absolute; left: 50%; bottom: calc(var(--p) * -.11); translate: -50%; min-width: calc(var(--p) * .34); padding: 0 .35em; font-size: max(12px, calc(var(--p) * .2)); line-height: 1.35; text-align: center; background: #0d0a2c; clip-path: polygon(18% 0, 82% 0, 100% 50%, 82% 100%, 18% 100%, 0 50%); }
 .sel-heros:is(:hover, .est-montre, :focus-visible) { border-color: var(--or); box-shadow: 0 0 0 2px #0a0722, 0 0 calc(var(--p) * .3) #f0b429aa; z-index: 2; }
@@ -368,12 +432,22 @@ body:has(.est-accueil) .retour { display: none; }
 .sel-libre, .sel-neuf { display: flex; align-items: center; gap: 7px; color: #7db4ff; font-weight: 700; }
 .sel-neuf { color: var(--vert); }
 .sel-suivi { color: var(--texte); font-weight: 700; }
+.sel-suivi span { color: #a9a0e8; font-weight: 400; }
 
-/* ── Accueil ── */
-.accueil { padding-top: 24px; display: grid; gap: 20px; }
-#videosAccueil { display: grid; gap: 20px; }
-.videos-accueil { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
-.videos-rangee { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+/* ── Accueil, sous l'écran de sélection : un second écran, qui tient en entier dans la fenêtre
+   une fois descendu. Le même ciel que sur les fiches ; les cartes suivent la largeur des portraits. ── */
+.est-accueil .layout-main { background:
+  linear-gradient(#0a0722, transparent 260px),
+  url(assets/heroes/3d/fond/storm_ui_heroselection_floor_stars.webp) 0 0 / 512px,
+  url(assets/heroes/3d/fond/storm_ui_heroselection_floor_brightbg.webp) 50% 100% / max(150vw, 1900px) auto #04020f;
+  background-blend-mode: normal, screen, normal; }
+.sel-suite { position: absolute; z-index: 4; right: calc(50% - var(--p) * 10.9); bottom: calc(var(--p) * .13); }
+.sel-suite::after { content: ''; width: 9px; height: 15px; margin-left: 2px; rotate: 90deg; background: currentColor; clip-path: var(--chevron); }
+.accueil { --e: 20px; max-width: clamp(1000px, ((100vh - var(--entete)) / var(--z) - 360px) * 2.9, 1560px); padding-top: var(--e); display: grid; gap: var(--e); scroll-margin-top: calc(var(--entete) / var(--z)); }
+.videos-accueil { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--e); }
+.videos-accueil > :only-child { grid-column: 1 / -1; }
+.videos-cote { display: flex; flex-direction: column; gap: var(--e); }
+.videos-cote .carte:last-child { flex: 1; }
 /* Le titre reste sous l'image : les miniatures portent déjà leur propre texte. */
 .video-grande { display: block; }
 .vignette { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; border: 1px solid var(--trait); border-radius: 6px; }
@@ -388,25 +462,41 @@ body:has(.est-accueil) .retour { display: none; }
 a:hover > .vignette { border-color: var(--or); }
 a:hover > .vignette img { scale: 1.04; }
 .video-titre { display: block; margin-top: 12px; font-size: 18px; font-weight: 700; line-height: 1.3; }
-.video-grande + .video-ligne { margin-top: 14px; }
-.video-ligne { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 14px; align-items: center; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.video-ligne + .video-ligne { margin-top: 14px; }
+.video-ligne { display: grid; grid-template-columns: 31% minmax(0, 1fr); gap: 16px; align-items: center; font-size: 15px; font-weight: 600; line-height: 1.3; }
 .video-ligne:hover, .video-grande:hover { color: var(--or-clair); }
-.recents { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.recent { position: relative; height: 132px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: flex-end; border: 1px solid hsl(var(--teinte) 34% 40%); border-radius: 8px; overflow: hidden; background: linear-gradient(110deg, hsl(var(--teinte) 45% 16%), hsl(var(--teinte) 50% 30%)); }
-.recent .art { position: absolute; right: -70px; bottom: 0; height: 100%; width: auto; max-width: none; transition: scale .25s; transform-origin: 70% 100%; }
+.recents { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.recent { position: relative; height: 148px; padding: 12px 14px; display: flex; flex-direction: column; justify-content: flex-end; border: 1px solid var(--cadre); border-radius: 8px; overflow: hidden; background: radial-gradient(ellipse 80% 90% at 68% 40%, hsl(var(--teinte) 60% 34% / .75), transparent), #0d0930; }
+/* L'art de la fiche (artDeFiche), réduit : le visage en haut à droite. */
+.recent :is(.banniere-art, .art) { transition: scale .25s; transform-origin: 68% 40%; }
+.recent .banniere-art { --r: .5; inset: 0; width: 100%; overflow: visible; mask-image: none; }
+.recent .banniere-art img { left: calc(68% - var(--x) * var(--e)); top: calc(56px - var(--y) * var(--e)); }
+.recent .art { position: absolute; right: -40px; bottom: 0; height: 100%; width: auto; max-width: none; }
+.recent .art-portrait { right: 14px; bottom: 34px; width: 90px; height: 100px; object-fit: cover; clip-path: var(--hexa); }
 .recent:hover { border-color: var(--or); }
-.recent:hover .art { scale: 1.05; }
-.recent .art-portrait { right: 14px; bottom: 16px; width: 90px; height: 100px; object-fit: cover; clip-path: var(--hexa); }
-.recent::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, hsl(var(--teinte) 50% 13%) 18%, hsl(var(--teinte) 50% 13% / .75) 46%, transparent 74%); }
+.recent:hover :is(.banniere-art, .art) { scale: 1.05; }
+.recent::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(transparent 38%, #0d0930e6 78%); }
 .recent strong, .recent span { position: relative; z-index: 2; white-space: nowrap; }
-.recent strong { font-size: 19px; }
-.recent span { font-size: 14px; line-height: 1.35; }
+.recent strong { font-size: 19px; line-height: 1.25; text-shadow: 0 1px 4px #05031a; }
+.recent span { font-size: 14px; line-height: 1.35; color: #cfc8f5; }
 .recent:hover strong { color: var(--or-clair); }
 .auteurs-liste { display: flex; flex-wrap: wrap; gap: 10px; }
 .auteur-puce { display: flex; gap: 10px; align-items: baseline; padding: 9px 16px; border: 1px solid var(--trait); border-radius: 6px; font-weight: 700; }
 .auteur-puce:hover { border-color: var(--or); }
 .auteur-puce.active { background: var(--or); color: var(--sur-or); border-color: var(--or); }
 .auteur-nb { font-size: 14px; font-weight: 400; }
+
+/* Écran de portable : tout se resserre pour tenir dans la fenêtre. */
+@media (max-height: 880px) {
+  .accueil { --e: 14px; max-width: clamp(1000px, (100vh - var(--entete)) * 1.85, 1560px); }
+  .videos-accueil { grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); }
+  .accueil .carte { padding-bottom: 16px; }
+  .accueil .carte-titre { margin-bottom: 14px; padding-block: 8px; }
+  .accueil .video-titre { margin-top: 9px; font-size: 16px; }
+  .video-ligne { grid-template-columns: 24% minmax(0, 1fr); }
+  .video-ligne + .video-ligne { margin-top: 10px; }
+  .recent { height: 122px; padding: 8px 12px; }
+}
 
 /* ── « Partager mon build » et héros sans build : une colonne par palier ── */
 .build-soon { display: grid; gap: 10px; justify-items: start; margin-bottom: 18px; }
@@ -447,13 +537,13 @@ a:hover > .vignette img { scale: 1.04; }
 /* Un sort ou un talent cité dans un texte : souligné, il s'explique au survol. */
 .cite-sort { cursor: help; text-decoration: underline dotted var(--or) 2px; text-underline-offset: 4px; }
 .cite-sort:hover, .cite-sort:focus-visible { color: var(--or-clair); text-decoration-style: solid; }
-.floating-tooltip { position: fixed; z-index: 60; width: 340px; padding: 14px 16px; border: 1px solid var(--trait); border-radius: 8px; background: var(--fond); box-shadow: 0 10px 30px #000a; pointer-events: none; }
+.floating-tooltip { position: fixed; z-index: 60; width: calc(340px * var(--z)); padding: calc(14px * var(--z)) calc(16px * var(--z)); border: 1px solid var(--trait); border-radius: 8px; background: var(--fond); box-shadow: 0 10px 30px #000a; pointer-events: none; }
 .floating-tooltip::after { content: ''; position: absolute; left: var(--arrow-left); width: 12px; height: 12px; translate: -50%; rotate: 45deg; background: var(--fond); border: solid var(--trait); }
 .floating-tooltip[data-placement=top]::after { bottom: -7px; border-width: 0 1px 1px 0; }
 .floating-tooltip[data-placement=bottom]::after { top: -7px; border-width: 1px 0 0 1px; }
-.floating-tooltip-title { font-weight: 800; font-size: 17px; color: var(--texte); margin-bottom: 4px; }
-.floating-tooltip-title kbd { display: inline-block; min-width: 24px; margin-left: 8px; padding: 0 6px; border: 1px solid var(--cadre); border-bottom-width: 2px; border-radius: 5px; background: var(--carte-haute); color: var(--texte); font: inherit; font-size: 14px; line-height: 20px; text-align: center; vertical-align: 1px; }
-.floating-tooltip-body { font-size: 15px; line-height: 1.45; }
+.floating-tooltip-title { font-weight: 800; font-size: calc(17px * var(--z)); color: var(--texte); margin-bottom: 4px; }
+.floating-tooltip-title kbd { display: inline-block; min-width: 24px; margin-left: 8px; padding: 0 6px; border: 1px solid var(--cadre); border-bottom-width: 2px; border-radius: 5px; background: var(--carte-haute); color: var(--texte); font: inherit; font-size: .82em; line-height: 1.43; text-align: center; vertical-align: 1px; }
+.floating-tooltip-body { font-size: calc(15px * var(--z)); line-height: 1.45; }
 
 /* ── Fenêtres : lecteur vidéo et journal des changements ── */
 .video-overlay { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; padding: 32px; background: #05030fe6; }
@@ -475,11 +565,12 @@ a:hover > .vignette img { scale: 1.04; }
 .changelog-list li::marker { color: var(--doux); }
 
 /* ── Pied de page et retour en haut ── */
-.site-footer { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center; align-items: center; margin: auto 32px 0; padding: 20px 0 26px; border-top: 1px solid var(--trait); color: var(--doux); }
+.site-footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center; align-items: center; margin: auto 32px 0; padding: 20px 0 26px; border-top: 1px solid var(--trait); color: var(--doux); }
 #detailViewWrap { padding-bottom: 28px; }
 .footer-link { display: inline-flex; gap: 8px; align-items: center; color: var(--or-clair); font-weight: 700; }
 .footer-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .footer-link svg { width: 18px; height: 18px; }
+.footer-droits { flex: 0 0 100%; box-sizing: border-box; padding: 0 max(60px, 50% - 400px); text-align: center; text-wrap: balance; font-size: 14px; }
 #backToTop { position: fixed; right: 24px; bottom: 24px; z-index: 15; width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--trait); border-radius: 8px; background: var(--carte-haute); opacity: 0; pointer-events: none; transition: opacity .2s; }
 #backToTop.is-visible { opacity: 1; pointer-events: auto; }
 #backToTop:hover { border-color: var(--or); color: var(--or-clair); }
@@ -517,20 +608,33 @@ a.contact-value:hover, .contact-card-hint a { color: var(--or-clair); }
   .entete:has(+ .layout:not(.est-accueil)) .social-link { width: 31px; }
   .entete:has(+ .layout:not(.est-accueil)) .search { padding-right: 36px; }
 }
+/* Six derniers builds, ou quatre quand la place manque. */
+@media (max-width: 1500px) { .recents { grid-template-columns: repeat(4, minmax(0, 1fr)); } .recent:nth-child(n + 5) { display: none; } }
+@media (max-width: 1340px) { .fleche-heros { width: 70px; height: 142px; } }
+@media (max-width: 1275px) { .fleche-heros { display: none; } }
 @media (max-width: 1240px) {
   .site-update-label { display: none; }
   .entete { gap: 16px; padding: 0 20px; }
-  .recents { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 1100px) {
+  .deux { grid-template-columns: minmax(0, 1fr); }
+  .contre-heros { gap: 4px; }
+  .sel-outils { gap: 9px; }
+  .sel-mot { gap: 5px; padding: 0 6px; font-size: 13px; }
+  .contre-heros a { font-size: 12.5px; }
 }
 @media (max-width: 960px) {
   :root { --entete: 0px; }
-  .entete { position: static; height: auto; flex-wrap: wrap; padding: 12px 16px; }
+  .entete { position: relative; height: auto; flex-wrap: wrap; padding: 12px 16px; }
   .search-wrap { order: 9; flex: 1 0 100%; max-width: none; }
   .bloc { padding-inline: 16px; }
-  .videos-accueil, .videos-rangee, .deux { grid-template-columns: minmax(0, 1fr); }
+  .videos-accueil { grid-template-columns: minmax(0, 1fr); }
   .plateau-rangee { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .plateau-rangee .talent-column:nth-child(n + 5) { margin-top: 14px; }
   .detail-title { font-size: 38px; }
-  .banniere { --r: .8; height: 200px; }
+  .banniere { --r: .8; height: 226px; }
+  .banniere-texte { padding-top: 14px; }
+  .tete { padding-bottom: 12px; }
+  .tete-logo { width: 74px; height: 74px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
