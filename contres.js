@@ -299,7 +299,7 @@ const CONTRES = {
   },
   malfurion: {
     fort: ['genji', 'lunara', 'malganis', 'muradin', 'thrall', 'medivh'],
-    pourquoiFort: { fr: "Ceux qui doivent venir à toi : tes racines les bloquent et tes soins continus font le reste.", en: "Heroes who must come to you: your roots hold them and your steady healing covers the rest." },
+    pourquoiFort: { fr: "Ceux qui doivent venir à toi : tes roots les bloquent et tes soins continus font le reste.", en: "Heroes who must come to you: your roots hold them and your steady healing covers the rest." },
     faible: ['alarak', 'anubarak', 'jaina', 'kerrigan', 'liming', 'tracer'],
     pourquoiFaible: { fr: "Le burst et le dive : tes soins sur la durée sont trop lents pour y répondre.", en: "Burst and dive: your healing works over time." }
   },
@@ -307,7 +307,7 @@ const CONTRES = {
     fort: ['cassia'],
     pourquoiFort: { fr: "Ceux qui restent près de toi : tu les endors et tu te soignes sur eux.", en: "Heroes who stay near you: you put them to sleep and heal off them." },
     faible: ['garrosh', 'hanzo', 'zeratul', 'malfurion'],
-    pourquoiFaible: { fr: "Le kite, les racines, et les CC qui coupent ton ulti ou te repoussent.", en: "Kiting, roots and CC that interrupts your ultimate or pushes you away." }
+    pourquoiFaible: { fr: "Le kite, les roots, et les CC qui coupent ton ulti ou te repoussent.", en: "Kiting, roots and CC that interrupts your ultimate or pushes you away." }
   },
   malthael: {
     fort: ['chogall', 'diablo', 'stitches', 'azmodan', 'garrosh', 'dva'],
@@ -325,7 +325,7 @@ const CONTRES = {
     fort: [],
     pourquoiFort: { fr: "Ceux qui viennent au corps à corps : tu as un CC pour chaque situation et tu encaisses bien.", en: "Heroes who must come close: you have CC for every situation and soak damage well." },
     faible: ['etc', 'yrel', 'hanzo', 'junkrat', 'zeratul', 'ana'],
-    pourquoiFaible: { fr: "Les héros mobiles, les racines et les CC qui te repoussent en plein engage.", en: "Mobile heroes, roots and knockbacks that stop your engage." }
+    pourquoiFaible: { fr: "Les héros mobiles, les roots et les CC qui te repoussent en plein engage.", en: "Mobile heroes, roots and knockbacks that stop your engage." }
   },
   mephisto: {
     fort: [],
