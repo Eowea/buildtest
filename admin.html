@@ -243,6 +243,8 @@
   .role-group[open] > summary .chevron{transform:rotate(90deg);}
   .role-group > summary .count{margin-left:auto;color:var(--text-dim);}
   small.help{display:block;color:var(--text-dim);font-size:11px;margin-top:4px;}
+  small.compteur.deux-lignes{color:var(--gold);}
+  small.compteur.trop-long{color:var(--red);}
 
   /* ================= Mobile ================= */
   @media (max-width: 860px){
@@ -1348,6 +1350,19 @@ function setNested(obj, path, value){
   markDirty();
 }
 
+/* Compteur sous le résumé d'un build. Longueurs mesurées sur la fiche d'un héros : la phrase
+   tient sur une ligne jusqu'à 70 caractères, sur deux jusqu'à 150. Rien n'est bloqué. */
+function compteurResume(texte){
+  const n = String(texte || '').trim().length;
+  const [classe, conseil] = n <= 70 ? ['', 'tient sur une ligne']
+    : n <= 150 ? [' deux-lignes', 'peut passer sur deux lignes']
+    : [' trop-long', 'trop long : 150 au maximum pour deux lignes'];
+  return `<small class="help compteur${classe}">${n} / 70 caractères · ${conseil}</small>`;
+}
+function majCompteurResume(champ){
+  champ.parentElement.querySelector('.compteur').outerHTML = compteurResume(champ.value);
+}
+
 /* =========================================================================
    LISTE DES HEROS (SIDEBAR)
    ========================================================================= */
@@ -2029,8 +2044,8 @@ function renderOneBuild(hero, b, i, pos){
         <small class="help">Pseudo affiché sous ce build sur le site, et dans « Voir les builds de ». Rempli tout seul avec le compte qui crée le build${estEditeur() ? '.' : ' ; tu peux le réattribuer.'}</small>
       </div>
       <div class="row">
-        <div class="field"><label>Résumé (FR)</label><textarea oninput="setNested(HEROES[${currentHeroIndex}].builds[${i}],'summary.fr',this.value)">${escapeHtml(b.summary?.fr)}</textarea></div>
-        <div class="field"><label>Résumé (EN)</label><textarea oninput="setNested(HEROES[${currentHeroIndex}].builds[${i}],'summary.en',this.value)">${escapeHtml(b.summary?.en)}</textarea></div>
+        <div class="field"><label>Résumé (FR)</label><textarea oninput="setNested(HEROES[${currentHeroIndex}].builds[${i}],'summary.fr',this.value);majCompteurResume(this)">${escapeHtml(b.summary?.fr)}</textarea>${compteurResume(b.summary?.fr)}</div>
+        <div class="field"><label>Résumé (EN)</label><textarea oninput="setNested(HEROES[${currentHeroIndex}].builds[${i}],'summary.en',this.value);majCompteurResume(this)">${escapeHtml(b.summary?.en)}</textarea>${compteurResume(b.summary?.en)}</div>
       </div>
       <div class="row">
         <div class="field"><label>Date de mise à jour (FR)</label><input data-no-touch value="${escapeHtml(b.updatedAt?.fr)}" oninput="setNested(HEROES[${currentHeroIndex}].builds[${i}],'updatedAt.fr',this.value)" /></div>
