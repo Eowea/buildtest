@@ -100,6 +100,7 @@ const CAMERA = { y: 1.5, z: 6.755, focale: 1396, oeil: 333, large: 520 };
 const REFLET = 0.55;
 // Sans accélération matérielle : moins de points, d'images et de détails, ni ombre ni reflet.
 const LEGER = { points: 0.6, images: 20, texture: 256 };
+const IMAGES = 60; // par seconde, même sur un écran à 144 ou 240 Hz
 let pret = null, renderer, scene, camera, pivot, anneau = null, miroir, sol, cadre = '', model = null, mixers = [], gltf, horloge, demande = 0, visible = false, oeil = null, leger = false, dernier = 0;
 const modeles = new Map(), texCache = new Map();
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -126,6 +127,8 @@ async function preparer() {
   renderer.outputEncoding = THREE.sRGBEncoding; renderer.autoClear = false;
   renderer.shadowMap.enabled = !leger;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false; // une fois par image : le reflet et la vue directe ont la même ombre
+  renderer.debug.checkShaderErrors = false; // cette vérification fige la page le temps de préparer les matières
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.64;
   renderer.domElement.className = 'sel-3d';
@@ -160,7 +163,8 @@ function tourner(c) {
 
 // Le sol poli renvoie le héros, à l'envers et estompé en s'éloignant de l'anneau.
 function preparerReflet() {
-  const cible = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, stencilBuffer: true });
+  const cible = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, stencilBuffer: true, encoding: THREE.sRGBEncoding });
+  cible.isXRRenderTarget = true; // même sortie que l'écran : les matières ne sont préparées qu'une fois, pas une seconde pour le reflet
   const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
     uniforms: { t: { value: cible.texture }, uC: { value: new THREE.Vector4() }, uF: { value: 1 } }, transparent: true, depthTest: false, depthWrite: false,
     blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
@@ -193,12 +197,15 @@ function cadrer(c) {
 function image() {
   const c = renderer.domElement;
   if (!c.isConnected) { renderer.setAnimationLoop(null); visible = false; return; }
-  if (leger) { const t = performance.now(); if (t - dernier < 1000 / LEGER.images - 8) return; dernier = t; }
+  const t = performance.now();
+  if (t - dernier < 1000 / (leger ? LEGER.images : IMAGES) - (leger ? 8 : 2)) return;
+  dernier = leger ? t : Math.max(dernier + 1000 / IMAGES, t - 1000 / IMAGES);
   if (!cadrer(c)) return;
   const dt = Math.min(horloge.getDelta(), 0.1);
   if (!calme) mixers.forEach(m => m.update(dt));
   if (model) fxUpdate(calme ? 0 : dt);
   if (anneau) { anneau.userData.avancer(calme ? 0 : dt); anneau.visible = false; }
+  renderer.shadowMap.needsUpdate = true;
   if (!leger) { renderer.setRenderTarget(sol.cible); renderer.clear(); renderer.render(scene, miroir); }
   renderer.setRenderTarget(null); renderer.clear();
   if (!leger) renderer.render(sol.scene, sol.cam);
@@ -307,11 +314,45 @@ function charger(id) {
 const GARDES = 6;
 function rendre(id) {
   const p = modeles.get(id); modeles.delete(id);
-  p.then(({ o }) => o.traverse(c => {
+  p.then(m => { (m.copies || []).forEach(y => y.dispose()); return m; }).then(({ o }) => o.traverse(c => {
     if (!c.isMesh) return;
     c.geometry.dispose(); if (c.skeleton) c.skeleton.dispose();
     [].concat(c.material).forEach(m => { Object.values(m).forEach(v => { if (v && v.isTexture) v.dispose(); }); m.dispose(); });
   })).catch(() => {});
+}
+
+// Prépare les matières d'un modèle avant de le montrer, sans figer la page : la carte graphique travaille
+// de son côté sur des copies, puis three.js retrouve le résultat tout prêt. Les textures partent une par image.
+const imageSuivante = () => new Promise(ok => requestAnimationFrame(ok));
+async function chauffer(m) {
+  const gl = renderer.getContext(), fini = gl.getExtension('KHR_parallel_shader_compile');
+  if (leger || m.chaud) return;
+  m.chaud = true;
+  if (fini) {
+    const copies = [], avant = [], progs = [], enfants = scene.children;
+    m.o.traverse(c => {
+      if (!c.isMesh) return;
+      avant.push([c, c.material]);
+      const e = ((m.effets && m.effets.fx) || []).find(d => d.kind === 'mesh' && d.material === c.material.name);
+      const copie = x => { const y = e ? (e.encre ? fxEncreMaterial(e) : fxMeshMaterial(e)) : x.clone(); if (!e) y.onBeforeCompile = x.onBeforeCompile; const cle = (e ? y : x).customProgramCacheKey; y.customProgramCacheKey = () => 'copie' + cle.call(x); copies.push(y); return y; };
+      c.material = Array.isArray(c.material) ? c.material.map(copie) : copie(c.material);
+    });
+    try {
+      // Lancer sans rien demander en retour : c'est la question qui ferait attendre.
+      gl.linkProgram = p => { progs.push(p); Object.getPrototypeOf(gl).linkProgram.call(gl, p); };
+      gl.getProgramParameter = (p, q) => q === gl.ACTIVE_UNIFORMS ? 0 : Object.getPrototypeOf(gl).getProgramParameter.call(gl, p, q);
+      scene.children = [...enfants.filter(x => x.isLight), m.o];
+      renderer.compile(scene, camera);
+    } finally {
+      scene.children = enfants; delete gl.linkProgram; delete gl.getProgramParameter;
+      avant.forEach(([c, x]) => { c.material = x; });
+    }
+    for (let i = 0; i < 300 && !progs.every(p => gl.getProgramParameter(p, fini.COMPLETION_STATUS_KHR)); i++) await imageSuivante();
+    m.copies = copies;
+  }
+  const T = new Set();
+  m.o.traverse(c => { if (c.isMesh) [].concat(c.material).forEach(x => { Object.values(x).forEach(v => { if (v && v.isTexture && v.image) T.add(v); }); }); });
+  for (const t of T) { renderer.initTexture(t); await imageSuivante(); }
 }
 
 /* Montre un héros dans `scene`. Renvoie faux s'il faut se contenter de l'image. */
@@ -322,6 +363,8 @@ async function montrer(id, boite) {
     pret = pret || preparer(); await pret;
     const m = await charger(id);
     if (n !== demande) return true;
+    await chauffer(m).catch(() => {}); // au pire, le héros se prépare à l'affichage, comme avant
+    if (n !== demande) return true;
     modeles.set(id, (p => { modeles.delete(id); return p; })(modeles.get(id) || Promise.resolve(m)));
     if (model) pivot.remove(model);
     fxClear();
@@ -329,6 +372,7 @@ async function montrer(id, boite) {
     mixers = m.joues.filter(j => j.clips.length).map(j => jouer(j, PLEINE_VITESSE_3D.has(id) ? 1 : 0.5));
     pivot.updateMatrixWorld(true);
     if (m.effets) fxBuild(model, m.effets, null);
+    if (m.copies) { const x = m.copies; m.copies = null; setTimeout(() => x.forEach(y => y.dispose()), 500); } // une fois le héros dessiné
     [...modeles.keys()].slice(0, -GARDES).forEach(rendre);
     const c = renderer.domElement;
     if (c.parentNode !== boite) {
