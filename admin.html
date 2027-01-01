@@ -497,7 +497,7 @@ let APP_CONFIG = null;
 let STREAMER_CONFIG = null;
 let HEROES = null;
 let BATTLEGROUNDS = null;
-let CONTRES = null;        // contres.js : { heros: { fort, pourquoiFort, faible, pourquoiFaible } }, réservé à l'admin
+let CONTRES = null;        // contres.js : { heros: { fort, pourquoiFort, faible, pourquoiFaible } }
 let dataFileSha = null;
 let contresFileSha = null;
 let adminsFileSha = null;
@@ -505,15 +505,15 @@ let githubToken = null;
 let currentUser = null;
 let currentUserRole = 'admin'; // 'admin' (accès complet) ou 'editor' (limité aux builds, sur buildtest)
 
-/* Un éditeur ne peut que travailler les builds d'un héros : tout le reste de l'admin
+/* Un éditeur ne peut que travailler les builds d'un héros et « Face aux autres » : tout le reste de l'admin
    lui est fermé. Les boutons correspondants sont masqués, mais chaque fonction se
    garde aussi elle-même — un bouton caché reste appelable depuis la console ou par
    une vue restaurée, et l'interface seule ne protège rien. */
-const ONGLET_EDITEUR = 'builds';
+const ONGLETS_EDITEUR = ['builds', 'contres'];   // le premier est celui par défaut
 function estEditeur(){ return currentUserRole === 'editor'; }
 const mot = (admin, editeur) => estEditeur() ? editeur : admin;
 function refuserEditeur(quoi){
-  toast("Ton compte éditeur ne peut que travailler les builds" + (quoi ? " : " + quoi + " est réservé à Eowea" : ''), 'error');
+  toast("Ton compte éditeur permet de modifier les builds et « Face aux autres »" + (quoi ? " : " + quoi + " est réservé à Eowea" : ''), 'error');
   return false;
 }
 
@@ -701,7 +701,7 @@ async function proposerBrouillon(){
   let b = null;
   try{ b = await baseBrouillons('readonly', st => st.get(cleBrouillon())); }catch(e){}
   if (!b) return;
-  // Brouillon d'avant l'onglet « Face aux autres », ou compte qui n'y a pas (ou plus) droit.
+  // Brouillon d'avant l'onglet « Face aux autres », ou dépôt sans contres.js.
   if (!CONTRES || !b.donnees.CONTRES){ b.donnees.CONTRES = CONTRES; b.base.CONTRES = BASE.CONTRES; b.shaContres = contresFileSha; }
   if (['APP_CONFIG', 'STREAMER_CONFIG', 'HEROES', 'BATTLEGROUNDS', 'CONTRES'].every(k => pareil(b.donnees[k], b.base[k]))) return supprimerBrouillon();
   const noms = [...b.suivi.dirtyHeroNames, ...(b.suivi.dirtyConfigTouched ? ['réglages du site'] : [])];
@@ -1131,9 +1131,8 @@ function serializeContres(){
     + Object.entries(CONTRES).map(([k, h]) => `  ${cle(k)}: {${nl}` + Object.entries(h).map(([c, v]) => `    ${cle(c)}: ${valeur(v)}`).join(',' + nl) + nl + '  }').join(',' + nl)
     + nl + '};' + nl;
 }
-// Un dépôt sans contres.js, ou un compte éditeur : l'onglet n'existe pas, le reste marche.
+// Un dépôt sans contres.js : l'onglet n'existe pas, le reste marche.
 async function chargerContres(){
-  if (estEditeur()) return null;
   try{
     const f = await getFile('contres.js');
     return { texte: f.content, sha: f.sha, contres: lireContres(f.content) };
@@ -1578,7 +1577,7 @@ function confirmPushModal(defaultMessage){
             <button class="ghost bouton-croix" id="pushConfirmClose" title="Fermer" aria-label="Fermer">${ico('croix')}</button>
           </div>
           <div class="modal-body">
-            <p>${mot('Tes modifications vont être envoyées sur le dépôt :', 'Tes builds vont être enregistrés sur :')}</p>
+            <p>${mot('Tes modifications vont être envoyées sur le dépôt :', 'Tes modifications vont être enregistrées sur :')}</p>
             <div class="cible${isProd ? ' prod' : ''}">${escapeHtml(mot(REPO_OWNER + '/' + REPO_NAME, 'le site de test'))}
               ${isProd ? "<small>Ce n'est pas le dépôt de test : les visiteurs verront ces changements.</small>" : ''}
             </div>
@@ -1902,8 +1901,8 @@ function selectHero(idx){
   if (window.matchMedia('(max-width: 1040px)').matches) toggleSidebar(false);
 }
 function switchTab(tab){
-  // Un éditeur n'a qu'un onglet : toute autre demande est ramenée dessus.
-  currentTab = (estEditeur() && tab !== ONGLET_EDITEUR) ? ONGLET_EDITEUR : tab;
+  // Un éditeur n'a que ses onglets : toute autre demande est ramenée sur les builds.
+  currentTab = (estEditeur() && !ONGLETS_EDITEUR.includes(tab)) ? ONGLETS_EDITEUR[0] : tab;
   renderHeroPanel();
   document.getElementById('contentEl').scrollTop = 0;
   saveViewState();
@@ -1932,7 +1931,7 @@ function showMesBuilds(){
         <span class="droite"><span class="etat ${b.enabled ? 'on' : ''}">${b.enabled ? 'Publié' : 'Non publié'}</span><small>${escapeHtml(b.updatedAt?.fr || '')}</small></span>
       </button>`;
     }).join('')}
-    <p class="note">Pour ajouter un build, choisis un héros dans la liste, puis « Ajouter un build ».</p>
+    <p class="note">Pour ajouter un build, choisis un héros dans la liste, puis « Ajouter un build ». L'onglet « Face aux autres » de chaque héros est modifiable aussi.</p>
   `;
   document.getElementById('contentEl').scrollTop = 0;
 }
@@ -1948,8 +1947,8 @@ function renderHeroPanel(){
   const content = document.getElementById('contentEl');
   // Une vue restaurée depuis la session précédente peut pointer sur un autre onglet :
   // on ramène l'éditeur sur les builds avant de rendre quoi que ce soit.
-  if (estEditeur() && currentTab !== ONGLET_EDITEUR) currentTab = ONGLET_EDITEUR;
   if (currentTab === 'contres' && !CONTRES) currentTab = 'infos';
+  if (estEditeur() && !ONGLETS_EDITEUR.includes(currentTab)) currentTab = ONGLETS_EDITEUR[0];
   // Un re-rendu détruit le champ en cours : on rend le focus au même élément s'il existe encore.
   const focusables = () => [...content.querySelectorAll('button,input,textarea,select')];
   const avant = focusables(), rang = avant.indexOf(document.activeElement);
@@ -1970,8 +1969,8 @@ function renderHeroPanel(){
       </div>
       <div class="tabs">
         ${estEditeur() ? '' : onglet('infos', 'Informations') + onglet('spells', 'Sorts', hero.spells?.length)
-          + onglet('talentpool', 'Talents', hero.talentPool?.length) + onglet('tips', 'Astuces', hero.tips?.length) + onglet('bugs', 'Bugs connus', hero.bugs?.length)
-          + (CONTRES ? onglet('contres', 'Face aux autres') : '')}
+          + onglet('talentpool', 'Talents', hero.talentPool?.length) + onglet('tips', 'Astuces', hero.tips?.length) + onglet('bugs', 'Bugs connus', hero.bugs?.length)}
+        ${CONTRES ? onglet('contres', 'Face aux autres') : ''}
         ${onglet('builds', 'Builds &amp; vidéos', (hero.builds || []).filter(peutModifierBuild).length)}
       </div>
     </div>
