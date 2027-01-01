@@ -167,7 +167,7 @@
   .hero-actions{display:flex;gap:8px;}
   .etat{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--red);} .etat::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;}
   .etat.on{color:var(--green);} .etat.maj{color:var(--gold-bright);}
-  .tabs{display:flex;gap:4px;}
+  .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;} .tab{flex:none;}
   .tab{min-height:44px;padding:8px 16px;background:none;border:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0;color:var(--text-dim);font-size:15px;}
   .tab:hover{background:var(--panel);color:var(--text);}
   .tab.active{color:var(--text);border-bottom-color:var(--gold);}
@@ -245,6 +245,20 @@
   .ligne-build small{font-size:14px;font-weight:400;color:var(--text-dim);} .ligne-build small.reste{display:block;color:var(--gold-bright);margin-top:3px;}
   .ligne-build .droite{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none;}
 
+  /* ---------- Face aux autres héros ---------- */
+  .contres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:18px;align-items:start;}
+  .contre-liste{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;}
+  .contre-heros{display:flex;align-items:center;gap:12px;padding:5px 6px 5px 12px;background:var(--liste);border:1px solid var(--trait);border-radius:7px;font-weight:600;}
+  .contre-heros img,.contre-choix img{width:34px;height:38px;object-fit:cover;background:#000;clip-path:var(--hexa);flex:none;}
+  .contre-heros span.nom{flex:1;min-width:0;}
+  .contre-ajout{position:relative;}
+  .contre-choix{position:absolute;z-index:6;left:0;right:0;top:100%;margin-top:4px;max-height:300px;overflow-y:auto;padding:5px;background:var(--panel-alt);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 12px 30px #000b;}
+  .contre-choix:empty{display:none;}
+  .contre-choix button{width:100%;justify-content:flex-start;padding:3px 8px;background:none;border-color:transparent;font-size:15px;font-weight:600;}
+  .contre-choix button:hover,.contre-choix button:focus-visible{background:var(--panel-hi);}
+  .contre-choix p{margin:0;padding:8px;color:var(--text-dim);font-size:14px;}
+  .manques button{min-height:28px;padding:3px 10px;font-size:13px;margin-left:6px;}
+
   /* ---------- Fenêtres ---------- */
   .modal-overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(4,3,14,.75);}
   .modal{display:flex;flex-direction:column;width:100%;max-width:900px;max-height:84vh;background:var(--panel);border:1px solid var(--border);border-radius:12px;box-shadow:0 24px 60px #000a;overflow:hidden;}
@@ -283,7 +297,7 @@
 
   @media (max-width:1480px){.topbar .bouton-court{padding:7px 10px;} .topbar .bouton-court span{display:none;}}
   /* ================= Petit écran ================= */
-  @media (max-width:860px){
+  @media (max-width:1040px){
     .topbar{flex-wrap:wrap;gap:8px;padding:8px 10px;}
     .brand{font-size:16px;} .brand .badge{display:none;}
     .mobile-menu-btn{display:inline-flex;width:40px;padding:0;}
@@ -297,7 +311,6 @@
     .fiche-tete,.sommaire{position:static;} .fiche-tete{margin-top:0;padding-top:0;}
     .hero-header{flex-wrap:wrap;} .hero-actions{width:100%;flex-wrap:wrap;}
     .row{flex-direction:column;gap:0;} .row.serree{flex-direction:row;}
-    .tabs{overflow-x:auto;} .tab{flex:none;}
     summary .s-sub .par{display:none;}
     .talent-ligne:has(.choix){flex-wrap:wrap;} .talent-ligne:has(.choix) .nom{flex-basis:calc(100% - 60px);}
     .modal-overlay{padding:0;align-items:flex-end;} .modal{max-width:none;max-height:94vh;border-radius:12px 12px 0 0;}
@@ -484,7 +497,9 @@ let APP_CONFIG = null;
 let STREAMER_CONFIG = null;
 let HEROES = null;
 let BATTLEGROUNDS = null;
+let CONTRES = null;        // contres.js : { heros: { fort, pourquoiFort, faible, pourquoiFaible } }, réservé à l'admin
 let dataFileSha = null;
+let contresFileSha = null;
 let adminsFileSha = null;
 let githubToken = null;
 let currentUser = null;
@@ -582,7 +597,7 @@ let dirtyHeroFields = {}; // nom du héros -> Set des champs/actions précis tou
 let dirtyHeroImages = {}; // nom du héros -> Set des noms de sorts/talents dont l'image a changé
 let dirtyConfigTouched = false;
 let dirtyAdminsTouched = false;
-const TAB_LABELS = { infos: 'Informations', spells: 'Sorts', talentpool: 'Talents', tips: 'Astuces', bugs: 'Bugs connus', builds: 'Builds' };
+const TAB_LABELS = { infos: 'Informations', spells: 'Sorts', talentpool: 'Talents', tips: 'Astuces', bugs: 'Bugs connus', contres: 'Face aux autres', builds: 'Builds' };
 function getActiveActionLabel(){
   // Regarde quel champ avait le focus (son <label>), ou quel bouton vient d'être cliqué,
   // pour savoir précisément ce qui a été modifié — sans avoir à annoter chaque champ à la main.
@@ -611,7 +626,8 @@ function afficherModifie(){
   const s = document.getElementById('statusLine');
   if (s){ s.textContent = 'Modifications non enregistrées'; s.className = 'status dirty'; }
 }
-function markDirty(){
+// action : { label, detail } à inscrire dans le message, quand le champ actif ne suffit pas.
+function markDirty(actionPrecise){
   dirty = true;
   if (currentHeroIndex !== null && HEROES && HEROES[currentHeroIndex]){
     const h = HEROES[currentHeroIndex];
@@ -619,7 +635,7 @@ function markDirty(){
     dirtyHeroNames.add(name);
     if (!dirtyHeroSections[name]) dirtyHeroSections[name] = new Set();
     dirtyHeroSections[name].add(TAB_LABELS[currentTab] || currentTab);
-    const action = getActiveActionLabel();
+    const action = actionPrecise || getActiveActionLabel();
     if (action){
       if (!dirtyHeroFields[name]) dirtyHeroFields[name] = {};
       dirtyHeroFields[name][action.label] = action.detail;
@@ -668,7 +684,7 @@ function planifierBrouillon(){
 async function ecrireBrouillon(){
   clearTimeout(minuteurBrouillon);
   if (!dirty || !HEROES || !BASE || !currentUser) return;
-  const b = { donnees: { APP_CONFIG, STREAMER_CONFIG, HEROES, BATTLEGROUNDS }, base: BASE, sha: dataFileSha, date: Date.now(),
+  const b = { donnees: { APP_CONFIG, STREAMER_CONFIG, HEROES, BATTLEGROUNDS, CONTRES }, base: BASE, sha: dataFileSha, shaContres: contresFileSha, date: Date.now(),
     reperes: HEROES.map(h => (h.builds || []).map(x => x.__base ?? -1)),
     suivi: { dirtyHeroNames, dirtyHeroSections, dirtyHeroFields, dirtyHeroImages, dirtyConfigTouched } };
   try{
@@ -685,7 +701,9 @@ async function proposerBrouillon(){
   let b = null;
   try{ b = await baseBrouillons('readonly', st => st.get(cleBrouillon())); }catch(e){}
   if (!b) return;
-  if (['APP_CONFIG', 'STREAMER_CONFIG', 'HEROES', 'BATTLEGROUNDS'].every(k => pareil(b.donnees[k], b.base[k]))) return supprimerBrouillon();
+  // Brouillon d'avant l'onglet « Face aux autres », ou compte qui n'y a pas (ou plus) droit.
+  if (!CONTRES || !b.donnees.CONTRES){ b.donnees.CONTRES = CONTRES; b.base.CONTRES = BASE.CONTRES; b.shaContres = contresFileSha; }
+  if (['APP_CONFIG', 'STREAMER_CONFIG', 'HEROES', 'BATTLEGROUNDS', 'CONTRES'].every(k => pareil(b.donnees[k], b.base[k]))) return supprimerBrouillon();
   const noms = [...b.suivi.dirtyHeroNames, ...(b.suivi.dirtyConfigTouched ? ['réglages du site'] : [])];
   const quand = new Date(b.date).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
   const reprendre = await new Promise(resolve => {
@@ -705,11 +723,12 @@ async function proposerBrouillon(){
     oui.focus();
   });
   if (!reprendre) return supprimerBrouillon();
-  const shaEnLigne = dataFileSha;
-  ({ APP_CONFIG, STREAMER_CONFIG, HEROES, BATTLEGROUNDS } = b.donnees);
+  const change = b.sha !== dataFileSha || b.shaContres !== contresFileSha;
+  ({ APP_CONFIG, STREAMER_CONFIG, HEROES, BATTLEGROUNDS, CONTRES } = b.donnees);
   HEROES.forEach((h, i) => (h.builds || []).forEach((x, j) => { if (b.reperes[i][j] >= 0) marquer(x, '__base', b.reperes[i][j]); }));
   BASE = b.base;
   dataFileSha = b.sha;
+  contresFileSha = b.shaContres;
   ({ dirtyHeroNames, dirtyHeroSections, dirtyHeroFields, dirtyHeroImages, dirtyConfigTouched } = b.suivi);
   currentHeroIndex = null;
   currentPanelView = null;
@@ -722,7 +741,7 @@ async function proposerBrouillon(){
   afficher();
   // La version en ligne a changé depuis : on réunit tout de suite. En cas d'annulation ou
   // de coupure, l'ancien sha reste et la question reviendra à l'enregistrement.
-  if (b.sha !== shaEnLigne){
+  if (change){
     try{ await reunirAvecEnLigne(); }catch(e){ toast(e.message, 'error'); }
   }
   toast('Brouillon repris : pense à enregistrer', 'success');
@@ -1094,6 +1113,36 @@ function serializeDataFile(){
   ].join('\n');
 }
 
+/* ---------- contres.js ----------
+   « Fort contre / faible contre » vit dans son propre fichier. L'en-tête de commentaires et la
+   mise en forme sont repris tels quels : seules les lignes modifiées changent. */
+let contresTexte = '';
+function lireContres(texte){
+  const c = new Function(texte + '\nreturn CONTRES;')();
+  if (!c || typeof c !== 'object') throw new Error("contres.js n'a pas pu être lu.");
+  return c;
+}
+function serializeContres(){
+  const nl = contresTexte.includes('\r\n') ? '\r\n' : '\n';
+  const ids = l => '[' + l.map(x => "'" + String(x).replace(/[\\']/g, '\\$&') + "'").join(', ') + ']';
+  const valeur = v => Array.isArray(v) ? ids(v) : `{ fr: ${JSON.stringify(v?.fr || '')}, en: ${JSON.stringify(v?.en || '')} }`;
+  const cle = k => /^[A-Za-z_$][\w$]*$/.test(k) ? k : JSON.stringify(k);
+  return contresTexte.slice(0, contresTexte.indexOf('const CONTRES = {')) + 'const CONTRES = {' + nl
+    + Object.entries(CONTRES).map(([k, h]) => `  ${cle(k)}: {${nl}` + Object.entries(h).map(([c, v]) => `    ${cle(c)}: ${valeur(v)}`).join(',' + nl) + nl + '  }').join(',' + nl)
+    + nl + '};' + nl;
+}
+// Un dépôt sans contres.js, ou un compte éditeur : l'onglet n'existe pas, le reste marche.
+async function chargerContres(){
+  if (estEditeur()) return null;
+  try{
+    const f = await getFile('contres.js');
+    return { texte: f.content, sha: f.sha, contres: lireContres(f.content) };
+  }catch(e){
+    if (e.status !== 404) throw e;
+    return null;
+  }
+}
+
 async function bootApp(){
   document.getElementById('tokenScreen').classList.add('hidden');
   document.getElementById('appScreen').style.display = 'flex';
@@ -1268,7 +1317,7 @@ const copie = v => v === undefined ? undefined : JSON.parse(JSON.stringify(v));
 // Marque invisible (absente du JSON) : la place du build dans la version de départ.
 function marquer(b, cle, valeur){ Object.defineProperty(b, cle, { value: valeur, enumerable: false, writable: true, configurable: true }); }
 function poserBase(){
-  BASE = copie({ APP_CONFIG, STREAMER_CONFIG, HEROES, BATTLEGROUNDS });
+  BASE = copie({ APP_CONFIG, STREAMER_CONFIG, HEROES, BATTLEGROUNDS, CONTRES });
   HEROES.forEach(h => (h.builds || []).forEach((b, i) => marquer(b, '__base', i)));
 }
 // Lit un data.js sans toucher à ce qui est affiché.
@@ -1300,7 +1349,7 @@ function epure(v, cle){
 const pareil = (a, b, cle) => JSON.stringify(epure(a, cle)) === JSON.stringify(epure(b, cle));
 const NOMS_CHAMPS = { APP_CONFIG:'configuration', STREAMER_CONFIG:'configuration', BATTLEGROUNDS:'cartes', name:'nom', label:'nom', role:'rôle',
   summary:'résumé', talentSelections:'talents', talentPool:'talents', buildCode:'code', enabled:'activé ou non', isNew:'nouveau', order:'ordre',
-  videos:'vidéos', guideVideos:'vidéos guide', author:'auteur', headline:'accroche', tips:'astuces', spells:'sorts', bugs:'bugs connus', forms:'formes', fr:'français', en:'anglais' };
+  videos:'vidéos', guideVideos:'vidéos guide', author:'auteur', headline:'accroche', tips:'astuces', spells:'sorts', bugs:'bugs connus', forms:'formes', CONTRES:'face aux autres', fort:'fort contre', faible:'faible contre', pourquoiFort:'phrase fort contre', pourquoiFaible:'phrase faible contre', fr:'français', en:'anglais' };
 
 function fusionner(base, moi, eux, prefere){
   const conflits = [];
@@ -1327,7 +1376,7 @@ function fusionner(base, moi, eux, prefere){
   function objet(b, m, e, chemin){
     const o = {};
     new Set([...Object.keys(e), ...Object.keys(m)]).forEach(k => {
-      const v = valeur(b[k], m[k], e[k], k === 'HEROES' ? chemin : [...chemin, NOMS_CHAMPS[k] || k], k);
+      const v = valeur(b[k], m[k], e[k], k === 'HEROES' ? chemin : [...chemin, NOMS_CHAMPS[k] || (chemin.at(-1) === NOMS_CHAMPS.CONTRES ? nomHeros(k) : k)], k);
       if (v !== undefined) o[k] = v;
     });
     return o;
@@ -1391,8 +1440,9 @@ function fusionner(base, moi, eux, prefere){
 }
 // Réunit notre travail et la version en ligne. Renvoie false si la personne préfère arrêter.
 async function reunirAvecEnLigne(){
-  const frais = await getFile('data.js');
-  const eux = lireDonnees(frais.content), moi = { APP_CONFIG, STREAMER_CONFIG, HEROES, BATTLEGROUNDS };
+  const [frais, contres] = await Promise.all([getFile('data.js'), CONTRES ? chargerContres() : null]);
+  const eux = { ...lireDonnees(frais.content), CONTRES: contres ? contres.contres : CONTRES };
+  const moi = { APP_CONFIG, STREAMER_CONFIG, HEROES, BATTLEGROUNDS, CONTRES };
   let f = fusionner(BASE, moi, eux, 'moi');
   if (f.conflits.length){
     const choix = await confirmConflictModal([...new Set(f.conflits)]);
@@ -1400,7 +1450,8 @@ async function reunirAvecEnLigne(){
     if (choix === 'eux') f = fusionner(BASE, moi, eux, 'eux');
   }
   const ouvert = HEROES[currentHeroIndex]?.id;
-  ({ APP_CONFIG, STREAMER_CONFIG, HEROES, BATTLEGROUNDS } = f.donnees);
+  ({ APP_CONFIG, STREAMER_CONFIG, HEROES, BATTLEGROUNDS, CONTRES = null } = f.donnees);
+  if (contres){ contresTexte = contres.texte; contresFileSha = contres.sha; }
   // Les builds repris tels quels n'ont pas de marque : leur place en ligne est la même.
   HEROES.forEach(h => {
     const enLigne = eux.HEROES.find(x => x.id === h.id)?.builds || [];
@@ -1424,8 +1475,11 @@ async function reunirAvecEnLigne(){
 
 async function reloadFromGitHub(){
   try{
-    const file = await getFile('data.js');
+    const [file, contres] = await Promise.all([getFile('data.js'), chargerContres()]);
     const parsed = parseDataFile(file.content);
+    CONTRES = contres ? contres.contres : null;
+    contresTexte = contres ? contres.texte : '';
+    contresFileSha = contres ? contres.sha : null;
     APP_CONFIG = parsed.APP_CONFIG;
     STREAMER_CONFIG = parsed.STREAMER_CONFIG;
     HEROES = parsed.HEROES;
@@ -1616,10 +1670,20 @@ async function saveAll(){
     const message = choice.message.trim() || buildAutoCommitMessage();
     // Rien ne doit être tapé pendant l'envoi : ce serait marqué enregistré sans l'être.
     appli.inert = true;
-    let reuni = false;
+    let reuni = false, contresEnvoye = false;
     for (let essai = 0; ; essai++){
       try{
-        dataFileSha = await putFile('data.js', serializeDataFile(), dataFileSha, message, currentUser);
+        const contresChange = CONTRES && !pareil(CONTRES, BASE.CONTRES);
+        if (contresChange){
+          const texteContres = serializeContres();
+          contresFileSha = await putFile('contres.js', texteContres, contresFileSha, message, currentUser);
+          contresTexte = texteContres;
+          BASE.CONTRES = copie(CONTRES);
+          contresEnvoye = true;
+        }
+        if (!contresEnvoye || ['APP_CONFIG', 'STREAMER_CONFIG', 'HEROES', 'BATTLEGROUNDS'].some(k => !pareil({ APP_CONFIG, STREAMER_CONFIG, HEROES, BATTLEGROUNDS }[k], BASE[k]))){
+          dataFileSha = await putFile('data.js', serializeDataFile(), dataFileSha, message, currentUser);
+        }
         break;
       }catch(e){
         // 409 : quelqu'un a enregistré entre-temps. On réunit les deux versions et on renvoie.
@@ -1835,7 +1899,7 @@ function selectHero(idx){
   document.getElementById('contentEl').scrollTop = 0;
   document.querySelector('.hero-item.active')?.scrollIntoView({ block: 'nearest' });
   saveViewState();
-  if (window.matchMedia('(max-width: 860px)').matches) toggleSidebar(false);
+  if (window.matchMedia('(max-width: 1040px)').matches) toggleSidebar(false);
 }
 function switchTab(tab){
   // Un éditeur n'a qu'un onglet : toute autre demande est ramenée dessus.
@@ -1852,7 +1916,7 @@ function showMesBuilds(){
   currentPanelView = 'mesbuilds';
   renderHeroList();
   saveViewState();
-  if (window.matchMedia('(max-width: 860px)').matches) toggleSidebar(false);
+  if (window.matchMedia('(max-width: 1040px)').matches) toggleSidebar(false);
   const miens = HEROES.flatMap((h, hi) => (h.builds || []).map((b, bi) => ({ h, b, hi, bi }))).filter(x => peutModifierBuild(x.b));
   // Ce qui reste à finir d'abord.
   miens.sort((x, y) => (x.b.enabled ? 1 : 0) - (y.b.enabled ? 1 : 0) || (x.h.name?.fr || '').localeCompare(y.h.name?.fr || '', 'fr'));
@@ -1885,6 +1949,7 @@ function renderHeroPanel(){
   // Une vue restaurée depuis la session précédente peut pointer sur un autre onglet :
   // on ramène l'éditeur sur les builds avant de rendre quoi que ce soit.
   if (estEditeur() && currentTab !== ONGLET_EDITEUR) currentTab = ONGLET_EDITEUR;
+  if (currentTab === 'contres' && !CONTRES) currentTab = 'infos';
   // Un re-rendu détruit le champ en cours : on rend le focus au même élément s'il existe encore.
   const focusables = () => [...content.querySelectorAll('button,input,textarea,select')];
   const avant = focusables(), rang = avant.indexOf(document.activeElement);
@@ -1905,7 +1970,8 @@ function renderHeroPanel(){
       </div>
       <div class="tabs">
         ${estEditeur() ? '' : onglet('infos', 'Informations') + onglet('spells', 'Sorts', hero.spells?.length)
-          + onglet('talentpool', 'Talents', hero.talentPool?.length) + onglet('tips', 'Astuces', hero.tips?.length) + onglet('bugs', 'Bugs connus', hero.bugs?.length)}
+          + onglet('talentpool', 'Talents', hero.talentPool?.length) + onglet('tips', 'Astuces', hero.tips?.length) + onglet('bugs', 'Bugs connus', hero.bugs?.length)
+          + (CONTRES ? onglet('contres', 'Face aux autres') : '')}
         ${onglet('builds', 'Builds &amp; vidéos', (hero.builds || []).filter(peutModifierBuild).length)}
       </div>
     </div>
@@ -1917,6 +1983,7 @@ function renderHeroPanel(){
   if (currentTab === 'talentpool') body.innerHTML = renderTalentPoolTab(hero);
   if (currentTab === 'tips') body.innerHTML = renderTipsTab(hero);
   if (currentTab === 'bugs') body.innerHTML = renderBugsTab(hero);
+  if (currentTab === 'contres') body.innerHTML = renderContresTab(hero);
   if (currentTab === 'builds') body.innerHTML = renderBuildsTab(hero);
   const apres = focusables();
   if (rang >= 0 && apres.length === avant.length) apres[rang].focus({ preventScroll: true });
@@ -2089,6 +2156,13 @@ function reorderHeroList(listType, from, to){
   }
   const hero = HEROES[currentHeroIndex];
   if (!hero) return;
+  if (listType.startsWith('contres:')){
+    const cle = listType.split(':')[1], arr = contresDe(hero)[cle];
+    const [moved] = arr.splice(from, 1);
+    arr.splice(to, 0, moved);
+    contreModifie(cle);
+    return;
+  }
   if (listType === 'spells' || listType === 'tips' || listType === 'guideVideos' || listType === 'forms'){
     const arr = hero[listType];
     const [moved] = arr.splice(from, 1);
@@ -2411,19 +2485,107 @@ function setBugNote(idx, talentId, lang, value){
   markDirty();   // pas de re-rendu : on perdrait le curseur en cours de frappe
 }
 
+/* ---------- Onglet « Face aux autres » (contres.js) ---------- */
+const MAX_CONTRES = 6;
+const COTES = { fort: ['Fort contre', 'pourquoiFort'], faible: ['Faible contre', 'pourquoiFaible'] };
+const nomHeros = id => { const h = HEROES.find(x => x.id === id); return h ? (h.name?.fr || h.id) : id; };
+// Le bloc d'un héros, créé au premier changement s'il n'en a pas encore.
+function contresDe(hero){
+  return CONTRES[hero.id] ||= { fort: [], pourquoiFort: { fr:'', en:'' }, faible: [], pourquoiFaible: { fr:'', en:'' } };
+}
+// Deux fiches qui disent l'inverse l'une de l'autre, ou un héros rangé des deux côtés.
+function contradictions(hero){
+  const c = CONTRES[hero.id];
+  if (!c) return [];
+  const l = [];
+  Object.entries(COTES).forEach(([cle, [titre]]) => c[cle].forEach(id => {
+    if (CONTRES[id]?.[cle]?.includes(hero.id)) l.push({ id, texte: `${nomHeros(hero.id)} et ${nomHeros(id)} sont chacun notés « ${titre.toLowerCase()} » l'autre.` });
+  }));
+  c.fort.filter(id => c.faible.includes(id)).forEach(id => l.push({ texte: `${nomHeros(id)} est à la fois dans « fort contre » et « faible contre ».` }));
+  return l;
+}
+function renderContresTab(hero){
+  const c = CONTRES[hero.id] || { fort: [], faible: [] }, H = `HEROES[${currentHeroIndex}]`;
+  const soucis = contradictions(hero);
+  const cote = (cle, [titre, phrase]) => {
+    const champ = (l, L) => `<div class="field"><label>Phrase « ${titre.toLowerCase()} » (${L})</label><textarea oninput="setNested(contresDe(${H}),'${phrase}.${l}',this.value)">${escapeHtml(c[phrase]?.[l])}</textarea></div>`;
+    return `<div class="card">
+      <div class="card-head"><div class="title">${titre}</div><small>${c[cle].length} / ${MAX_CONTRES}</small></div>
+      <div class="contre-liste">${c[cle].map((id, i) => {
+        const h = HEROES.find(x => x.id === id);
+        return `<div class="contre-heros" data-drag-item data-drag-list="contres:${cle}" data-drag-index="${i}">
+          <span class="drag-handle" title="Glisser pour réordonner"></span>
+          <img src="${assetRawUrl(h?.portrait)}" alt="" onerror="this.style.visibility='hidden'" />
+          <span class="nom">${escapeHtml(nomHeros(id))}${h ? '' : ' (héros introuvable)'}</span>
+          <button class="ghost bouton-croix" title="Retirer" aria-label="Retirer ${escapeHtml(nomHeros(id))}" onclick="retirerContre('${cle}',${i})">${ico('croix')}</button>
+        </div>`;
+      }).join('') || '<p class="note">Aucun portrait : seule la phrase s\'affiche sur le site.</p>'}</div>
+      ${c[cle].length < MAX_CONTRES ? `<div class="field contre-ajout"><label>Ajouter un héros</label>
+        <input id="contreAjout-${cle}" data-cote="${cle}" type="search" autocomplete="off" placeholder="Nom du héros…" oninput="chercherContre(this)" onfocus="chercherContre(this)" />
+        <div class="contre-choix"></div></div>` : `<small class="help intro">${MAX_CONTRES} héros au plus : retires-en un pour en ajouter un autre.</small>`}
+      ${champ('fr', 'FR')}${champ('en', 'EN')}
+    </div>`;
+  };
+  return `
+    ${soucis.length ? `<div class="manques"><b>À vérifier</b><ul>${soucis.map(x => `<li>${escapeHtml(x.texte)}${x.id ? `<button onclick="selectHero(${HEROES.findIndex(h => h.id === x.id)})">Ouvrir ${escapeHtml(nomHeros(x.id))}</button>` : ''}</li>`).join('')}</ul></div>` : ''}
+    <div class="row"><p class="note">La carte « Face aux autres héros » de la fiche. Les portraits s'affichent dans cet ordre, avec la phrase en dessous.</p>
+      <button type="button" class="bouton-apercu" onclick="apercuContres()">${ico('oeil')}Aperçu</button></div>
+    <div class="contres">${Object.entries(COTES).map(([cle, x]) => cote(cle, x)).join('')}</div>`;
+}
+function contreModifie(cle){
+  const l = contresDe(HEROES[currentHeroIndex])[cle];
+  markDirty({ label: COTES[cle][0], detail: l.map(nomHeros).join(', ') || 'vide' });
+  renderHeroPanel();
+}
+function chercherContre(champ){
+  const cle = champ.dataset.cote, hero = HEROES[currentHeroIndex], q = normalizeForMatch(champ.value);
+  const pris = CONTRES[hero.id]?.[cle] || [], boite = champ.parentElement.querySelector('.contre-choix');
+  if (!q){ boite.innerHTML = ''; return; }
+  // Les noms qui commencent par la saisie d'abord.
+  const rang = h => normalizeForMatch(h.name?.fr).startsWith(q) ? 0 : 1;
+  const trouves = HEROES.filter(h => h.id !== hero.id && !pris.includes(h.id) && [h.name?.fr, h.name?.en, h.id].some(x => normalizeForMatch(x).includes(q)))
+    .sort((a, b) => rang(a) - rang(b) || (a.name?.fr || '').localeCompare(b.name?.fr || '', 'fr')).slice(0, 8);
+  boite.innerHTML = trouves.map(h => `<button type="button" onclick="ajouterContre('${cle}','${escapeHtml(h.id)}')"><img src="${assetRawUrl(h.portrait)}" alt="" onerror="this.style.visibility='hidden'" />${escapeHtml(h.name?.fr || h.id)}</button>`).join('')
+    || '<p>Aucun héros à ajouter avec ce nom</p>';
+}
+function ajouterContre(cle, id){
+  const l = contresDe(HEROES[currentHeroIndex])[cle];
+  if (l.length >= MAX_CONTRES || l.includes(id)) return;
+  l.push(id);
+  contreModifie(cle);
+  document.getElementById('contreAjout-' + cle)?.focus({ preventScroll: true });
+}
+function retirerContre(cle, i){
+  contresDe(HEROES[currentHeroIndex])[cle].splice(i, 1);
+  contreModifie(cle);
+}
+document.addEventListener('keydown', e => {
+  if (!e.target.matches?.('[data-cote]')) return;
+  if (e.key === 'Enter'){ e.preventDefault(); e.target.parentElement.querySelector('.contre-choix button')?.click(); }
+  if (e.key === 'Escape') e.target.parentElement.querySelector('.contre-choix').innerHTML = '';
+});
+document.addEventListener('pointerdown', e => {
+  document.querySelectorAll('.contre-choix').forEach(b => { if (!b.parentElement.contains(e.target)) b.innerHTML = ''; });
+});
+
 /* ---------- Aperçu d'un build ----------
    C'est la vraie page du site, ouverte dans un cadre avec les données à l'écran à la place
    de data.js : rien n'est enregistré ni envoyé. Le cadre a sa propre mémoire (localStorage),
    pour ne pas marquer de builds comme vus, et la mesure d'audience y est coupée. */
-async function apercuBuild(buildIdx){
-  const hero = HEROES[currentHeroIndex], build = hero.builds[buildIdx], origine = document.activeElement;
+function apercuBuild(buildIdx){
+  const b = HEROES[currentHeroIndex].builds[buildIdx];
+  return ouvrirApercu(b, b.label?.fr || 'build sans nom', '#buildSection', b.enabled ? '' : 'Build non publié : les visiteurs ne le voient pas encore.');
+}
+function apercuContres(){ return ouvrirApercu(null, 'face aux autres héros', '.carte-contres', ''); }
+async function ouvrirApercu(build, titre, ancre, mention){
+  const hero = HEROES[currentHeroIndex], origine = document.activeElement;
   const root = document.getElementById('modalRoot');
   root.innerHTML = `
     <div class="modal-overlay"><div class="modal apercu">
-      <div class="modal-head"><div><h2>Aperçu : ${escapeHtml(hero.name?.fr || hero.id)}, ${escapeHtml(build.label?.fr || 'build sans nom')}</h2>
-        <small>${build.enabled ? 'Tes modifications à l\'écran, même non enregistrées.' : 'Build non publié : les visiteurs ne le voient pas encore.'} Le héros en 3D est remplacé par son image.</small></div>
+      <div class="modal-head"><div><h2>Aperçu : ${escapeHtml(hero.name?.fr || hero.id)}, ${escapeHtml(titre)}</h2>
+        <small>${mention || 'Tes modifications à l\'écran, même non enregistrées.'} Le héros en 3D est remplacé par son image.</small></div>
         <button class="ghost bouton-croix" title="Fermer" aria-label="Fermer">${ico('croix')}</button></div>
-      <div class="apercu-cadre"><p>Chargement de l'aperçu…</p><iframe title="Aperçu du build"></iframe></div>
+      <div class="apercu-cadre"><p>Chargement de l'aperçu…</p><iframe title="Aperçu de la fiche"></iframe></div>
     </div></div>`;
   const cadre = root.querySelector('.apercu-cadre'), iframe = cadre.querySelector('iframe');
   // Le site est prévu pour 1280 pixels de large : en dessous, il est réduit en entier.
@@ -2458,12 +2620,13 @@ async function apercuBuild(buildIdx){
       const STREAMER_CONFIG = ${json({ ...STREAMER_CONFIG, analytics: { enabled: false } })};
       const HEROES = ${json(heros)};
       const BATTLEGROUNDS = ${json(BATTLEGROUNDS)};<\/script>`);
+    if (CONTRES) remplacer('<script src="contres.js"><\/script>', `<script>const CONTRES = ${json(CONTRES)};<\/script>`);
     remplacer('</body>', `<script>
-      state.buildIndex = Math.max(0, currentHero().builds.findIndex(b => b.apercu));
-      renderAll();
+      { const i = currentHero().builds.findIndex(b => b.apercu); if (i >= 0){ state.buildIndex = i; renderAll(); } }
       addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('#videoOverlay.active')) parent.document.querySelector('.apercu .bouton-croix')?.click(); });
       addEventListener('load', () => {
-        scrollTo(0, document.getElementById('buildSection').getBoundingClientRect().top + scrollY - 90);
+        const cible = document.querySelector(${json(ancre)});
+        if (cible) scrollTo(0, cible.getBoundingClientRect().top + scrollY - 90);
         parent.document.querySelector('.apercu-cadre')?.classList.add('pret');
       });
       <\/script></body>`);
@@ -3020,7 +3183,7 @@ function showConfigPanel(){
   currentPanelView = 'config';
   renderHeroList();
   saveViewState();
-  if (window.matchMedia('(max-width: 860px)').matches) toggleSidebar(false);
+  if (window.matchMedia('(max-width: 1040px)').matches) toggleSidebar(false);
   const socialsHtml = STREAMER_CONFIG.socials.map((s,i) => `
     <div class="subitem">
       <button class="ghost remove-btn" title="Supprimer" aria-label="Supprimer" data-confirmer="Supprimer ce réseau ?" onclick="STREAMER_CONFIG.socials.splice(${i},1); markDirty(); showConfigPanel();">${ico('croix')}</button>
@@ -3531,7 +3694,7 @@ function showStatsPanel(){
   currentPanelView = 'stats';
   renderHeroList();
   saveViewState();
-  if (window.matchMedia('(max-width: 860px)').matches) toggleSidebar(false);
+  if (window.matchMedia('(max-width: 1040px)').matches) toggleSidebar(false);
   const code = statsCode();
   const url = code ? 'https://' + code + '.goatcounter.com' : '';
   const jeton = gcToken();
@@ -3667,7 +3830,7 @@ function showBattlegroundsPanel(){
   currentPanelView = 'battlegrounds';
   renderHeroList();
   saveViewState();
-  if (window.matchMedia('(max-width: 860px)').matches) toggleSidebar(false);
+  if (window.matchMedia('(max-width: 1040px)').matches) toggleSidebar(false);
 
   const html = BATTLEGROUNDS.map((bg, i) => renderOneBattleground(bg, i)).join('')
     || '<p class="note">Aucune carte pour le moment.</p>';
@@ -3824,7 +3987,7 @@ function showAdminsPanel(){
   currentPanelView = 'admins';
   renderHeroList();
   saveViewState();
-  if (window.matchMedia('(max-width: 860px)').matches) toggleSidebar(false);
+  if (window.matchMedia('(max-width: 1040px)').matches) toggleSidebar(false);
   const list = (typeof ADMINS !== 'undefined') ? ADMINS : [];
   const rows = list.map((a,i) => `
     <div class="subitem">
