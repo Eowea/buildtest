@@ -31023,16 +31023,16 @@ const HEROES = [
           "fr": "CLIQUER POUR COPIER LE BUILD",
           "en": "CLICK TO COPY THE BUILD"
         },
-        "buildCode": "[T3222222,Medivh]",
+        "buildCode": "[T1222222,Medivh]",
         "videos": [],
         "updatedAt": {
-          "fr": "5 Septembre 2026",
-          "en": "September 5, 2026"
+          "fr": "2 Janvier 2027",
+          "en": "January 2, 2027"
         },
         "talentSelections": [
           {
             "level": 1,
-            "primaryId": "tmxb709kx03g7p",
+            "primaryId": "tmxb709kx01le6",
             "alternativeIds": []
           },
           {
